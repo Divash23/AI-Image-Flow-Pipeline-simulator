@@ -1,0 +1,44 @@
+{
+    "exposureTime": 200000,
+    "pixelFormat": "BayerRG8",
+    "userSet": "UserSet1",
+    "exposureTimeTrigger": false,
+    "exposureAuto": false,
+    "gain": 20.0,
+    "mtu": 8000,
+    "gainAuto": false,
+    "triggerSource": "Software",
+    "triggerMode": true,
+    "binningHorizontal": 1,
+    "binningVertical": 1,
+    "acquisitionFrameRate": 1.0,
+    "reverseX": false,
+    "reverseY": false,
+    "sequencer": false,
+    "sequences" :[
+        {
+            "setNr":0,
+            "sequencerSetNext":1,
+            "exposureTime_us": 10000,
+            "frameCount": 10, 
+            "horizontalBinningOrDecimation": 1,  
+            "verticalBinningOrDecimation":1
+        },
+        {
+            "setNr":0,
+            "sequencerSetNext":2,
+            "exposureTime_us": 10000,
+            "frameCount": 10, 
+            "horizontalBinningOrDecimation": 1,  
+            "verticalBinningOrDecimation":1
+        },
+        {
+            "setNr":2,
+            "sequencerSetNext":0,
+            "exposureTime_us": 10000,
+            "frameCount": 10, 
+            "horizontalBinningOrDecimation": 1,  
+            "verticalBinningOrDecimation":1
+        }
+    ]
+}

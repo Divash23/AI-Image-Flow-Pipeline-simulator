@@ -1,0 +1,131 @@
+[{
+    "nodeId": "ns=1;s=myvar",
+    "browseName": "1:currentComponent:id:out",
+    "displayName": "currentComponent:id:out",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 12,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar2",
+    "browseName": "1:type",
+    "displayName": "type",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 7,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar3",
+    "browseName": "1:barcodeTimestamp",
+    "displayName": "barcodeTimestamp",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 8,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar4",
+    "browseName": "1:result",
+    "displayName": "result",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 12,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar5",
+    "browseName": "1:nokResult",
+    "displayName": "nokResult",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 1,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar6",
+    "browseName": "1:okResult",
+    "displayName": "okResult",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 1,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar7",
+    "browseName": "1:untested",
+    "displayName": "untested",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 1,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar8",
+    "browseName": "1:lifebeat:out",
+    "displayName": "lifebeat:out",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 1,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=myvar9",
+    "browseName": "1:cameraTrigger:out",
+    "displayName": "cameraTrigger:out",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 1,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=input0",
+    "browseName": "1:component:id:in",
+    "displayName": "component:id:in",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 12,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=input1",
+    "browseName": "1:component:type:in",
+    "displayName": "component:type:in",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 12,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=input2",
+    "browseName": "1:lifebeat:in",
+    "displayName": "lifebeat:in",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 1,
+    "arrayDimension": null,
+    "children": []
+},
+{
+    "nodeId": "ns=1;s=input3",
+    "browseName": "1:cameraTrigger:in",
+    "displayName": "cameraTrigger:in",
+    "nodeDataClass": "ns=0;i=47",
+    "nodeClassName": "Variable",
+    "dataType": 1,
+    "arrayDimension": null,
+    "children": []
+}
+]

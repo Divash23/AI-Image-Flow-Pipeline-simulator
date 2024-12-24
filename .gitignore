@@ -1,0 +1,10 @@
+uploader/
+results/
+images/
+data/*
+node_modules
+_repos
+.env
+
+# Predicted data
+/predicted_data/

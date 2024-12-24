@@ -1,0 +1,116 @@
+version: '2.4'
+
+volumes:
+  line-inspector: {}
+  mysqldata_db: {}
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: _fixtures/dockerfiles/dev/Dockerfile
+    image: aisee-thyssenkrupp-automotive-dev
+    hostname: aisee-thyssenkrupp-automotive-dev
+    working_dir: /app
+    ports:
+      - 8888:8888
+      - 5000:5000
+      - 5001:5001
+      - 5173:5173
+    depends_on:
+      - redis
+      - engine
+      - db
+    group_add:
+      - "${DOCKER_GROUP_ID}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - "${HOME}/.docker/config.json:/home/node/.docker/config.json:ro"
+      - "${HOME}/.docker/config.json:/root/.docker/config.json:ro"
+      - ./:/app
+      - "/etc/timezone:/etc/timezone:ro"
+      - "/etc/localtime:/etc/localtime:ro"
+      - line-inspector:/signals
+      - ./images:/images
+      - ./uploader:/uploader
+    env_file:
+        - ./.env
+    environment:
+      NODE_ENV: development
+      APP_REDIS_URL: redis
+      APP_REDIS_PASS: "redis-password"
+      APP_REDIS_PORT: 6379
+  
+  # engine:
+  #   hostname: engine
+  #   container_name: engine
+  #   image: craisee.azurecr.io/mevo_deployable_models:v4.0.0
+  #   # image: craisee.azurecr.io/engine-simulator:latest
+  #   volumes:
+  #       # - ./simulated_engine_response.json:/app/response.json # necessary if using engine simulator
+  #       - line-inspector:/signals
+  #       # - ./zeromq_loop.py:/app/engine/utils/zeromq_loop.py
+  #   environment:
+  #       - TZ=Europe/Berlin
+  #       - IPCConnection=ipc:///signals/engine.in
+  #       - LOGS_FOLDER=./tmp/logs
+  #       - RESULTS_FOLDER=/results
+  #       - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
+  #       - TRAIN_DATASET_FOLDER=./uploads/training_data/train
+  #       - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
+
+  engine:
+      hostname: engine
+      image: craisee.azurecr.io/mevo_deployable_models:v2.1.1
+      # image: craisee.azurecr.io/engine-simulator:latest
+      volumes:
+          # - ./simulated_engine_response.json:/app/response.json # necessary if using engine simulator
+          - line-inspector:/signals
+      environment:
+          - TZ=Europe/Berlin
+          - IPCConnection=ipc:///signals/engine.in
+          - LOGS_FOLDER=./tmp/logs
+          - RESULTS_FOLDER=/results
+          - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
+          - TRAIN_DATASET_FOLDER=./uploads/training_data/train
+          - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
+      command: ["python3", "app.py"]
+      ports:
+          - "8083:80"
+          - "4001:4000"
+      ipc: "host"
+      restart: always
+      networks:
+          default:
+              aliases:
+                  - "engine"
+      deploy:
+          resources:
+              reservations:
+                  devices:
+                      - driver: nvidia
+                        count: 1
+                        capabilities: [gpu]
+
+      healthcheck:
+          disable: true
+
+  db:
+    image: mysql:8.0.28-oracle
+    hostname: db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --authentication_policy=mysql_native_password
+    environment:
+        MYSQL_DATABASE: app
+        MYSQL_USER: app
+        MYSQL_PASSWORD: app
+        MYSQL_ROOT_PASSWORD: root
+    ports:
+    - 8306:3306
+    volumes:
+        - mysqldata_db:/var/lib/mysql
+
+  redis:
+    image: redis:7.2-rc-alpine
+    ports:
+      - '6379:6379'
+    command: redis-server --loglevel warning

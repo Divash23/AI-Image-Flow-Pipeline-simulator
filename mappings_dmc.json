@@ -1,0 +1,1694 @@
+[
+	{
+        "article_number": "Nicht gefunden",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "1000",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "1001",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "1002",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "1003",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21666",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21667",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21668",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21669",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21708",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21763",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21819",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21925",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21927",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21933",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21950",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21951",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21952",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21953",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21954",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21955",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "21956",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3000",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30001",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30002",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30003",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30005",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30006",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3010",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30102",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3012",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3013",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3014",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3016",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30161",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30162",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30164",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30165",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30167",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30168",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3017",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30171",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30172",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30174",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30175",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30176",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30177",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30178",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3019",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30191",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3020",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30201",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3021",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3023",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30231",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30232",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30233",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30234",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3024",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30241",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30242",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3025",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3026",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3027",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3029",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3030",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3031",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3032",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3033",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30331",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3034",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30341",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3035",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3036",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30360",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30363",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30364",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30366",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30367",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30368",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30369",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3037",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30370",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30371",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30372",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30373",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30374",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30375",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30376",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30377",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30378",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30379",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3038",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30381",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30382",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3039",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3040",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30401",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30402",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30403",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30404",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30405",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30406",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30407",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3041",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3042",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3043",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3044",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3045",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3046",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3047",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30471",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30472",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30473",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30474",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30475",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30476",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30477",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30478",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3048",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3049",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3050",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30500",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3051",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3052",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30521",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30522",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3053",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3054",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30541",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30542",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30543",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30544",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30545",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3055",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3056",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3057",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3059",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3060",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30601",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3061",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3062",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3063",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3064",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30641",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3065",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3066",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30661",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3067",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3068",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3069",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3074",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3075",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30751",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30752",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30753",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3076",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3200",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32003",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32004",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32005",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32006",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32007",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3201",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32011",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32012",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32013",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32014",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32015",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32016",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3202",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32020",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3203",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3204",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32041",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32042",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3205",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3206",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3207",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3208",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3209",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3210",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32100",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32101",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3211",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32112",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32113",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32114",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3212",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3213",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32131",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32132",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32133",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3214",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32140",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32142",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32143",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3215",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32150",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32152",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3216",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3218",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3232",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32321",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32322",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32323",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3233",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3234",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3235",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3237",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32371",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32372",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32373",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32374",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32375",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32376",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3238",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3239",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32391",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3240",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3241",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3245",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32452",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3246",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3247",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3248",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3249",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3298",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32981",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32982",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32983",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32984",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3299",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32991",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3302",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33021",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33022",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33023",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3303",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33031",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3304",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33041",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33042",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33043",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33044",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3305",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33051",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3307",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3308",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3309",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33091",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3310",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3311",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33111",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33112",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33113",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3313",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33131",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3314",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33141",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3316",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3318",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33181",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33183",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3319",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33191",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33192",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33193",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33194",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3320",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3321",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3322",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3323",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3324",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3325",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3326",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3330",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33301",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33302",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3331",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3332",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3333",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33331",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3334",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33341",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33342",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3335",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33351",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3336",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3337",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33371",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3338",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33381",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3339",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3340",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3341",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33411",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3342",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3343",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3344",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3345",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3360",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3361",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3362",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3363",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3364",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3365",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3366",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3367",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3368",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3369",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3370",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3371",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3372",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3403",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3404",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "34041",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3405",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "34051",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3406",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3407",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3408",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3410",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "34102",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3411",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3413",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3414",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3417",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3430",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3432",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3500",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "35001",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3501",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "35011",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3503",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "35031",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "35032",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3504",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3505",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "35051",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3506",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3513",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "35131",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3514",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "35141",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3600",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36001",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36002",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36003",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3601",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36011",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36012",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36013",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36014",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36015",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3602",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3603",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3604",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36041",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36042",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "36043",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3700",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3701",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3702",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3706",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3707",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3708",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3709",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5160990",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5160995",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5161000",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5161001",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5161004",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5161005",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5161010",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5161015",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5161017",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163460",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163461",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163462",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163463",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163464",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163465",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163466",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163467",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163468",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163469",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163470",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "5163471",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "531862",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "531931",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "55476",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "55865",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "55871",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "55956",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "63095",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "63161",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "63446",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "90345",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "90362",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "90363",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "90368",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "90558",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "90559",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "9999",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30101",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "30173",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32001",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32141",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3220",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "32201",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3306",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3317",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33241",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "33251",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3327",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3328",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "34101",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3703",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "37031",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3704",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "37041",
+        "expectedCharacteristics": ["BYPASS"]
+    },
+    {
+        "article_number": "3705",
+        "expectedCharacteristics": ["BYPASS"]
+    }
+]

@@ -1,0 +1,135 @@
+# AI.SEE Thyssenkrupp Line Inspector Project
+
+This project contains the development environment and scripts for the AI.SEE Thyssenkrupp Line Inspector application.
+
+## Prerequisites
+
+- Docker
+- Docker Compose
+- Node.js (for local development)
+- Git
+
+## Getting Started
+
+1. Clone this repository:
+   ```
+   git clone git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/thyssenkrupp-auto/thyssenkrupp-line-inspector.git
+   cd thyssenkrupp-line-inspector
+   ```
+
+2. Set up your environment variables:
+   Create a `.env` file in the root directory and add any necessary environment variables. (Consult with your team for the required variables.)
+
+## Launching the Development Environment
+
+To start the development environment:
+
+1. Log in to the Azure Container Registry and pull the necessary repositories:
+   ```
+   npm run pull
+   ```
+
+2. Launch the development environment:
+   ```
+   npm run shell
+   ```
+
+   This command will:
+   - Build the Docker images
+   - Start the Docker containers
+   - Drop you into a shell inside the main container
+
+3. Once inside the container, install the dependencies:
+   ```
+   npm install
+   ```
+
+   This will install dependencies for all services (backend, frontend, and post-processor).
+
+4. After the installation is complete, start the services:
+   ```
+   npm run dev
+   ```
+
+   This will concurrently start the backend, frontend, and post-processor services.
+
+5. Access the frontend via http://localhost:5173
+
+   There are two clients: client=0: Station 1; client=1: Station4
+
+6. Simulate a test image
+   ```
+   npm run example
+   ```
+
+   This will copy a predefined image into the file-watcher, which simulates the image capture of Station 1 (?client=0)
+
+## Available Scripts
+
+- `npm run pull`: Log in to the Azure Container Registry and pull necessary repositories
+- `npm install`: Install dependencies for all services
+- `npm run dev`: Start all services in development mode
+- `npm run dev:backend`: Start only the backend service
+- `npm run dev:frontend`: Start only the frontend service
+- `npm run dev:post-processor`: Start only the post-processor service
+- `npm run lint`: Run linting on all services
+- `npm run shell:stop`: Stop the Docker environment
+- `npm run shell:join`: Join an already running Docker container
+
+## Loading precomputed engine results from JSON files
+
+1. Enable loading precomputed engine results from JSON files:
+   Add `EVC_ENABLE_MOCK_ENGINE_JSON=true` to your .env file.
+
+2. Add JSON file to `/predicted_data` folder.
+
+3. Simulate a test image
+   ```
+   npm run example
+   ```
+
+4. Check logs if the JSON files are loaded correctly:
+   ```
+   docker-compose logs -f engine-vision-connector
+   ```
+   There should be something like this:
+   ```
+   engine-vision-connector | [info] Read engineInspectionJson from /app/predicted_data/connector-crosstaping_capture1_station0_1726231876.json
+   ```
+   
+## Stopping the Environment
+
+To stop the Docker environment:
+
+1. Exit the shell in the container (type `exit` or use Ctrl+D)
+2. Run:
+   ```
+   npm run shell:stop
+   ```
+
+## Troubleshooting
+
+If you encounter any issues with native dependencies (like `zeromq`), try the following steps:
+
+1. Rebuild the Docker images:
+   ```
+   npm run shell:build
+   ```
+
+2. Restart the environment:
+   ```
+   npm run shell
+   ```
+
+3. Once inside the container, remove the `node_modules` directories and reinstall:
+   ```
+   rm -rf _repos/*/node_modules
+   npm install
+   ```
+
+4. Start the services again:
+   ```
+   npm run dev
+   ```
+
+If issues persist, consult with your team or check the project's issue tracker.
