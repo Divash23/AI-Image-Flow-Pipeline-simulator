@@ -4,7 +4,7 @@ images/
 data/*
 node_modules
 _repos
-.env
+# .env
 
 # Predicted data
 /predicted_data/

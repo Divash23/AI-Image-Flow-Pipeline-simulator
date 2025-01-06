@@ -2,7 +2,7 @@
 
 # Array of repository URLs
 repos=(
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/aisee-assist-backend.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/thyssenkrupp-auto/aisee-assist-backend.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/post-processor.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/image-saver.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/file-watcher.git"
@@ -10,7 +10,7 @@ repos=(
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/engine-vision-connector.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/result-router.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/image-saver.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/aisee-assist-frontend-2.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/thyssenkrupp-auto/aisee-assist-frontend-2.git"
 )
 
 # Function to extract repository name from URL
