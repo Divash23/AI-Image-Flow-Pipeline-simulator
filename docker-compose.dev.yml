@@ -61,10 +61,11 @@ services:
 
   engine:
       hostname: engine
-      image: craisee.azurecr.io/mevo_deployable_models:v2.1.1
-      # image: craisee.azurecr.io/engine-simulator:latest
+      container_name: engine
+      # image: craisee.azurecr.io/mevo_deployable_models:v2.1.1
+      image: craisee.azurecr.io/engine-simulator:latest
       volumes:
-          # - ./simulated_engine_response.json:/app/response.json # necessary if using engine simulator
+          - ./dummy-inference-result.json:/app/response.json # necessary if using engine simulator
           - line-inspector:/signals
       environment:
           - TZ=Europe/Berlin
@@ -74,7 +75,7 @@ services:
           - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
           - TRAIN_DATASET_FOLDER=./uploads/training_data/train
           - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
-      command: ["python3", "app.py"]
+      # command: ["python3", "app.py"]
       ports:
           - "8083:80"
           - "4001:4000"
