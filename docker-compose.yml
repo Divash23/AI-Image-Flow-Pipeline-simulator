@@ -209,7 +209,12 @@ services:
                           count: 1
                           capabilities: [gpu]
 
-
+    network-manager:
+        image: craisee.azurecr.io/network-manager
+        network_mode: host
+        restart: unless-stopped
+        env_file:
+            - ./.env
 
     redis:
         image: redis/redis-stack:latest
@@ -236,6 +241,7 @@ services:
         ports:
             - "5001:5001"
             - "5646:5646"
+            - "3000:3000"
         volumes:
             - ./settings/camera-settings.json:/app/camera-settings.json
             - ./settings/frontend-config.json:/app/frontend-config.json
