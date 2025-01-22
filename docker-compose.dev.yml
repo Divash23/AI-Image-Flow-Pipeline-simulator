@@ -21,6 +21,7 @@ services:
       - redis
       - engine
       - db
+      - network-manager
     group_add:
       - "${DOCKER_GROUP_ID}"
     volumes:
@@ -115,3 +116,12 @@ services:
     ports:
       - '6379:6379'
     command: redis-server --loglevel warning
+
+  network-manager:
+    image: craisee.azurecr.io/network-manager
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - line-inspector:/signals
+    env_file:
+      - ./.env
