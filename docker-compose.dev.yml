@@ -36,6 +36,7 @@ services:
       - ./uploader:/uploader
     env_file:
         - ./.env
+        - ./.env.local
     environment:
       NODE_ENV: development
       APP_REDIS_URL: redis
@@ -86,13 +87,6 @@ services:
           default:
               aliases:
                   - "engine"
-      deploy:
-          resources:
-              reservations:
-                  devices:
-                      - driver: nvidia
-                        count: 1
-                        capabilities: [gpu]
 
       healthcheck:
           disable: true

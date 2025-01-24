@@ -3,7 +3,8 @@ results/
 images/
 data/*
 node_modules
-_repos
 
 # Predicted data
 /predicted_data/
+
+.env.local
