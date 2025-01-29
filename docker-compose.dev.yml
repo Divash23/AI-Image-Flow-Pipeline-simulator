@@ -34,6 +34,7 @@ services:
       - line-inspector:/signals
       - ./images:/images
       - ./uploader:/uploader
+      - ./results:/results
     env_file:
         - ./.env
         - ./.env.local
