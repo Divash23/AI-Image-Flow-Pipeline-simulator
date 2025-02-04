@@ -70,6 +70,8 @@ services:
       volumes:
           - ./dummy-inference-result.json:/app/response.json # necessary if using engine simulator
           - line-inspector:/signals
+      env_file:
+          - ./.env
       environment:
           - TZ=Europe/Berlin
           - IPCConnection=ipc:///signals/engine.in
