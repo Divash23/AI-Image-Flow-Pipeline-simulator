@@ -1,6 +1,6 @@
-# AI.SEE Thyssenkrupp Line Inspector Project
+# AI.SEE Default Line Inspector Project
 
-This project contains the development environment and scripts for the AI.SEE Thyssenkrupp Line Inspector application.
+This project contains the development environment and scripts for the AI.SEE Default Line Inspector application.
 
 ## Prerequisites
 
@@ -13,8 +13,8 @@ This project contains the development environment and scripts for the AI.SEE Thy
 
 1. Clone this repository:
    ```
-   git clone git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/thyssenkrupp-auto/thyssenkrupp-line-inspector.git
-   cd thyssenkrupp-line-inspector
+   git clone {TBD}.git
+   cd {TBD}
    ```
 
 2. Set up your environment variables:

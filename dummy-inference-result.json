@@ -14,7 +14,7 @@
             ],
             "flg": 0,
             "vid": "1",
-            "confidence": 0
+            "confidence": 1
         },
         "1": {
             "z": [],
@@ -46,7 +46,7 @@
             ],
             "flg": 0,
             "vid": "1",
-            "confidence": 0
+            "confidence": 1
         },
         "3": {
             "z": [],
@@ -62,7 +62,7 @@
             ],
             "flg": 0,
             "vid": "1",
-            "confidence": 0
+            "confidence": 1
         },
         "4": {
             "z": [],
@@ -78,7 +78,7 @@
             ],
             "flg": 0,
             "vid": "1",
-            "confidence": 0
+            "confidence": 1
         },
         "5": {
             "z": [],
@@ -94,7 +94,7 @@
             ],
             "flg": 0,
             "vid": "1",
-            "confidence": 0
+            "confidence": 1
         }
     },
     "version": 2

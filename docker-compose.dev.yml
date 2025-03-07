@@ -9,8 +9,8 @@ services:
     build:
       context: .
       dockerfile: _fixtures/dockerfiles/dev/Dockerfile
-    image: aisee-thyssenkrupp-automotive-dev
-    hostname: aisee-thyssenkrupp-automotive-dev
+    image: aisee-default-line-inspector-dev
+    hostname: aisee-default-line-inspector-dev
     working_dir: /app
     ports:
       - 8888:8888

@@ -1,5 +1,5 @@
 {
-  "name": "ai-see-thyssenkrupp-automotive-assist",
+  "name": "ai-see-aisee-default-line-inspector-dev-assist",
   "version": "1.0.0",
   "scripts": {
     "postinstall": "for dir in _repos/*; do if [ -d \"$dir\" ]; then (cd \"$dir\" && npm i); fi; done",
