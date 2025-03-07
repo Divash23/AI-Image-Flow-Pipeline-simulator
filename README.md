@@ -13,8 +13,8 @@ This project contains the development environment and scripts for the AI.SEE Def
 
 1. Clone this repository:
    ```
-   git clone {TBD}.git
-   cd {TBD}
+   git clone https://gitlab.elunic.software/ai.see/line-operator/modular-software-toolkit/line-inspector-default-dev-npm.git
+   cd line-inspector-default-dev-npm
    ```
 
 2. Set up your environment variables:
