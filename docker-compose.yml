@@ -13,95 +13,6 @@ services:
         ipc: "host"
         restart: unless-stopped
 
-
-    # fakecamera:
-    #     image: craisee.azurecr.io/aisee-generic-genicam-adapter-production:1.4.0
-    #     environment:
-    #         - LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu/
-    #     command:  /usr/local/bin/arv-fake-gv-camera-0.10 -i 10.5.0.5
-    #     networks:
-    #         default:
-    #             aliases:
-    #                 - "fakecamera"                
-    #         camera-network:
-    #             ipv4_address: "10.5.0.5"
-
-    # fakecamera2:
-    #     image: craisee.azurecr.io/aisee-generic-genicam-adapter-production:1.4.0
-    #     environment:
-    #         - LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu/
-    #     command:  /usr/local/bin/arv-fake-gv-camera-0.10 -i 10.5.0.6
-    #     networks:
-    #         default:
-    #             aliases:
-    #                 - "fakecamera"                
-    #         camera-network:
-    #             ipv4_address: "10.5.0.6"
-    camera1:
-        image: craisee.azurecr.io/aisee-generic-genicam-adapter-production:1.4.0
-        env_file:
-            - ./.env
-        environment:
-         - CAMERA_LOGFILE=/logs/logfile.cam01.log
-         - CAMERA_SETTINGSFILE=/app/settings.json
-         - CAMERA_STATIC_COMPONENT_TYPE_NAME=station0
-
-         - CAMERA_CAMINDEX=1
-         - AUTOCONNECT=ON
-         - CAMERA_IPCPORT=${EVC_ZMQ_INPUT}
-         - CAMERA_IP=192.168.4.3
-         - CAMERA_REDIS=tcp://0.0.0.0:6379
-         - CAMERA_REDIS_TRIGGER_CHANNEL=camera0
-         - CAMERA_LIVEVIEW_PORT=${CAMERA_LIVEVIEW_PORT}
-        network_mode: host
-
-        volumes:
-         - line-inspector:/signals
-         - ./settings/camera-settings.json:/app/settings.json
-         - /mnt/pics/logs/:/logs
-         - /mnt/pics/images/:/pictures
-        restart: unless-stopped
-        depends_on:
-            - redis
-        extra_hosts:
-            - "host.docker.internal:host-gateway"
-        
-    camera2:
-        image: craisee.azurecr.io/aisee-generic-genicam-adapter-production:1.4.0
-        env_file:
-            - ./.env
-        environment:
-         - CAMERA_LOGFILE=/logs/logfile.cam02.log
-         - CAMERA_SETTINGSFILE=/app/settings.json
-         - CAMERA_STATIC_COMPONENT_TYPE_NAME=station1
-
-         - CAMERA_CAMINDEX=2
-         - AUTOCONNECT=ON
-         - CAMERA_IPCPORT=${EVC_ZMQ_INPUT}
-         - CAMERA_IP=192.168.4.4
-         - CAMERA_REDIS=tcp://0.0.0.0:6379
-         - CAMERA_REDIS_TRIGGER_CHANNEL=camera1
-         - CAMERA_LIVEVIEW_PORT=${CAMERA_LIVEVIEW_PORT}
-        network_mode: host
-
-        volumes:
-         - line-inspector:/signals
-         - ./settings/camera-settings-2.json:/app/settings.json
-         - ./logs/:/logs
-         - ./images/:/pictures
-        restart: unless-stopped
-        depends_on:
-            - redis
-        extra_hosts:
-            - "host.docker.internal:host-gateway"
-        # networks:
-        #     default:
-        #         aliases:
-        #         - "camera.${LINE_INSPECTOR_DEVICE_NAME}"
-
-        #     camera-network:
-        #         ipv4_address: "10.5.0.16"       
-   
     engine-vision-connector:
         image: craisee.azurecr.io/engine-vision-connector:v2.2.0
         env_file:
@@ -132,7 +43,7 @@ services:
         restart: unless-stopped
 
     post-processor:
-        image: craisee.azurecr.io/leoni-post-processor:v3.0.0
+        image: craisee.azurecr.io/post-processor:latest
         env_file:
             - ./.env
         volumes:
@@ -144,7 +55,7 @@ services:
 
 
     image-saver:
-        image: craisee.azurecr.io/image-saver:v3.2.0
+        image: craisee.azurecr.io/image-saver:latest
         env_file:
             - ./.env
         volumes:
@@ -155,7 +66,7 @@ services:
         restart: unless-stopped
 
     aisee-uploader:
-        image: craisee.azurecr.io/uploader:v3.1.0
+        image: craisee.azurecr.io/uploader:latest
         env_file:
             - ./.env
         volumes:
@@ -169,7 +80,7 @@ services:
     
 
     aisee-assist-frontend:
-        image: craisee.azurecr.io/leoni-assist-frontend:v0.4
+        image: craisee.azurecr.io/cosma-aisee-assist-frontend-2
         restart: unless-stopped
 
         ports:
