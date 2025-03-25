@@ -27,9 +27,11 @@ To start the development environment:
 1. Log in to the Azure Container Registry and pull the necessary repositories:
    ```
    npm run pull
-   ```
 
-2. Launch the development environment:
+2. Create a .env.local file in the root directory and add any necessary environment variables. 
+   
+
+3. Launch the development environment:
    ```
    npm run shell
    ```
@@ -39,23 +41,23 @@ To start the development environment:
    - Start the Docker containers
    - Drop you into a shell inside the main container
 
-3. Once inside the container, install the dependencies:
+4. Once inside the container, install the dependencies:
    ```
    npm install
    ```
 
    This will install dependencies for all services (backend, frontend, and post-processor).
 
-4. After the installation is complete, start the services:
+5. After the installation is complete, start the services:
    ```
    npm run dev
    ```
 
    This will concurrently start the backend, frontend, and post-processor services.
 
-5. Access the frontend via http://localhost:5173
+6. Access the frontend via http://localhost:5173
 
-6. Simulate a test image
+7. Simulate a test image
    ```
    npm run example
    ```
