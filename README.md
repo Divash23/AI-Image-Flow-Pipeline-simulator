@@ -65,7 +65,7 @@ To start the development environment:
    npm run example
    ```
 
-   This will copy a predefined image into the file-watcher, which simulates the image capture of Station 1 (?client=0)
+   This will copy a predefined image into the file-watcher
 
 ## Available Scripts
 

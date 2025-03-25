@@ -28,7 +28,7 @@
     "shell": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && npm run shell:build && docker-compose -f docker-compose.dev.yml run --rm -u 0 --name aisee-leoni-dev --service-ports app zsh || true && echo Stopping environment... && docker-compose -f docker-compose.dev.yml down",
     "shell:stop": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && docker-compose -f docker-compose.dev.yml down",
     "shell:join": "docker exec -it aisee-leoni-dev zsh",
-    "example": "cp example/station0/* images/"
+    "example": "cp example/end-to-end-test/* images/"
   },
   "repository": {
     "type": "git",
