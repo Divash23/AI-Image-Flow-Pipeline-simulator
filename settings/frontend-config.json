@@ -2,38 +2,12 @@
     "default": {
         "VITE_HISTORY_IMAGES": "",
         "VITE_HUMAN_DEFECT_TYPES": "connector,harness,cross-taping,taping,clips",
-        "VITE_CUSTOMER_LOGO": "/customerLogos/Leoni_AG_Logo.svg",
+        "VITE_CUSTOMER_LOGO": "/customerLogos/customer-logo.svg",
         "VITE_SERVICE_CONTRACT": "",
         "VITE_THRESHOLD": "",
-        "VITE_FILTER_COMPONENTTYPE": "station0",
         "VITE_APP_TITLE": "",
         "VITE_INITIAL_SIZE": "",
         "VITE_CAMERA_ID": "",
-        "VITE_VIEW_BUTTONS": ""
-    },
-    "0": {
-        "VITE_HISTORY_IMAGES": "",
-        "VITE_HUMAN_DEFECT_TYPES": "connector,harness,cross-taping,taping,clips",
-        "VITE_CUSTOMER_LOGO": "/customerLogos/Leoni_AG_Logo.svg",
-        "VITE_SERVICE_CONTRACT": "",
-        "VITE_THRESHOLD": "0.6",
-        "VITE_FILTER_COMPONENTTYPE": "station0",
-        "VITE_APP_TITLE": "Station 1",
-        "VITE_INITIAL_SIZE": "80",
-        "VITE_CAMERA_ID": "0",
-        "VITE_VIEW_BUTTONS": ""
-    },
-    "1": {
-        "VITE_HISTORY_IMAGES": "",
-        "VITE_HUMAN_DEFECT_TYPES": "connector,harness,cross-taping,taping,clips",
-        "VITE_CUSTOMER_LOGO": "/customerLogos/Leoni_AG_Logo.svg",
-        "VITE_SERVICE_CONTRACT": "",
-        "VITE_THRESHOLD": "0.6",
-        "VITE_FILTER_COMPONENTTYPE": "station1",
-        "VITE_BACKEND_HOST": "",
-        "VITE_APP_TITLE": "Station 4",
-        "VITE_INITIAL_SIZE": "80",
-        "VITE_CAMERA_ID": "1",
         "VITE_VIEW_BUTTONS": ""
     }
 }

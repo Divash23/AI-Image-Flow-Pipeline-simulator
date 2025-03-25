@@ -20,19 +20,13 @@
     "dev:frontend": "cd _repos/aisee-assist-frontend-2 && npm run dev",
     "dev": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result-router,frontend,backend -c green,blue,yellow,magenta,cyan,white,red,gray,pink,orange \"npm run dev:post-processor\" \"npm run dev:image-saver\" \"npm run dev:uploader\" \"npm run dev:file-watcher\" \"npm run dev:engine-vision\" \"npm run dev:result-router\" \"npm run dev:frontend\" \"npm run dev:backend\"",
     "dev:watch:debug": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result -c green,blue,yellow,magenta,cyan,white,red,gray \"npm run dev:post-processor:watch:debug\" \"npm run dev:image-saver:watch:debug\" \"npm run dev:uploader:watch:debug\" \"npm run dev:file-watcher:watch:debug\" \"npm run dev:engine-vision:watch:debug\" \"npm run dev:result-router:watch:debug\"",
-    "lint:backend": "cd _repos/ai-see-leoni-assist-backend && npm run lint",
-    "lint:post-processor": "cd _repos/post-processor && npm run lint",
-    "release": "standard-version -n -r minor",
+   "release": "standard-version -n -r minor",
     "shell:build": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && docker-compose -f docker-compose.dev.yml build",
     "pull": "chmod +x ./dev-tools/pull-repos.sh && chmod +x ./dev-tools/login-to-registry.sh && ./dev-tools/pull-repos.sh && ./dev-tools/login-to-registry.sh",
-    "shell": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && npm run shell:build && docker-compose -f docker-compose.dev.yml run --rm -u 0 --name aisee-leoni-dev --service-ports app zsh || true && echo Stopping environment... && docker-compose -f docker-compose.dev.yml down",
+    "shell": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && npm run shell:build && docker-compose -f docker-compose.dev.yml run --rm -u 0 --name aisee-default-line-inspector-dev --service-ports app zsh || true && echo Stopping environment... && docker-compose -f docker-compose.dev.yml down",
     "shell:stop": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && docker-compose -f docker-compose.dev.yml down",
-    "shell:join": "docker exec -it aisee-leoni-dev zsh",
+    "shell:join": "docker exec -it aisee-default-line-inspector-dev zsh",
     "example": "cp example/end-to-end-test/* images/"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git@git.elunic.software:ai.see/customers/leoni/ai-see-leoni-assist.git"
   },
   "author": "elunic AG",
   "license": "Proprietary",

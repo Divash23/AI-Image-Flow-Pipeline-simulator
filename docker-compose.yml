@@ -1,7 +1,7 @@
 services:
    
     filewatcher:
-        image: craisee.azurecr.io/file-watcher:v2.1.8
+        image: craisee.azurecr.io/file-watcher:latest
         env_file:
             - ./.env
         environment:
@@ -65,45 +65,9 @@ services:
             - redis
         extra_hosts:
             - "host.docker.internal:host-gateway"
-        
-    camera2:
-        image: craisee.azurecr.io/aisee-generic-genicam-adapter-production:1.4.0
-        env_file:
-            - ./.env
-        environment:
-         - CAMERA_LOGFILE=/logs/logfile.cam02.log
-         - CAMERA_SETTINGSFILE=/app/settings.json
-         - CAMERA_STATIC_COMPONENT_TYPE_NAME=station1
-
-         - CAMERA_CAMINDEX=2
-         - AUTOCONNECT=ON
-         - CAMERA_IPCPORT=${EVC_ZMQ_INPUT}
-         - CAMERA_IP=192.168.4.4
-         - CAMERA_REDIS=tcp://0.0.0.0:6379
-         - CAMERA_REDIS_TRIGGER_CHANNEL=camera1
-         - CAMERA_LIVEVIEW_PORT=${CAMERA_LIVEVIEW_PORT}
-        network_mode: host
-
-        volumes:
-         - line-inspector:/signals
-         - ./settings/camera-settings-2.json:/app/settings.json
-         - ./logs/:/logs
-         - ./images/:/pictures
-        restart: unless-stopped
-        depends_on:
-            - redis
-        extra_hosts:
-            - "host.docker.internal:host-gateway"
-        # networks:
-        #     default:
-        #         aliases:
-        #         - "camera.${LINE_INSPECTOR_DEVICE_NAME}"
-
-        #     camera-network:
-        #         ipv4_address: "10.5.0.16"       
    
     engine-vision-connector:
-        image: craisee.azurecr.io/engine-vision-connector:v2.2.0
+        image: craisee.azurecr.io/engine-vision-connector:latest
         env_file:
             - ./.env
         volumes:
@@ -123,7 +87,7 @@ services:
             - redis
 
     result-router:
-        image: craisee.azurecr.io/result-router:v2.2.0
+        image: craisee.azurecr.io/result-router:latest
         env_file:
             - ./.env
         volumes:
@@ -132,7 +96,7 @@ services:
         restart: unless-stopped
 
     post-processor:
-        image: craisee.azurecr.io/leoni-post-processor:v3.0.0
+        image: craisee.azurecr.io/post-processor:latest
         env_file:
             - ./.env
         volumes:
@@ -144,7 +108,7 @@ services:
 
 
     image-saver:
-        image: craisee.azurecr.io/image-saver:v3.2.0
+        image: craisee.azurecr.io/image-saver:latest
         env_file:
             - ./.env
         volumes:
@@ -155,7 +119,7 @@ services:
         restart: unless-stopped
 
     aisee-uploader:
-        image: craisee.azurecr.io/uploader:v3.1.0
+        image: craisee.azurecr.io/uploader:latest
         env_file:
             - ./.env
         volumes:
@@ -169,45 +133,56 @@ services:
     
 
     aisee-assist-frontend:
-        image: craisee.azurecr.io/leoni-assist-frontend:v0.4
+        image: craisee.azurecr.io/aisee-assist-frontend-2:latest
         restart: unless-stopped
 
         ports:
             - 80:4173
         
-       
-    engine:
+    engine:      
+        image: craisee.azurecr.io/engine-simulator:trimet-v0.1
         hostname: engine
-        container_name: engine
-        image: craisee.azurecr.io/customers/leoni:v3.0.0
-        #image: craisee.azurecr.io/engine-simulator:latest
+        container_name: engine-simulator
+        restart: always
+        logging:
+            driver: json-file
         volumes:
-            # - ./simulated_engine_response.json:/app/response.json # necessary if using engine simulator
-            - line-inspector:/signals
+            - ./response:/app/response
         environment:
-            - TZ=Europe/Berlin
-            - IPCConnection=ipc:///signals/engine.in
-            - LOGS_FOLDER=./tmp/logs
-            - RESULTS_FOLDER=/results
-            - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
-            - TRAIN_DATASET_FOLDER=./uploads/training_data/train
-            - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
+            IPCConnection=ipc:///signals/engine.in
 
-        ports:
-            - "8083:80"
-        ipc: "host"
-        restart: unless-stopped
-        networks:
-            default:
-                aliases:
-                    - "engine"
-        deploy:
-            resources:
-                reservations:
-                    devices:
-                        - driver: nvidia
-                          count: 1
-                          capabilities: [gpu]
+    # engine:
+    #     hostname: engine
+    #     container_name: engine
+    #     image: craisee.azurecr.io/customers/myCustomer:v1.0.0
+    #     #image: craisee.azurecr.io/engine-simulator:latest
+    #     volumes:
+    #         # - ./simulated_engine_response.json:/app/response.json # necessary if using engine simulator
+    #         - line-inspector:/signals
+    #     environment:
+    #         - TZ=Europe/Berlin
+    #         - IPCConnection=ipc:///signals/engine.in
+    #         - LOGS_FOLDER=./tmp/logs
+    #         - RESULTS_FOLDER=/results
+    #         - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
+    #         - TRAIN_DATASET_FOLDER=./uploads/training_data/train
+    #         - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
+
+    #     ports:
+    #         - "8083:80"
+    #     ipc: "host"
+    #     restart: unless-stopped
+    #     networks:
+    #         default:
+    #             aliases:
+    #                 - "engine"
+    #     deploy:
+    #         resources:
+    #             reservations:
+    #                 devices:
+    #                     - driver: nvidia
+    #                       count: 1
+    #                       capabilities: [gpu]
 
     network-manager:
         image: craisee.azurecr.io/network-manager
@@ -232,7 +207,7 @@ services:
                 aliases:
                 - "redis"
     backend:
-        image: craisee.azurecr.io/leoni-aisee-assist-backend:v3.0.0
+        image: craisee.azurecr.io/aisee-assist-backend:latest
         restart: unless-stopped
 
         depends_on:
