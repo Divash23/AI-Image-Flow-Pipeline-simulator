@@ -35,6 +35,7 @@ services:
       - ./images:/images
       - ./uploader:/uploader
       - ./results:/results
+      - ./_logs:/_logs
     env_file:
         - ./.env
         - ./.env.local
@@ -43,32 +44,13 @@ services:
       APP_REDIS_URL: redis
       APP_REDIS_PASS: "redis-password"
       APP_REDIS_PORT: 6379
-  
-  # engine:
-  #   hostname: engine
-  #   container_name: engine
-  #   image: craisee.azurecr.io/mevo_deployable_models:v4.0.0
-  #   # image: craisee.azurecr.io/engine-simulator:latest
-  #   volumes:
-  #       # - ./simulated_engine_response.json:/app/response.json # necessary if using engine simulator
-  #       - line-inspector:/signals
-  #       # - ./zeromq_loop.py:/app/engine/utils/zeromq_loop.py
-  #   environment:
-  #       - TZ=Europe/Berlin
-  #       - IPCConnection=ipc:///signals/engine.in
-  #       - LOGS_FOLDER=./tmp/logs
-  #       - RESULTS_FOLDER=/results
-  #       - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
-  #       - TRAIN_DATASET_FOLDER=./uploads/training_data/train
-  #       - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
 
   engine:
       hostname: engine
       container_name: engine
-      # image: craisee.azurecr.io/mevo_deployable_models:v2.1.1
       image: craisee.azurecr.io/engine-simulator:latest
       volumes:
-          - ./dummy-inference-result.json:/app/response.json # necessary if using engine simulator
+          - ./dummy-inference-result.json:/app/response.json
           - line-inspector:/signals
       env_file:
           - ./.env
@@ -80,7 +62,6 @@ services:
           - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
           - TRAIN_DATASET_FOLDER=./uploads/training_data/train
           - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
-      # command: ["python3", "app.py"]
       ports:
           - "8083:80"
           - "4001:4000"
@@ -90,7 +71,6 @@ services:
           default:
               aliases:
                   - "engine"
-
       healthcheck:
           disable: true
 
