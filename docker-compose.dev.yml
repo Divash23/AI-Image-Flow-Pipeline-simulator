@@ -5,61 +5,6 @@ volumes:
   mysqldata_db: {}
 
 services:
-  camera1:
-    container_name: cam1
-    image: craisee.azurecr.io/aisee-generic-genicam-adapter-production:1.4.0
-    env_file:
-      - ./.env
-    environment:
-      - CAMERA_LOGFILE=/logs/logfile.cam01.log
-      - CAMERA_SETTINGSFILE=/app/settings.json
-      - CAMERA_STATIC_COMPONENT_TYPE_NAME=station0
-      - CAMERA_CAMINDEX=1
-      - AUTOCONNECT=ON
-      - CAMERA_IPCPORT=${EVC_ZMQ_INPUT}
-      - CAMERA_IP=10.13.16.1
-      - CAMERA_REDIS=tcp://0.0.0.0:6379
-      - CAMERA_LIVEVIEW_PORT=${CAMERA_LIVEVIEW_PORT}
-    network_mode: host
-    volumes:
-      - line-inspector:/signals
-      - ./settings/camera-settings.json:/app/settings.json
-      - /mnt/pics/logs/:/logs
-      - /mnt/pics/images/:/pictures
-    restart: unless-stopped
-    depends_on:
-      - redis
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-
-  camera2:
-    container_name: cam2
-    image: craisee.azurecr.io/aisee-generic-genicam-adapter-production:1.4.0
-    env_file:
-      - ./.env
-    environment:
-      - CAMERA_LOGFILE=/logs/logfile.cam02.log
-      - CAMERA_SETTINGSFILE=/app/settings.json
-      - CAMERA_STATIC_COMPONENT_TYPE_NAME=station1
-      - CAMERA_CAMINDEX=2
-      - AUTOCONNECT=ON
-      - CAMERA_IPCPORT=${EVC_ZMQ_INPUT}
-      - CAMERA_IP=10.13.17.1
-      - CAMERA_REDIS=tcp://0.0.0.0:6379
-      - CAMERA_TRIGGER_MODE=HARDWARE
-      - CAMERA_LIVEVIEW_PORT=${CAMERA_LIVEVIEW_PORT}
-    network_mode: host
-    volumes:
-      - line-inspector:/signals
-      - ./settings/camera-settings-2.json:/app/settings.json
-      - /mnt/pics/logs/:/logs
-      - /mnt/pics/images/:/pictures
-    restart: unless-stopped
-    depends_on:
-      - redis
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-
   app:
     build:
       context: .
@@ -68,6 +13,7 @@ services:
     hostname: aisee-default-line-inspector-dev
     working_dir: /app
     ports:
+      - 8888:8888
       - 5000:5000
       - 5001:5001
       - 5173:5173
@@ -76,9 +22,6 @@ services:
       - engine
       - db
       - network-manager
-      - trade-show-cpp-controller
-      - camera1
-      - camera2
     group_add:
       - "${DOCKER_GROUP_ID}"
     volumes:
@@ -92,63 +35,78 @@ services:
       - ./images:/images
       - ./uploader:/uploader
       - ./results:/results
-      - ./logo/porsche.png:/app/dist/customerLogos/default.png
     env_file:
-      - ./.env
-      - ./.env.local
+        - ./.env
+        - ./.env.local
     environment:
       NODE_ENV: development
       APP_REDIS_URL: redis
       APP_REDIS_PASS: "redis-password"
       APP_REDIS_PORT: 6379
+  
+  # engine:
+  #   hostname: engine
+  #   container_name: engine
+  #   image: craisee.azurecr.io/mevo_deployable_models:v4.0.0
+  #   # image: craisee.azurecr.io/engine-simulator:latest
+  #   volumes:
+  #       # - ./simulated_engine_response.json:/app/response.json # necessary if using engine simulator
+  #       - line-inspector:/signals
+  #       # - ./zeromq_loop.py:/app/engine/utils/zeromq_loop.py
+  #   environment:
+  #       - TZ=Europe/Berlin
+  #       - IPCConnection=ipc:///signals/engine.in
+  #       - LOGS_FOLDER=./tmp/logs
+  #       - RESULTS_FOLDER=/results
+  #       - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
+  #       - TRAIN_DATASET_FOLDER=./uploads/training_data/train
+  #       - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
 
   engine:
-    hostname: engine
-    container_name: engine
-    # image: craisee.azurecr.io/mevo_deployable_models:v2.1.1
-    image: craisee.azurecr.io/engine-simulator:latest
-    volumes:
-      - ./dummy-inference-result.json:/app/response.json # necessary if using engine simulator
-      - line-inspector:/signals
-    env_file:
-      - ./.env
-    environment:
-      - TZ=Europe/Berlin
-      - IPCConnection=ipc:///signals/engine.in
-      - LOGS_FOLDER=./tmp/logs
-      - RESULTS_FOLDER=/results
-      - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
-      - TRAIN_DATASET_FOLDER=./uploads/training_data/train
-      - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
-    # command: ["python3", "app.py"]
-    ports:
-      - "8083:80"
-      - "4001:4000"
-    ipc: "host"
-    restart: always
-    networks:
-      default:
-        aliases:
-          - "engine"
+      hostname: engine
+      container_name: engine
+      # image: craisee.azurecr.io/mevo_deployable_models:v2.1.1
+      image: craisee.azurecr.io/engine-simulator:latest
+      volumes:
+          - ./dummy-inference-result.json:/app/response.json # necessary if using engine simulator
+          - line-inspector:/signals
+      env_file:
+          - ./.env
+      environment:
+          - TZ=Europe/Berlin
+          - IPCConnection=ipc:///signals/engine.in
+          - LOGS_FOLDER=./tmp/logs
+          - RESULTS_FOLDER=/results
+          - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
+          - TRAIN_DATASET_FOLDER=./uploads/training_data/train
+          - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
+      # command: ["python3", "app.py"]
+      ports:
+          - "8083:80"
+          - "4001:4000"
+      ipc: "host"
+      restart: always
+      networks:
+          default:
+              aliases:
+                  - "engine"
 
-    healthcheck:
-      disable: true
+      healthcheck:
+          disable: true
 
   db:
     image: mysql:8.0.28-oracle
     hostname: db
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --authentication_policy=mysql_native_password
     environment:
-      MYSQL_DATABASE: app
-      MYSQL_USER: app
-      MYSQL_PASSWORD: app
-      MYSQL_ROOT_PASSWORD: root
+        MYSQL_DATABASE: app
+        MYSQL_USER: app
+        MYSQL_PASSWORD: app
+        MYSQL_ROOT_PASSWORD: root
     ports:
-      - 8306:3306
+    - 8306:3306
     volumes:
-      - mysqldata_db:/var/lib/mysql
-      - "/etc/timezone:/etc/timezone:ro"
-      - "/etc/localtime:/etc/localtime:ro"
+        - mysqldata_db:/var/lib/mysql
 
   redis:
     image: redis:7.2-rc-alpine
@@ -162,13 +120,5 @@ services:
     restart: unless-stopped
     volumes:
       - line-inspector:/signals
-    env_file:
-      - ./.env
-
-  trade-show-cpp-controller:
-    image: craisee.azurecr.io/trade-show-cpp-controller
-    restart: unless-stopped
-    ports:
-      - 8888:8888
     env_file:
       - ./.env
