@@ -55,8 +55,6 @@ To start the development environment:
 
 5. Access the frontend via http://localhost:5173
 
-   There are two clients: client=0: Station 1; client=1: Station4
-
 6. Simulate a test image
    ```
    npm run example
