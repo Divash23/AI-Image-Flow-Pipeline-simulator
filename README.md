@@ -29,6 +29,9 @@ To start the development environment:
    npm run pull
 
 2. Create a .env.local file in the root directory and add any necessary environment variables. 
+   ```
+   cp .env.example .env.local
+   ```
    
 
 3. Launch the development environment:
