@@ -22,6 +22,7 @@ services:
       - engine
       - db
       - network-manager
+      - phpmyadmin
     group_add:
       - "${DOCKER_GROUP_ID}"
     volumes:
@@ -87,6 +88,18 @@ services:
     - 8306:3306
     volumes:
         - mysqldata_db:/var/lib/mysql
+
+
+  phpmyadmin:
+    image: craisee.azurecr.io/phpmyadmin/phpmyadmin:latest
+    ports:
+    - 8090:80
+    environment:
+        PMA_HOSTS: db
+        PMA_USER: app
+        PMA_PASSWORD: app
+        UPLOAD_LIMIT: 1024M
+    restart: unless-stopped
 
   redis:
     image: redis:7.2-rc-alpine
