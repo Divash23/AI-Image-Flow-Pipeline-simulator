@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
    
     filewatcher:
@@ -268,11 +270,12 @@ services:
             UPLOAD_LIMIT: 1024M
         restart: unless-stopped
 
-
-
 volumes:
     line-inspector:
+    mysqldata_db:
+
 networks:
+    default:
     camera-network:
         driver: bridge
         ipam:
