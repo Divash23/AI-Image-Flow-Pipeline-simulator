@@ -3,6 +3,7 @@ results/
 images/
 data/*
 node_modules
+_logs/
 
 # Predicted data
 /predicted_data/
