@@ -142,7 +142,7 @@ services:
             - 80:4173
         
     engine:      
-        image: craisee.azurecr.io/engine-simulator:trimet-v0.1
+        image: craisee.azurecr.io/engine-simulator:latest
         hostname: engine
         container_name: engine-simulator
         restart: always
