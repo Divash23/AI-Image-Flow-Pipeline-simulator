@@ -80,6 +80,8 @@ To start the development environment:
 
 ## Forking for project
 
+### Project Naming
+
 If you're forking this repository for a specific project, update the project name in the `package.json` file:
 ```json
 {
@@ -89,6 +91,10 @@ If you're forking this repository for a specific project, update the project nam
   }
 }
 ```
+
+### Customer Logo
+
+Place your logo as `customerLogos/logo.png` (PNG format with transparency recommended).
 
 ## Available Scripts
 
