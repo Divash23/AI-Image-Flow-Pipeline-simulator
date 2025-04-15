@@ -240,6 +240,7 @@ services:
             - ./settings/frontend-config.json:/app/frontend-config.json
             - ./results:/app/results
             - line-inspector:/signals
+            - /var/run/docker.sock:/var/run/docker.sock
         env_file:
                     - ./.env
         environment:
