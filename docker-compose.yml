@@ -141,17 +141,34 @@ services:
         ports:
             - 80:4173
         
-    engine:      
-        image: craisee.azurecr.io/engine-simulator:latest
+    engine:
         hostname: engine
-        container_name: engine-simulator
-        restart: always
-        logging:
-            driver: json-file
+        container_name: engine
+        image: craisee.azurecr.io/engine-simulator:latest
         volumes:
-            - ./response:/app/response
+            - ./dummy-inference-result.json:/app/response.json
+            - line-inspector:/signals
+        env_file:
+            - ./.env
         environment:
-            IPCConnection=ipc:///signals/engine.in
+            - TZ=Europe/Berlin
+            - IPCConnection=ipc:///signals/engine.in
+            - LOGS_FOLDER=./tmp/logs
+            - RESULTS_FOLDER=/results
+            - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
+            - TRAIN_DATASET_FOLDER=./uploads/training_data/train
+            - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
+        ports:
+            - "8083:80"
+            - "4001:4000"
+        ipc: "host"
+        restart: always
+        networks:
+            default:
+                aliases:
+                    - "engine"
+        healthcheck:
+            disable: true
 
     # engine:
     #     hostname: engine
