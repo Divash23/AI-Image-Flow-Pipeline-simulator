@@ -2,6 +2,17 @@
 
 This project contains the development environment and scripts for the AI.SEE Default Line Inspector application.
 
+## Table of Contents
+
+1. [Prerequisites](#prerequisites)
+2. [Getting Started](#getting-started)
+3. [Launching the Development Environment](#launching-the-development-environment)
+4. [Forking for project](#forking-for-project)
+5. [Available Scripts](#available-scripts)
+6. [Loading precomputed engine results from JSON files](#loading-precomputed-engine-results-from-json-files)
+7. [Stopping the Environment](#stopping-the-environment)
+8. [Troubleshooting](#troubleshooting)
+
 ## Prerequisites
 
 - Docker
@@ -66,6 +77,18 @@ To start the development environment:
    ```
 
    This will copy a predefined image into the file-watcher
+
+## Forking for project
+
+If you're forking this repository for a specific project, update the project name in the `package.json` file:
+```json
+{
+  "name": "aisee-line-inspector-acme",
+  "config": {
+    "project_name": "aisee-line-inspector-acme"
+  }
+}
+```
 
 ## Available Scripts
 
