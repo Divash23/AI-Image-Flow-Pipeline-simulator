@@ -232,9 +232,9 @@ services:
         depends_on:
             - db
         ports:
+            - "5000:5000"
             - "5001:5001"
             - "5646:5646"
-            - "3000:3000"
         volumes:
             - ./settings/camera-settings.json:/app/camera-settings.json
             - ./settings/frontend-config.json:/app/frontend-config.json
