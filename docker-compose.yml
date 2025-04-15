@@ -213,8 +213,7 @@ services:
         restart: unless-stopped
 
         depends_on:
-            mysql:
-                condition: service_healthy
+            - db
         ports:
             - "5001:5001"
             - "5646:5646"
@@ -233,40 +232,38 @@ services:
             BCK_SEND_IMAGE: ${BCK_SEND_IMAGE:-true}
             BCK_SEND_INSPECTION_JSON: ${BCK_SEND_INSPECTION_JSON:-true}
             BCK_SEND_CAMERA_SETTINGS: ${BCK_SEND_CAMERA_SETTINGS:-true}
-            BCK_MYSQL_DATABASE: ${BCK_MYSQL_DATABASE:-components}
-            BCK_MYSQL_USER: ${BCK_MYSQL_USER:-randy}
-            BCK_MYSQL_PASSWORD: ${BCK_MYSQL_PASSWORD:-pw123}
-            BCK_MYSQL_HOST: ${BCK_MYSQL_HOST:-mysql}
-            BCK_MYSQL_PORT: ${BCK_MYSQL_PORT:-3306}
+            APP_DB_DATABASE: ${APP_DB_DATABASE:-app}
+            APP_DB_USER: ${APP_DB_USER:-app}
+            APP_DB_PASSWORD: ${APP_DB_PASSWORD:-app}
+            APP_DB_HOST: ${APP_DB_HOST:-db}
+            APP_DB_PORT: ${APP_DB_PORT:-3306}
+            APP_REDIS_URL: ${APP_REDIS_URL:-redis}
+            APP_REDIS_PASS: ${APP_REDIS_PASS:-redis}
+            APP_REDIS_PORT: ${APP_REDIS_PORT:-6379}
 
-    mysql:
+    db:
         image: mysql:8.0.28-oracle
-        restart: unless-stopped
-
-
-        ports:
-            - "8378:3306"
+        hostname: db
         command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --authentication_policy=mysql_native_password
         environment:
-            MYSQL_DATABASE: components
-            MYSQL_USER: randy
-            MYSQL_PASSWORD: pw123
-            MYSQL_ROOT_PASSWORD: pw123
+            MYSQL_DATABASE: ${APP_DB_DATABASE:-app}
+            MYSQL_USER: ${APP_DB_USER:-app}
+            MYSQL_PASSWORD: ${APP_DB_PASSWORD:-app}
+            MYSQL_ROOT_PASSWORD: ${APP_DB_PASSWORD:-app}
+        ports:
+        - 8306:3306
         volumes:
-            - ./mysql-init:/docker-entrypoint-initdb.d
-        healthcheck:
-            test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
-            timeout: 20s
-            retries: 10
+            - mysqldata_db:/var/lib/mysql
+
     phpmyadmin:
         image: craisee.azurecr.io/phpmyadmin/phpmyadmin:latest
         ports:
         - 8090:80
         environment:
             PMA_HOSTS: >-
-                mysql,
-            PMA_USER: randy
-            PMA_PASSWORD: pw123
+                db,
+            PMA_USER: ${APP_DB_USER:-app}
+            PMA_PASSWORD: ${APP_DB_PASSWORD:-app}
             UPLOAD_LIMIT: 1024M
         restart: unless-stopped
 
