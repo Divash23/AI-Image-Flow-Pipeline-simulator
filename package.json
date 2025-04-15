@@ -29,7 +29,7 @@
     "shell": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && npm run shell:build && docker compose -p $npm_package_config_project_name -f docker-compose.dev.yml run --rm -u 0 --name aisee-$npm_package_config_project_name --service-ports app zsh || true && echo Stopping environment... && docker compose -p $npm_package_config_project_name -f docker-compose.dev.yml down",
     "shell:stop": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && docker compose -p $npm_package_config_project_name -f docker-compose.dev.yml down",
     "shell:join": "docker exec -it aisee-$npm_package_config_project_name zsh",
-    "example": "cp example/end-to-end-test/* images/"
+    "example": "timestamp=$(date '+%Y%m%d%H%M%S') && cp example/end-to-end-test/component-s1_20230601_default_myComponentType.jpg images/component-${timestamp}_20230601_default_myComponentType.jpg"
   },
   "author": "elunic AG",
   "license": "Proprietary",
