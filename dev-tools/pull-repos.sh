@@ -2,14 +2,15 @@
 
 # Array of repository URLs
 repos=(
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-ai-see-assist-backend.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-post-processor.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-file-watcher.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-uploader.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-engine-vision-connector.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-result-router.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-image-saver.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/customer/handtmann/handtmann-ai-see-assist-frontend-2-0.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/aisee-assist-backend.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/post-processor.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/image-saver.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/file-watcher.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/uploader.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/engine-vision-connector.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/result-router.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/image-saver.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/aisee-assist-frontend-2.git"
 )
 
 # Function to extract repository name from URL
