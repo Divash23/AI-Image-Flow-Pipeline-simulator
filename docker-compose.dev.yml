@@ -10,6 +10,7 @@ services:
       context: .
       dockerfile: _fixtures/dockerfiles/dev/Dockerfile
     image: aisee-default-line-inspector-dev
+    platform: linux/amd64
     hostname: aisee-default-line-inspector-dev
     working_dir: /app
     ports:
@@ -50,6 +51,7 @@ services:
       hostname: engine
       container_name: engine
       image: craisee.azurecr.io/engine-simulator:latest
+      platform: linux/amd64
       volumes:
           - ./dummy-inference-result.json:/app/response.json
           - line-inspector:/signals
@@ -92,6 +94,7 @@ services:
 
   phpmyadmin:
     image: craisee.azurecr.io/phpmyadmin/phpmyadmin:latest
+    platform: linux/amd64
     ports:
     - 8090:80
     environment:
@@ -109,6 +112,7 @@ services:
 
   network-manager:
     image: craisee.azurecr.io/network-manager
+    platform: linux/amd64
     network_mode: host
     restart: unless-stopped
     volumes:
