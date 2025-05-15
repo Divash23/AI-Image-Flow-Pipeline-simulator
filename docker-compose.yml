@@ -252,24 +252,24 @@ services:
             BCK_SEND_IMAGE: ${BCK_SEND_IMAGE:-true}
             BCK_SEND_INSPECTION_JSON: ${BCK_SEND_INSPECTION_JSON:-true}
             BCK_SEND_CAMERA_SETTINGS: ${BCK_SEND_CAMERA_SETTINGS:-true}
-            APP_DB_DATABASE: ${APP_DB_DATABASE:-app}
-            APP_DB_USER: ${APP_DB_USER:-app}
-            APP_DB_PASSWORD: ${APP_DB_PASSWORD:-app}
-            APP_DB_HOST: ${APP_DB_HOST:-db}
-            APP_DB_PORT: ${APP_DB_PORT:-3306}
-            APP_REDIS_URL: ${APP_REDIS_URL:-redis}
-            APP_REDIS_PASS: ${APP_REDIS_PASS:-redis}
-            APP_REDIS_PORT: ${APP_REDIS_PORT:-6379}
+            BCK_DB_DATABASE: ${BCK_DB_DATABASE:-app}
+            BCK_DB_USER: ${BCK_DB_USER:-app}
+            BCK_DB_PASSWORD: ${BCK_DB_PASSWORD:-app}
+            BCK_DB_HOST: ${BCK_DB_HOST:-db}
+            BCK_DB_PORT: ${BCK_DB_PORT:-3306}
+            BCK_REDIS_URL: ${BCK_REDIS_URL:-redis}
+            BCK_REDIS_PASS: ${BCK_REDIS_PASS:-redis}
+            BCK_REDIS_PORT: ${BCK_REDIS_PORT:-6379}
 
     db:
         image: mysql:8.0.28-oracle
         hostname: db
         command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --authentication_policy=mysql_native_password
         environment:
-            MYSQL_DATABASE: ${APP_DB_DATABASE:-app}
-            MYSQL_USER: ${APP_DB_USER:-app}
-            MYSQL_PASSWORD: ${APP_DB_PASSWORD:-app}
-            MYSQL_ROOT_PASSWORD: ${APP_DB_PASSWORD:-app}
+            MYSQL_DATABASE: ${BCK_DB_DATABASE:-app}
+            MYSQL_USER: ${BCK_DB_USER:-app}
+            MYSQL_PASSWORD: ${BCK_DB_PASSWORD:-app}
+            MYSQL_ROOT_PASSWORD: ${BCK_DB_PASSWORD:-app}
         ports:
         - 8306:3306
         volumes:
@@ -282,8 +282,8 @@ services:
         environment:
             PMA_HOSTS: >-
                 db,
-            PMA_USER: ${APP_DB_USER:-app}
-            PMA_PASSWORD: ${APP_DB_PASSWORD:-app}
+            PMA_USER: ${BCK_DB_USER:-app}
+            PMA_PASSWORD: ${BCK_DB_PASSWORD:-app}
             UPLOAD_LIMIT: 1024M
         restart: unless-stopped
 

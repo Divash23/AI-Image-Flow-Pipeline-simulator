@@ -43,9 +43,9 @@ services:
         - ./.env.local
     environment:
       NODE_ENV: development
-      APP_REDIS_URL: redis
-      APP_REDIS_PASS: "redis-password"
-      APP_REDIS_PORT: 6379
+      BCK_REDIS_URL: redis
+      BCK_REDIS_PASS: "redis-password"
+      BCK_REDIS_PORT: 6379
 
   engine:
       hostname: engine
