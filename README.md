@@ -19,6 +19,7 @@ This project contains the development environment and scripts for the AI.SEE Def
 - Docker Compose
 - Node.js (for local development)
 - Git
+- Azure Container Registry access
 
 ## Getting Started
 
@@ -35,7 +36,10 @@ This project contains the development environment and scripts for the AI.SEE Def
 
 To start the development environment:
 
-1. Log in to the Azure Container Registry and pull the necessary repositories:
+1. Log in to the Azure Container Registry and pull the necessary Docker images:
+
+   **Note:** You will need the Azure service principal password to authenticate. Contact DevOps to obtain the password, then replace `{password}` in `dev-tools/login-to-registry.sh` with the actual password before running this command.
+
    ```
    npm run pull
 
@@ -131,7 +135,7 @@ Place your logo as `customerLogos/logo.png` (PNG format with transparency recomm
 
 ## Available Scripts
 
-- `npm run pull`: Log in to the Azure Container Registry and pull necessary repositories
+- `npm run pull`: Log in to the Azure Container Registry and pull necessary Docker images
 - `npm install`: Install dependencies for all services
 - `npm run dev`: Start all services in development mode
 - `npm run dev:backend`: Start only the backend service
