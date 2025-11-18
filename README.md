@@ -78,6 +78,39 @@ To start the development environment:
 
    This will copy a predefined image into the file-watcher
 
+## Development Without Private Registry Access
+
+If you don't have access to the private Azure Container Registry (craisee.azurecr.io), you can build the engine simulator locally:
+
+1. Clone the engine-simulator repository:
+   ```
+   git clone https://gitlab.elunic.software/ai.see/line-operator/modular-software-toolkit/engine-simulator.git engine-simulator
+   ```
+
+2. Build the engine-simulator Docker image:
+   ```
+   cd engine-simulator
+   docker build -t engine-simulator:local .
+   cd ..
+   ```
+
+3. Update the `docker-compose.dev.yml` file to use the local image:
+   - Change line 53 from:
+     ```yaml
+     image: craisee.azurecr.io/engine-simulator:latest
+     ```
+     to:
+     ```yaml
+     image: engine-simulator:local
+     ```
+
+4. Comment out non-critical services in `docker-compose.dev.yml`:
+   - Comment out the `phpmyadmin` service (lines 95-105)
+   - Comment out the `network-manager` service (lines 113-121)
+   - Remove `phpmyadmin` and `network-manager` from the `depends_on` list in the `app` service (lines 25-26)
+
+5. Follow the normal launch steps starting from `npm run shell`
+
 ## Forking for project
 
 ### Project Naming
