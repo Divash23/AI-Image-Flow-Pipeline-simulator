@@ -232,7 +232,8 @@ services:
         restart: unless-stopped
 
         depends_on:
-            - db
+            db:
+                condition: service_healthy
         ports:
             - "5000:5000"
             - "5001:5001"
@@ -270,10 +271,17 @@ services:
             MYSQL_USER: ${BCK_DB_USER:-app}
             MYSQL_PASSWORD: ${BCK_DB_PASSWORD:-app}
             MYSQL_ROOT_PASSWORD: ${BCK_DB_PASSWORD:-app}
+        restart: unless-stopped
         ports:
         - 8306:3306
         volumes:
             - mysqldata_db:/var/lib/mysql
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${BCK_DB_PASSWORD:-app}"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
 
     phpmyadmin:
         image: craisee.azurecr.io/phpmyadmin/phpmyadmin:latest
