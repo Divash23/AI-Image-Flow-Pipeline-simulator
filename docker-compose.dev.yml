@@ -14,10 +14,13 @@ services:
     hostname: aisee-default-line-inspector-dev
     working_dir: /app
     ports:
-      - 8888:8888
+      - 1502:502
+      - 4840:4840
       - 5000:5000
       - 5001:5001
+      - 5010:5010
       - 5173:5173
+      - 8888:8888
     depends_on:
       - redis
       - engine
@@ -40,7 +43,6 @@ services:
       - ./_logs:/_logs
     env_file:
         - ./.env
-        - ./.env.local
     environment:
       NODE_ENV: development
       BCK_REDIS_URL: redis

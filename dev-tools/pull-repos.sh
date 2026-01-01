@@ -9,7 +9,7 @@ repos=(
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/uploader.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/engine-vision-connector.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/result-router.git"
-    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/image-saver.git"
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/plc-hub.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/aisee-assist-frontend-2.git"
 )
 
