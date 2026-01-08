@@ -3,6 +3,7 @@ version: '3.8'
 volumes:
   line-inspector: {}
   mysqldata_db: {}
+  recipe-data: {}  # Shared volume for custom recipes/profiles
 
 services:
   app:
@@ -27,6 +28,7 @@ services:
       - db
       - network-manager
       - phpmyadmin
+      - camera-simulator
     group_add:
       - "${DOCKER_GROUP_ID}"
     volumes:
@@ -41,6 +43,11 @@ services:
       - ./uploader:/uploader
       - ./results:/results
       - ./_logs:/_logs
+      - ./sequences:/app/_repos/camera-orchestrator/sequences
+      # Recipe system volumes
+      - ./recipes/factory:/app/recipes/factory:ro
+      - ./profiles/factory:/app/profiles/factory:ro
+      - recipe-data:/data
     env_file:
         - ./.env
     environment:
@@ -121,3 +128,32 @@ services:
       - line-inspector:/signals
     env_file:
       - ./.env
+
+  camera-simulator:
+    build:
+      context: ./dev-tools/camera-simulator
+      dockerfile: Dockerfile
+    image: camera-simulator:dev
+    hostname: camera-simulator
+    container_name: camera-simulator
+    depends_on:
+      - redis
+    volumes:
+      - line-inspector:/signals
+    env_file:
+      - ./.env
+    environment:
+      # Camera identification
+      CAMERA_ID: sim-cam-1
+      # Redis (uses REDIS_HOST/REDIS_PORT from .env)
+      # ZMQ output - sends to same endpoint as file-watcher (EVC input)
+      CAM_SIM_ZMQ_OUTPUT: ipc:///signals/nwf.1
+      CAM_SIM_ZMQ_SOCKET_TYPE: pub
+      # Trigger channel (camera:trigger from Camera Orchestrator)
+      CAM_SIM_TRIGGER_CHANNEL: camera:trigger
+      # Image settings
+      CAM_SIM_IMAGE_WIDTH: 640
+      CAM_SIM_IMAGE_HEIGHT: 480
+      CAM_SIM_IMAGE_CHANNELS: 3
+      CAM_SIM_TEST_PATTERN: gradient
+    restart: unless-stopped

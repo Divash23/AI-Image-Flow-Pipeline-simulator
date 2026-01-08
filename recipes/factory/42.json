@@ -1,0 +1,11 @@
+{
+  "id": "42",
+  "name": "Default Inspection Recipe",
+  "description": "Standard inspection recipe for general use",
+  "source": "factory",
+  "isLocked": true,
+  "sequenceName": "test-simulator",
+  "evaluationProfileId": "standard-quality",
+  "createdAt": "2024-01-15T10:00:00Z",
+  "updatedAt": "2024-01-15T10:00:00Z"
+}

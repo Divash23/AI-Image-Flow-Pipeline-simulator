@@ -1,0 +1,18 @@
+{
+  "id": "strict-quality",
+  "name": "Strict Quality Check",
+  "description": "High sensitivity for premium products",
+  "source": "factory",
+  "isLocked": true,
+  "labelRules": {
+    "nokLabels": ["scratch", "dent", "crack", "paint_defect", "contamination"],
+    "labelThresholds": {
+      "scratch": 0.7,
+      "dent": 0.6,
+      "crack": 0.3,
+      "paint_defect": 0.8,
+      "contamination": 0.5
+    },
+    "defaultThreshold": 0.5
+  }
+}

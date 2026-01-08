@@ -1,0 +1,14 @@
+{
+  "id": "standard-quality",
+  "name": "Standard Quality Check",
+  "description": "Balanced sensitivity for regular products",
+  "source": "factory",
+  "isLocked": true,
+  "labelRules": {
+    "nokLabels": ["scratch", "dent", "crack"],
+    "labelThresholds": {
+      "crack": 0.4
+    },
+    "defaultThreshold": 0.6
+  }
+}
