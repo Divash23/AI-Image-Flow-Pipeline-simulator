@@ -103,6 +103,10 @@ services:
             - ./.env
         volumes:
             - line-inspector:/signals
+            # Recipe system volumes
+            - ./recipes/factory:/app/recipes/factory:ro
+            - ./profiles/factory:/app/profiles/factory:ro
+            - recipe-data:/data
         ipc: "host"
         restart: unless-stopped
         depends_on:
@@ -244,6 +248,10 @@ services:
             - ./results:/app/results
             - line-inspector:/signals
             - /var/run/docker.sock:/var/run/docker.sock
+            # Recipe system volumes (shared with post-processor)
+            - ./recipes/factory:/app/recipes/factory:ro
+            - ./profiles/factory:/app/profiles/factory:ro
+            - recipe-data:/data
         env_file:
                     - ./.env
         environment:
@@ -298,6 +306,7 @@ services:
 volumes:
     line-inspector:
     mysqldata_db:
+    recipe-data:  # Shared volume for custom recipes/profiles
 
 networks:
     default:

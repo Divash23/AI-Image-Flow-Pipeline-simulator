@@ -1,0 +1,11 @@
+{
+  "id": "maxion-black-v1",
+  "name": "Maxion Black Rim",
+  "description": "Standard inspection for black painted rims",
+  "source": "factory",
+  "isLocked": true,
+  "sequenceName": "maxion-black",
+  "evaluationProfileId": "strict-quality",
+  "createdAt": "2024-01-15T10:00:00Z",
+  "updatedAt": "2024-01-15T10:00:00Z"
+}

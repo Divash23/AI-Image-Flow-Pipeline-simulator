@@ -1,0 +1,36 @@
+{
+  "name": "test-simulator",
+  "description": "Test sequence for camera simulator - 2 steps",
+  "sequence": [
+    {
+      "start_time_ms": 0,
+      "image": ["sim-cam-1"],
+      "light": [],
+      "filename": "%timestamp%_test_step1",
+      "metadata": {
+        "stage": "step_1",
+        "camera": "sim-cam-1",
+        "description": "First capture"
+      },
+      "camera_settings": {
+        "exposure_time_us": 10000,
+        "gain": 1.0
+      }
+    },
+    {
+      "start_time_ms": 500,
+      "image": ["sim-cam-1"],
+      "light": [],
+      "filename": "%timestamp%_test_step2",
+      "metadata": {
+        "stage": "step_2",
+        "camera": "sim-cam-1",
+        "description": "Second capture"
+      },
+      "camera_settings": {
+        "exposure_time_us": 15000,
+        "gain": 2.0
+      }
+    }
+  ]
+}

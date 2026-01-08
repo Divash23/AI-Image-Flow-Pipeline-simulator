@@ -9,3 +9,13 @@ _logs/
 /predicted_data/
 
 .env.local
+
+# Cloned repositories (managed separately)
+_repos/
+
+# Test/debug files
+trigger.log
+*.log
+
+# Implementation notes (not part of codebase)
+config/
