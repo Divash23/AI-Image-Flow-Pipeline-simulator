@@ -3,7 +3,6 @@ version: '3.8'
 volumes:
   line-inspector: {}
   mysqldata_db: {}
-  recipe-data: {}  # Shared volume for custom recipes/profiles
 
 services:
   app:
@@ -44,10 +43,8 @@ services:
       - ./results:/results
       - ./_logs:/_logs
       - ./sequences:/app/_repos/camera-orchestrator/sequences
-      # Recipe system volumes
-      - ./recipes/factory:/app/recipes/factory:ro
-      - ./profiles/factory:/app/profiles/factory:ro
-      - recipe-data:/data
+      - ./recipes:/data/recipes
+      - ./profiles:/data/profiles
     env_file:
         - ./.env
     environment:

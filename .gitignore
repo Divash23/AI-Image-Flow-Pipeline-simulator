@@ -8,6 +8,12 @@ _logs/
 # Predicted data
 /predicted_data/
 
+# Custom recipes and profiles (runtime data, keep folder structure)
+recipes/custom/*
+!recipes/custom/.gitkeep
+profiles/custom/*
+!profiles/custom/.gitkeep
+
 .env.local
 
 # Cloned repositories (managed separately)
