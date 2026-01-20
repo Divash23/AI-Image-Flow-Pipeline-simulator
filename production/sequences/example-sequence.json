@@ -1,0 +1,51 @@
+{
+  "name": "example-sequence",
+  "description": "Example capture sequence for cam1 - 5 steps with 500ms intervals",
+  "sequence": [
+    {
+      "start_time_ms": 0,
+      "image": ["cam1"],
+      "light": ["cam1"],
+      "light_start_offset": 0,
+      "filename": "%timestamp%_capture_step1",
+      "metadata": { "stage": "step_1", "camera": "cam1" },
+      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+    },
+    {
+      "start_time_ms": 500,
+      "image": ["cam1"],
+      "light": ["cam1"],
+      "light_start_offset": 0,
+      "filename": "%timestamp%_capture_step2",
+      "metadata": { "stage": "step_2", "camera": "cam1" },
+      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+    },
+    {
+      "start_time_ms": 1000,
+      "image": ["cam1"],
+      "light": ["cam1"],
+      "light_start_offset": 0,
+      "filename": "%timestamp%_capture_step3",
+      "metadata": { "stage": "step_3", "camera": "cam1" },
+      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+    },
+    {
+      "start_time_ms": 1500,
+      "image": ["cam1"],
+      "light": ["cam1"],
+      "light_start_offset": 0,
+      "filename": "%timestamp%_capture_step4",
+      "metadata": { "stage": "step_4", "camera": "cam1" },
+      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+    },
+    {
+      "start_time_ms": 2000,
+      "image": ["cam1"],
+      "light": ["cam1"],
+      "light_start_offset": 0,
+      "filename": "%timestamp%_capture_step5",
+      "metadata": { "stage": "step_5", "camera": "cam1" },
+      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+    }
+  ]
+}
