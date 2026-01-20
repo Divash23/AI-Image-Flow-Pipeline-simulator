@@ -1,0 +1,42 @@
+{
+    "default": {
+        "VITE_BACKEND_HOST": "auto",
+        "VITE_BACKEND_PORT": "5100",
+        "VITE_HISTORY_IMAGES": "24",
+        "VITE_HUMAN_DEFECT_TYPES": {
+            "Scratch": { "color": "#FF57221A", "textColor": "#FF5722" },
+            "Dent": { "color": "#9C27B01A", "textColor": "#9C27B0" },
+            "Stain": { "color": "#4CAF501A", "textColor": "#4CAF50" },
+            "Crack": { "color": "#2196F31A", "textColor": "#2196F3" },
+            "Chip": { "color": "#FFC1071A", "textColor": "#FFC107" },
+            "Discoloration": { "color": "#6073741A", "textColor": "#607374" }
+        },
+        "VITE_CUSTOMER_LOGO": "/customerLogos/logo.png",
+        "VITE_SERVICE_CONTRACT": "gold",
+        "VITE_THRESHOLD": "0.5",
+        "VITE_APP_TITLE": "",
+        "VITE_INITIAL_SIZE": "",
+        "VITE_CAMERA_ID": "",
+        "VITE_VIEW_BUTTONS": "",
+        "VITE_DEFAULT_LANGUAGE": "en",
+        "VITE_FEATURE_MULTI_LANGUAGE": "true",
+        "VITE_LABEL_LINE_WIDTH": "28",
+        "VITE_DISPLAY_DETECTION_SCORE": "true",
+        "VITE_PAGE_SIZE": "25",
+        "VITE_DISABLE_STATISTICS": "false",
+        "VITE_DISABLE_RULE_ENGINE": "true",
+        "VITE_SHOW_LIVE_VIEW": "true",
+        "VITE_CAPTURE_BUTTON": "true",
+        "VITE_CAMERAS": {
+            "Camera 1": {
+                "address": "localhost",
+                "port": "8765"
+            }
+        },
+        "VITE_CAMERA_GRID_ROWS": "6",
+        "VITE_CAMERA_GRID_COLS": "8",
+        "VITE_CAMERA_TILE_WIDTH": "4096",
+        "VITE_CAMERA_TILE_HEIGHT": "3000",
+        "VITE_CAMERA_OVERLAP_PERCENTAGE": "0.35"
+    }
+}

@@ -1,0 +1,323 @@
+version: '3.8'
+
+volumes:
+  line-inspector:
+  mysqldata:
+
+services:
+  # ============================================
+  # INFRASTRUCTURE
+  # ============================================
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    hostname: redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis:/data
+    networks:
+      default:
+        aliases:
+          - redis
+
+  db:
+    image: mysql:8.0.28-oracle
+    container_name: db
+    hostname: db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --authentication_policy=mysql_native_password
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-app}
+      MYSQL_USER: ${DB_USER:-app}
+      MYSQL_PASSWORD: ${DB_PASS:-app}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-app}
+    restart: unless-stopped
+    ports:
+      - "8406:3306"
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASS:-app}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  phpmyadmin:
+    image: craisee.azurecr.io/phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    ports:
+      - "8190:80"
+    environment:
+      PMA_HOSTS: db
+      PMA_USER: ${DB_USER:-app}
+      PMA_PASSWORD: ${DB_PASS:-app}
+      UPLOAD_LIMIT: 1024M
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ============================================
+  # CAMERA ADAPTER
+  # ============================================
+
+  genicam-adapter-cam1:
+    image: craisee.azurecr.io/shotgun-genicam-adapter:de5abe44
+    network_mode: host
+    container_name: genicam-adapter-cam1
+    environment:
+      - CAMERA_ID=cam1
+      - CAMERA_IP=10.0.1.1
+      - CAMERA_REDIS_HOST=localhost
+      - CAMERA_REDIS_PORT=6379
+      - CAMERA_REDIS_TRIGGER_CHANNEL=camera:trigger
+      - CAMERA_IPCPORT=ipc:///signals/camera.out
+      - CAMERA_STATUSPORT=ipc:///signals/camera-status-cam1.out
+      - CAMERA_SETTINGSFILE=/app/settings.json
+      - CAMERA_VERBOSITY=1
+      - CAMERA_STROBE0_LINE=Line0
+      - CAMERA_STROBE1_LINE=Line1
+      - CAMERA_STROBE2_LINE=Line2
+    volumes:
+      - ./config/camera-settings.json:/app/settings.json:ro
+      - line-inspector:/signals
+    ipc: "host"
+    restart: unless-stopped
+
+  # ============================================
+  # AI.SEE PIPELINE SERVICES
+  # ============================================
+
+  engine-vision-connector:
+    image: craisee.azurecr.io/engine-vision-connector:v2.2.1
+    container_name: engine-vision-connector
+    env_file:
+      - ./.env
+    environment:
+      - EVC_ZMQ_INPUT=ipc:///signals/camera.out
+      - EVC_ZMQ_ENGINE=ipc:///signals/engine.in
+      - EVC_ZMQ_OUTPUT=ipc:///signals/pp.in
+      - EVC_NET_ENGINE_URL=engine
+      - EVC_NET_ENGINE_PORT=80
+      - EVC_REDIS_HOST=redis
+      - EVC_REDIS_PORT=6379
+    volumes:
+      - ./predicted:/app/predicted_data
+      - line-inspector:/signals
+    ipc: "host"
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - engine
+
+  engine:
+    image: craisee.azurecr.io/engine-simulator:latest
+    container_name: engine
+    hostname: engine
+    volumes:
+      - ./config/dummy-inference-result.json:/app/response.json
+      - line-inspector:/signals
+    env_file:
+      - ./.env
+    environment:
+      - TZ=Europe/Berlin
+      - IPCConnection=ipc:///signals/engine.in
+      - LOGS_FOLDER=./tmp/logs
+      - RESULTS_FOLDER=/results
+      - TRT_CACHED_MODULES_FOLDER=tmp/trt_cached_modules
+      - TRAIN_DATASET_FOLDER=./uploads/training_data/train
+      - ENGINE_RGB_INPUT=${ENGINE_RGB_INPUT}
+      - PORT=8183
+    ipc: "host"
+    restart: always
+
+  post-processor:
+    image: craisee.azurecr.io/post-processor:v4.1.2
+    container_name: post-processor
+    env_file:
+      - ./.env
+    volumes:
+      - line-inspector:/signals
+    ipc: "host"
+    restart: unless-stopped
+    depends_on:
+      - redis
+
+  result-router:
+    image: craisee.azurecr.io/result-router:v3.2.0
+    container_name: result-router
+    env_file:
+      - ./.env
+    volumes:
+      - line-inspector:/signals
+    ipc: "host"
+    restart: unless-stopped
+    depends_on:
+      - post-processor
+
+  image-saver:
+    image: craisee.azurecr.io/image-saver:v4.3.0
+    container_name: image-saver
+    env_file:
+      - ./.env
+    volumes:
+      - line-inspector:/signals
+      - ./uploader:/uploader
+      - ./results:/results
+    ipc: "host"
+    restart: unless-stopped
+    depends_on:
+      - result-router
+
+  uploader:
+    image: craisee.azurecr.io/uploader:v3.1.3
+    container_name: uploader
+    env_file:
+      - ./.env
+    volumes:
+      - line-inspector:/signals
+      - ./uploader:/uploader
+    ipc: "host"
+    restart: unless-stopped
+    ports:
+      - "9190:9090"
+    depends_on:
+      - image-saver
+
+  # ============================================
+  # AI.SEE ASSIST (Frontend + Backend)
+  # ============================================
+
+  backend:
+    image: craisee.azurecr.io/aisee-assist-backend:v5.0.0-beta
+    container_name: backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "5100:5000"
+      - "5101:5001"
+    volumes:
+      - ./config/camera-settings.json:/app/camera-settings.json
+      - ./config/frontend-config.json:/app/frontend-config.json
+      - ./results:/results
+      - ./results:/app/results
+      - ./sequences:/camera-orchestrator-sequences:ro
+      - line-inspector:/signals
+      - /var/run/docker.sock:/var/run/docker.sock
+    env_file:
+      - ./.env
+    environment:
+      BCK_ZMQ_INPUT: ${BCK_ZMQ_INPUT:-ipc:///signals/rr.bck}
+      BCK_ZMQ_IMS: ${BCK_ZMQ_IMS:-ipc:///signals/bck.ims}
+      BCK_NET_SERVER_PORT: ${BCK_NET_SERVER_PORT:-5001}
+      BCK_SEND_IMAGE: ${BCK_SEND_IMAGE:-true}
+      BCK_SEND_INSPECTION_JSON: ${BCK_SEND_INSPECTION_JSON:-true}
+      BCK_SEND_CAMERA_SETTINGS: ${BCK_SEND_CAMERA_SETTINGS:-true}
+      BCK_DB_DATABASE: ${DB_NAME:-app}
+      BCK_DB_USER: ${DB_USER:-app}
+      BCK_DB_PASSWORD: ${DB_PASS:-app}
+      BCK_DB_HOST: db
+      BCK_DB_PORT: 3306
+      BCK_REDIS_HOST: redis
+      BCK_REDIS_URL: redis
+      BCK_REDIS_PORT: 6379
+
+  frontend:
+    image: craisee.azurecr.io/aisee-assist-frontend-2:v5.0.1-beta
+    container_name: frontend
+    restart: unless-stopped
+    ports:
+      - "8080:4173"
+    volumes:
+      - ./config/frontend-config.json:/app/dist/frontend-config.json:ro
+    depends_on:
+      - backend
+
+  network-manager:
+    image: craisee.azurecr.io/network-manager:cb99131a
+    container_name: network-manager
+    restart: unless-stopped
+    volumes:
+      - line-inspector:/signals
+    env_file:
+      - ./.env
+
+  # ============================================
+  # CAMERA ORCHESTRATOR
+  # ============================================
+
+  camera-orchestrator:
+    image: craisee.azurecr.io/shotgun-camera-orchestrator:v1.1.0
+    container_name: camera-orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./uploader:/app/uploader
+      - ./results:/app/results
+      - ./sequences:/app/sequences
+      - line-inspector:/signals
+    ports:
+      - "3101:3001"
+    environment:
+      NODE_ENV: production
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      IMS_ZMQ_RR: ipc:///signals/rr.ims
+      IMS_ZMQ_BCK: ipc:///signals/bck.ims
+      IMS_ZMQ_UPL: ipc:///signals/ims.upl
+      IMS_UPL_ENABLED: "true"
+      IMS_PATH_STORE_UPL: ./uploader
+      IMS_PATH_STORE_LOCAL: ./results
+      IMS_STORE_ORIGINAL_FILENAME: "false"
+    ipc: "host"
+    networks:
+      - default
+    depends_on:
+      redis:
+        condition: service_started
+
+  # ============================================
+  # PLC HUB
+  # ============================================
+
+  plc-hub:
+    image: craisee.azurecr.io/plc-hub:v1.0.0
+    container_name: plc-hub
+    restart: unless-stopped
+    ports:
+      - "5010:5010"
+    environment:
+      NODE_ENV: production
+      HUB_HTTP_PORT: 5010
+      HUB_LOG_LEVEL: ${LOG_LEVEL:-info}
+      HUB_ZMQ_ADDRESS: ipc:///signals/rr.trp
+      HUB_ZMQ_RECONNECT_INTERVAL_MS: 5000
+      HUB_HEARTBEAT_INTERVAL_MS: 500
+      HUB_AGGREGATION_EXPECTED_COUNT: ${HUB_AGGREGATION_EXPECTED_COUNT:-1}
+      HUB_AGGREGATION_TIMEOUT_MS: 60000
+      HUB_SIGNALS_CONFIG_PATH: /app/config/standard_signals.json
+      HUB_MODBUS_REGISTER_MAP_PATH: /app/config/modbus_register_map.json
+      HUB_ADAPTER_MODBUS_ENABLED: ${HUB_ADAPTER_MODBUS_ENABLED:-false}
+      MODBUS_PORT: 502
+      MODBUS_POLLING_INTERVAL_MS: 100
+      HUB_ADAPTER_OPCUA_ENABLED: "false"
+      HUB_REDIS_HOST: redis
+      HUB_REDIS_PORT: 6379
+      HUB_PP_RECIPE_ENDPOINT: ipc:///signals/pp.in
+      HUB_PP_RECIPE_TIMEOUT_MS: 5000
+    volumes:
+      - line-inspector:/signals
+    ipc: "host"
+    depends_on:
+      - redis
+      - post-processor
+
+networks:
+  default:
+    driver: bridge
