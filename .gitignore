@@ -17,7 +17,16 @@ profiles/custom/*
 .env.local
 
 # Cloned repositories (managed separately)
-_repos/
+#_repos/
+
+# SSL certificates (generated locally, keep directory structure)
+production-MST-3.0/config/certs/**/*.key
+production-MST-3.0/config/certs/**/*.crt
+production-MST-3.0/config/certs/**/*.pem
+!production-MST-3.0/config/certs/**/.gitkeep
+
+# mkcert binary (download locally as needed)
+mkcert-*
 
 # Test/debug files
 *.log
