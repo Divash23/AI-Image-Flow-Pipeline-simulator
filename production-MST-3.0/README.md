@@ -11,7 +11,14 @@ production/
 ├── config/
 │   ├── camera-settings.json    # Camera configuration
 │   ├── frontend-config.json    # Frontend UI configuration
-│   └── dummy-inference-result.json  # Engine simulator response
+│   ├── dummy-inference-result.json  # Engine simulator response
+│   ├── nginx/                  # Nginx reverse proxy configuration
+│   │   ├── nginx.conf
+│   │   └── conf.d/
+│   │       ├── localhost.conf                  # HTTP config (always active)
+│   │       └── localhost-ssl.conf.disabled     # HTTPS config (enable manually)
+│   └── certs/                  # SSL certificates
+│       └── localhost/          # Localhost certificates
 ├── results/                    # Inspection results (IMS + backend)
 ├── uploader/                   # Upload queue
 ├── redis/                      # Redis persistence
@@ -44,14 +51,17 @@ production/
    ```
 
 4. **Access the frontend:**
-   - Open http://localhost:8080 in your browser
+   - HTTP: http://localhost:8080
+   - HTTPS: https://localhost (requires setup, see HTTPS Configuration)
    - phpMyAdmin: http://localhost:8190
 
 ## Services
 
 | Service | Port | Description |
 |---------|------|-------------|
-| Frontend | 8080 | AI.SEE Assist UI |
+| Nginx | 8080 | HTTP reverse proxy |
+| Nginx | 443 | HTTPS reverse proxy (if enabled) |
+| Frontend | - | AI.SEE Assist UI (via nginx) |
 | Backend API | 5100 | REST API |
 | Backend WebSocket | 5101 | Real-time updates |
 | Redis | 6379 | Message broker |
@@ -78,6 +88,92 @@ Edit `config/frontend-config.json` to configure:
 
 ### Capture Sequences
 Add sequence files to `sequences/` directory. See `example-sequence.json` for format.
+
+### HTTPS Configuration
+
+The frontend is served via nginx reverse proxy. HTTP works out of the box on port 8080. HTTPS on port 443 is disabled by default and requires certificate setup.
+
+#### Trusted HTTPS with mkcert (Recommended)
+
+Use [mkcert](https://github.com/FiloSottile/mkcert) to generate locally-trusted certificates without browser warnings.
+
+##### Linux (Ubuntu/Debian)
+
+1. **Install mkcert:**
+   ```bash
+   sudo apt install libnss3-tools
+   curl -JLO "https://dl.filippo.io/mkcert/latest?for=linux/amd64"
+   chmod +x mkcert-v*-linux-amd64
+   sudo mv mkcert-v*-linux-amd64 /usr/local/bin/mkcert
+   ```
+
+2. **Install the local CA:**
+   ```bash
+   mkcert -install
+   ```
+
+3. **Generate localhost certificates:**
+   ```bash
+   cd config/certs/localhost
+   mkcert -key-file server.key -cert-file server.crt localhost 127.0.0.1 ::1
+   ```
+
+4. **Enable HTTPS nginx config:**
+   ```bash
+   mv config/nginx/conf.d/localhost-ssl.conf.disabled config/nginx/conf.d/localhost-ssl.conf
+   ```
+
+5. **Restart nginx:**
+   ```bash
+   docker-compose restart nginx
+   ```
+
+6. **Access via HTTPS:** https://localhost
+
+##### WSL2 (Windows Subsystem for Linux)
+
+When running in WSL2, browsers run on Windows and need the CA installed in Windows too:
+
+1. **Complete steps 1-5 from Linux setup above**
+
+2. **Copy CA certificate to Windows:**
+   ```bash
+   cp "$(mkcert -CAROOT)/rootCA.pem" /mnt/c/Users/Public/mkcert-rootCA.crt
+   ```
+
+3. **Install CA in Windows (choose one method):**
+
+   **GUI method:**
+   - Double-click `C:\Users\Public\mkcert-rootCA.crt`
+   - Click "Install Certificate..." → "Local Machine" → Next
+   - Select "Place all certificates in the following store" → Browse
+   - Select "Trusted Root Certification Authorities" → OK → Next → Finish
+
+   **PowerShell (run as Administrator):**
+   ```powershell
+   Import-Certificate -FilePath "C:\Users\Public\mkcert-rootCA.crt" -CertStoreLocation Cert:\LocalMachine\Root
+   ```
+
+4. **Restart your browser** and access https://localhost
+
+#### Self-Signed Certificates (Browser Warnings)
+
+If you don't need trusted certificates, use OpenSSL (browsers will show security warnings):
+
+```bash
+# Generate self-signed certificate
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout config/certs/localhost/server.key \
+  -out config/certs/localhost/server.crt \
+  -subj "/CN=localhost" \
+  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+
+# Enable HTTPS config
+mv config/nginx/conf.d/localhost-ssl.conf.disabled config/nginx/conf.d/localhost-ssl.conf
+
+# Restart nginx
+docker-compose restart nginx
+```
 
 ## Data Directories
 
