@@ -1,5 +1,3 @@
-version: '3.8'
-
 volumes:
   line-inspector:
   mysqldata:
@@ -231,7 +229,7 @@ services:
       BCK_REDIS_PORT: 6379
 
   frontend:
-    image: craisee.azurecr.io/aisee-assist-frontend-2:v5.0.3-beta
+    image: craisee.azurecr.io/aisee-assist-frontend-2:v5.0.4-beta
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
@@ -298,8 +296,6 @@ services:
       IMS_PATH_STORE_LOCAL: ./results
       IMS_STORE_ORIGINAL_FILENAME: "false"
     ipc: "host"
-    networks:
-      - default
     depends_on:
       redis:
         condition: service_started
