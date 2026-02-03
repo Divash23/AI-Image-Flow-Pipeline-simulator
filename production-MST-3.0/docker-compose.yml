@@ -229,7 +229,7 @@ services:
       BCK_REDIS_PORT: 6379
 
   frontend:
-    image: craisee.azurecr.io/aisee-assist-frontend-2:v5.0.5-beta
+    image: craisee.azurecr.io/aisee-assist-frontend-2:v5.0.4-beta
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
