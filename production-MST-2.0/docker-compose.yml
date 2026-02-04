@@ -116,6 +116,8 @@ services:
       - redis
       - engine
 
+  # ENGINE: Simulator (no GPU). When replacing with real engine, GPU allocation is REQUIRED.
+  # Add deploy.resources.reservations.devices with nvidia driver + gpu capability.
   engine:
     image: craisee.azurecr.io/engine-simulator:latest
     container_name: engine

@@ -26,6 +26,23 @@ production/
 - Docker and Docker Compose installed
 - Access to Azure Container Registry (craisee.azurecr.io)
 - Network access to camera hardware (if using real cameras)
+- **When using the real AI engine (not simulator):** NVIDIA GPU, NVIDIA Container Toolkit, nvidia runtime
+
+## GPU Requirements for Real Engine
+
+The default docker-compose uses the **engine simulator** (no GPU needed). When replacing it with the **real AI engine** for production, **GPU resources must be allocated**:
+
+```yaml
+engine:
+  image: craisee.azurecr.io/engine:latest
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+```
 
 ## Quick Start
 
