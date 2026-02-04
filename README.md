@@ -5,13 +5,14 @@ This project contains the development environment and scripts for the AI.SEE Def
 ## Table of Contents
 
 1. [Prerequisites](#prerequisites)
-2. [Getting Started](#getting-started)
-3. [Launching the Development Environment](#launching-the-development-environment)
-4. [Forking for project](#forking-for-project)
-5. [Available Scripts](#available-scripts)
-6. [Loading precomputed engine results from JSON files](#loading-precomputed-engine-results-from-json-files)
-7. [Stopping the Environment](#stopping-the-environment)
-8. [Troubleshooting](#troubleshooting)
+2. [GPU Requirements for Real Engine](#gpu-requirements-for-real-engine)
+3. [Getting Started](#getting-started)
+4. [Launching the Development Environment](#launching-the-development-environment)
+5. [Forking for project](#forking-for-project)
+6. [Available Scripts](#available-scripts)
+7. [Loading precomputed engine results from JSON files](#loading-precomputed-engine-results-from-json-files)
+8. [Stopping the Environment](#stopping-the-environment)
+9. [Troubleshooting](#troubleshooting)
 
 ## Prerequisites
 
@@ -20,6 +21,26 @@ This project contains the development environment and scripts for the AI.SEE Def
 - Node.js (for local development)
 - Git
 - Azure Container Registry access
+
+## GPU Requirements for Real Engine
+
+The default docker-compose uses the **engine simulator**, which does not require a GPU. When replacing the simulator with the **real AI engine** for production deployment, **GPU resources must be allocated** to the engine container.
+
+Add the following to the engine service in docker-compose:
+
+```yaml
+engine:
+  image: craisee.azurecr.io/engine:latest  # Real engine image
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+```
+
+**Prerequisites:** NVIDIA GPU with CUDA support, NVIDIA Container Toolkit installed, Docker configured with nvidia runtime.
 
 ## Getting Started
 
