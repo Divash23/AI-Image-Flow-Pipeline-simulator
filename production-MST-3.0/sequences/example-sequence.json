@@ -1,51 +1,87 @@
 {
-  "name": "example-sequence",
-  "description": "Example capture sequence for cam1 - 5 steps with 500ms intervals",
+  "description": "Example capture sequence for Basler-acA1920-48gm-40741998 - 5 steps with 500ms intervals, all lights enabled",
   "sequence": [
     {
+      "id": "step-1770295788740-0",
       "start_time_ms": 0,
-      "image": ["cam1"],
-      "light": ["cam1"],
+      "image": [
+        "Basler-acA1920-48gm-40741998"
+      ],
+      "light": [],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step1",
-      "metadata": { "stage": "step_1", "camera": "cam1" },
-      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+      "camera_settings": {
+        "exposure_time_us": 20300,
+        "gain": 2.0,
+        "strobe_duration_us": 30000,
+        "strobe_delay_us": 0
+      }
     },
     {
+      "id": "step-1770295788740-1",
       "start_time_ms": 500,
-      "image": ["cam1"],
-      "light": ["cam1"],
+      "image": [
+        "Basler-acA1920-48gm-40741998"
+      ],
+      "light": [],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step2",
-      "metadata": { "stage": "step_2", "camera": "cam1" },
-      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+      "camera_settings": {
+        "exposure_time_us": 30000,
+        "gain": 2.0,
+        "strobe_duration_us": 30000,
+        "strobe_delay_us": 0
+      }
     },
     {
+      "id": "step-1770295788740-2",
       "start_time_ms": 1000,
-      "image": ["cam1"],
-      "light": ["cam1"],
+      "image": [
+        "Basler-acA1920-48gm-40741998"
+      ],
+      "light": [],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step3",
-      "metadata": { "stage": "step_3", "camera": "cam1" },
-      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+      "camera_settings": {
+        "exposure_time_us": 30000,
+        "gain": 2.0,
+        "strobe_duration_us": 30000,
+        "strobe_delay_us": 0
+      }
     },
     {
+      "id": "step-1770295788740-3",
       "start_time_ms": 1500,
-      "image": ["cam1"],
-      "light": ["cam1"],
+      "image": [
+        "Basler-acA1920-48gm-40741998"
+      ],
+      "light": [],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step4",
-      "metadata": { "stage": "step_4", "camera": "cam1" },
-      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+      "camera_settings": {
+        "exposure_time_us": 30000,
+        "gain": 2.0,
+        "strobe_duration_us": 30000,
+        "strobe_delay_us": 0
+      }
     },
     {
+      "id": "step-1770295788740-4",
       "start_time_ms": 2000,
-      "image": ["cam1"],
-      "light": ["cam1"],
+      "image": [
+        "Basler-acA1920-48gm-40741998"
+      ],
+      "light": [],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step5",
-      "metadata": { "stage": "step_5", "camera": "cam1" },
-      "camera_settings": { "exposure_time_us": 30000, "gain": 2.0, "strobe_duration_us": 30000, "strobe_delay_us": 0 }
+      "camera_settings": {
+        "exposure_time_us": 30000,
+        "gain": 18.0,
+        "strobe_duration_us": 30000,
+        "strobe_delay_us": 0
+      }
     }
-  ]
+  ],
+  "created_at": "2026-02-05T12:49:56.045933",
+  "updated_at": "2026-02-05T13:47:00.682197"
 }
