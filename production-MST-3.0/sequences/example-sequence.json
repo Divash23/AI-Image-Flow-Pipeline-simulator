@@ -5,83 +5,132 @@
       "id": "step-1770295788740-0",
       "start_time_ms": 0,
       "image": [
-        "Basler-acA1920-48gm-40741998"
+        "Hikrobot-MV-CU120-10GC-DA8541377",
+        "Hikrobot-MV-CU120-10GC-DA8541265",
+        "Hikrobot-MV-CU120-10GC-DA8541242"
       ],
-      "light": [],
+      "light": [
+        "Hikrobot-MV-CU120-10GC-DA8541242"
+      ],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step1",
-      "camera_settings": {
-        "exposure_time_us": 20300,
-        "gain": 2.0,
-        "strobe_duration_us": 30000,
-        "strobe_delay_us": 0
+      "per_camera_settings": {
+        "Hikrobot-MV-CU120-10GC-DA8541377": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        },
+        "Hikrobot-MV-CU120-10GC-DA8541265": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        },
+        "Hikrobot-MV-CU120-10GC-DA8541242": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        }
       }
     },
     {
       "id": "step-1770295788740-1",
       "start_time_ms": 500,
       "image": [
-        "Basler-acA1920-48gm-40741998"
+        "Hikrobot-MV-CU120-10GC-DA8541265"
       ],
-      "light": [],
+      "light": [
+        "Hikrobot-MV-CU120-10GC-DA8541242"
+      ],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step2",
-      "camera_settings": {
-        "exposure_time_us": 30000,
-        "gain": 2.0,
-        "strobe_duration_us": 30000,
-        "strobe_delay_us": 0
+      "per_camera_settings": {
+        "Hikrobot-MV-CU120-10GC-DA8541265": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        }
       }
     },
     {
       "id": "step-1770295788740-2",
       "start_time_ms": 1000,
       "image": [
-        "Basler-acA1920-48gm-40741998"
+        "Hikrobot-MV-CU120-10GC-DA8541265"
       ],
       "light": [],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step3",
-      "camera_settings": {
-        "exposure_time_us": 30000,
-        "gain": 2.0,
-        "strobe_duration_us": 30000,
-        "strobe_delay_us": 0
+      "per_camera_settings": {
+        "Hikrobot-MV-CU120-10GC-DA8541265": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        }
       }
     },
     {
       "id": "step-1770295788740-3",
       "start_time_ms": 1500,
       "image": [
-        "Basler-acA1920-48gm-40741998"
+        "Hikrobot-MV-CU120-10GC-DA8541357"
       ],
-      "light": [],
+      "light": [
+        "Hikrobot-MV-CU120-10GC-DA8541357"
+      ],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step4",
-      "camera_settings": {
-        "exposure_time_us": 30000,
-        "gain": 2.0,
-        "strobe_duration_us": 30000,
-        "strobe_delay_us": 0
+      "per_camera_settings": {
+        "Hikrobot-MV-CU120-10GC-DA8541357": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        }
       }
     },
     {
       "id": "step-1770295788740-4",
       "start_time_ms": 2000,
       "image": [
-        "Basler-acA1920-48gm-40741998"
+        "Hikrobot-MV-CU120-10GC-DA8541265",
+        "Hikrobot-MV-CU120-10GC-DA8541377",
+        "Hikrobot-MV-CU120-10GC-DA8541242"
       ],
-      "light": [],
+      "light": [
+        "Hikrobot-MV-CU120-10GC-DA8541242",
+        "Hikrobot-MV-CU120-10GC-DA8541265",
+        "Hikrobot-MV-CU120-10GC-DA8541357",
+        "Hikrobot-MV-CU120-10GC-DA8541377"
+      ],
       "light_start_offset": 0,
       "filename": "%timestamp%_capture_step5",
-      "camera_settings": {
-        "exposure_time_us": 30000,
-        "gain": 18.0,
-        "strobe_duration_us": 30000,
-        "strobe_delay_us": 0
+      "per_camera_settings": {
+        "Hikrobot-MV-CU120-10GC-DA8541265": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        },
+        "Hikrobot-MV-CU120-10GC-DA8541377": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        },
+        "Hikrobot-MV-CU120-10GC-DA8541242": {
+          "exposure_time_us": 10000,
+          "gain": 5.0,
+          "strobe_duration_us": 30000,
+          "strobe_delay_us": 0
+        }
       }
     }
   ],
   "created_at": "2026-02-05T12:49:56.045933",
-  "updated_at": "2026-02-05T13:47:00.682197"
+  "updated_at": "2026-02-10T10:34:03.047967"
 }
