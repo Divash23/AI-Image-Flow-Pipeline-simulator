@@ -37,3 +37,8 @@ production-MST-3.0/redis/
 
 # Test/debug files
 *.log
+
+.claude
+# Lumina sequences (runtime data, keep example)
+production-MST-3.0/sequences/*
+!production-MST-3.0/sequences/example-sequence.json

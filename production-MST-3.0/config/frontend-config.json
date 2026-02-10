@@ -1,7 +1,7 @@
 {
     "default": {
-        "VITE_BACKEND_HOST": "/api",
-        "VITE_BACKEND_PORT": "",
+        "VITE_BACKEND_HOST": "auto",
+        "VITE_BACKEND_PORT": "5100",
         "VITE_HISTORY_IMAGES": "24",
         "VITE_HUMAN_DEFECT_TYPES": {
             "Scratch": { "color": "#FF57221A", "textColor": "#FF5722" },
