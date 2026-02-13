@@ -100,7 +100,7 @@ services:
   # ============================================
 
   engine-vision-connector:
-    image: craisee.azurecr.io/engine-vision-connector:v2.4.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/engine-vision-connector:v2.5.1
     container_name: engine-vision-connector
     env_file:
       - ./.env
@@ -144,7 +144,7 @@ services:
     restart: always
 
   post-processor:
-    image: craisee.azurecr.io/post-processor:v4.1.2
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/post-processor:v4.1.4
     container_name: post-processor
     env_file:
       - ./.env
@@ -156,7 +156,7 @@ services:
       - redis
 
   result-router:
-    image: craisee.azurecr.io/result-router:v3.2.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/result-router:v3.3.1
     container_name: result-router
     env_file:
       - ./.env
@@ -168,7 +168,7 @@ services:
       - post-processor
 
   image-saver:
-    image: craisee.azurecr.io/image-saver:v4.3.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.4.1
     container_name: image-saver
     env_file:
       - ./.env
@@ -182,7 +182,7 @@ services:
       - result-router
 
   uploader:
-    image: craisee.azurecr.io/uploader:v3.1.3
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.1.5
     container_name: uploader
     env_file:
       - ./.env
@@ -201,7 +201,7 @@ services:
   # ============================================
 
   backend:
-    image: craisee.azurecr.io/aisee-assist-backend:v5.1.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.2.0
     container_name: backend
     restart: unless-stopped
     depends_on:
@@ -288,7 +288,7 @@ services:
   # ============================================
 
   plc-hub:
-    image: craisee.azurecr.io/plc-hub:v1.0.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/plc-hub:v1.1.1
     container_name: plc-hub
     restart: unless-stopped
     ports:
