@@ -201,7 +201,7 @@ services:
   # ============================================
 
   backend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.2.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.2.1
     container_name: backend
     restart: unless-stopped
     depends_on:
@@ -216,6 +216,7 @@ services:
       - "5101:5001"
     volumes:
       - ./config/frontend-config.json:/app/frontend-config.json
+      - ./config/customer_signals.json:/app/config/customer_signals.json:ro
       - ./results:/results
       - ./results:/app/results
       - ./sequences:/camera-orchestrator-sequences:ro
@@ -243,7 +244,7 @@ services:
       - "host.docker.internal:host-gateway"
 
   frontend:
-    image: craisee.azurecr.io/aisee-assist-frontend-2:v5.1.1
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.0.0
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
@@ -288,7 +289,7 @@ services:
   # ============================================
 
   plc-hub:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/plc-hub:v1.1.1
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/plc-hub:v1.1.2
     container_name: plc-hub
     restart: unless-stopped
     ports:
