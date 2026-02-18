@@ -64,7 +64,7 @@ services:
   # ============================================
 
   aisee-lumina:
-    image: craisee.azurecr.io/aisee-lumina:v1.2.0
+    image: craisee.azurecr.io/aisee-lumina:v1.3.1
     container_name: aisee-lumina
     hostname: aisee-lumina
     network_mode: host
