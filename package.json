@@ -24,7 +24,7 @@
     "dev:camera-orchestrator:watch:debug": "cd _repos/camera-orchestrator && npm run dev:debug",
     "dev:plc-hub": "cd _repos/plc-hub && npm run dev 2>&1 | tee /_logs/plc-hub.log",
     "dev:plc-hub:watch:debug": "cd _repos/plc-hub && npm run dev:debug",
-    "dev:frontend": "cd _repos/aisee-assist-frontend-2 && npm run dev 2>&1 | tee /_logs/frontend.log",
+    "dev:frontend": "cd _repos/ai.see-assist-frontend-3.0 && npm run dev 2>&1 | tee /_logs/frontend.log",
     "dev": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result-router,camera-orchestrator,plc-hub,frontend,backend -c green,blue,yellow,magenta,cyan,white,red,gray,pink,orange \"npm run dev:post-processor\" \"npm run dev:image-saver\" \"npm run dev:uploader\" \"npm run dev:file-watcher\" \"npm run dev:engine-vision\" \"npm run dev:result-router\" \"npm run dev:camera-orchestrator\" \"npm run dev:plc-hub\" \"npm run dev:frontend\" \"npm run dev:backend\"",
     "dev:watch:debug": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result-router,camera-orchestrator,plc-hub -c green,blue,yellow,magenta,cyan,white,red,gray \"npm run dev:post-processor:watch:debug\" \"npm run dev:image-saver:watch:debug\" \"npm run dev:uploader:watch:debug\" \"npm run dev:file-watcher:watch:debug\" \"npm run dev:engine-vision:watch:debug\" \"npm run dev:result-router:watch:debug\" \"npm run dev:camera-orchestrator:watch:debug\" \"npm run dev:plc-hub:watch:debug\"",
     "release": "standard-version -n -r minor",
