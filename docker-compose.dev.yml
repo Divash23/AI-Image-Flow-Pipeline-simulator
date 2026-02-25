@@ -3,6 +3,7 @@ version: '3.8'
 volumes:
   line-inspector: {}
   mysqldata_db: {}
+  grafana-data: {}
 
 services:
   app:
@@ -28,6 +29,7 @@ services:
       - network-manager
       - phpmyadmin
       - camera-simulator
+      - grafana
     group_add:
       - "${DOCKER_GROUP_ID}"
     volumes:
@@ -99,6 +101,29 @@ services:
     volumes:
         - mysqldata_db:/var/lib/mysql
 
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    hostname: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+      DB_NAME: ${DB_NAME:-app}
+      DB_USER: ${DB_USER:-app}
+      DB_PASS: ${DB_PASS:-app}
+    volumes:
+      - ./production-MST-3.0/grafana/provisioning:/etc/grafana/provisioning
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - db
 
   phpmyadmin:
     image: craisee.azurecr.io/phpmyadmin/phpmyadmin:latest
