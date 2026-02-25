@@ -1,0 +1,166 @@
+{
+  "title": "AI.SEE Analytics",
+  "uid": "aisee-analytics",
+  "version": 1,
+  "schemaVersion": 38,
+  "refresh": "30s",
+  "time": { "from": "now-24h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "tags": ["aisee"],
+  "panels": [
+
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total Inspections",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "blue", "value": null }] } } },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT COUNT(*) AS value FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "OK",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }] } } },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT COUNT(*) AS value FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1 AND result_code = 0",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "NOK",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "red", "value": null }] } } },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT COUNT(*) AS value FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1 AND result_code IN (1, 2, 3)",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+
+    {
+      "id": 4,
+      "type": "gauge",
+      "title": "Pass Rate",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "minVizValue": 0, "maxVizValue": 100 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0, "max": 100,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [
+            { "color": "red", "value": null },
+            { "color": "yellow", "value": 80 },
+            { "color": "green", "value": 95 }
+          ]}
+        }
+      },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT ROUND(SUM(result_code = 0) / COUNT(*) * 100, 1) AS value FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Inspections Over Time",
+      "gridPos": { "x": 0, "y": 4, "w": 16, "h": 8 },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "fieldConfig": { "defaults": { "custom": { "lineWidth": 2, "fillOpacity": 10 } } },
+      "targets": [
+        {
+          "datasource": { "type": "mysql" },
+          "rawSql": "SELECT $__timeGroup(created_at, '1h') AS time, COUNT(*) AS OK FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1 AND result_code = 0 GROUP BY 1 ORDER BY 1",
+          "format": "time_series",
+          "refId": "A",
+          "legendFormat": "OK"
+        },
+        {
+          "datasource": { "type": "mysql" },
+          "rawSql": "SELECT $__timeGroup(created_at, '1h') AS time, COUNT(*) AS NOK FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1 AND result_code IN (1, 2, 3) GROUP BY 1 ORDER BY 1",
+          "format": "time_series",
+          "refId": "B",
+          "legendFormat": "NOK"
+        }
+      ]
+    },
+
+    {
+      "id": 6,
+      "type": "piechart",
+      "title": "Result Distribution",
+      "gridPos": { "x": 16, "y": 4, "w": 8, "h": 8 },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT CASE result_code WHEN 0 THEN 'OK' WHEN 1 THEN 'Kratzer' WHEN 2 THEN 'Kerbe' WHEN 3 THEN 'Kleberest' WHEN 99 THEN 'Systemfehler' ELSE 'Unknown' END AS metric, COUNT(*) AS value FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1 GROUP BY result_code",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Inspections by Recipe",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "options": { "xField": "recipe_name", "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT COALESCE(recipe_name, 'No Recipe') AS recipe_name, SUM(result_code = 0) AS OK, SUM(result_code IN (1,2,3)) AS NOK FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1 GROUP BY recipe_name ORDER BY (OK + NOK) DESC LIMIT 10",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+
+    {
+      "id": 8,
+      "type": "barchart",
+      "title": "Defects by Camera",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "options": { "xField": "camera_id", "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT COALESCE(camera_id, 'Unknown') AS camera_id, COUNT(*) AS defects FROM image_result WHERE $__timeFilter(created_at) AND result_code IN (1, 2, 3) GROUP BY camera_id ORDER BY defects DESC",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Recent Inspections",
+      "gridPos": { "x": 0, "y": 20, "w": 24, "h": 8 },
+      "options": { "sortBy": [{ "desc": true, "displayName": "created_at" }] },
+      "targets": [{
+        "datasource": { "type": "mysql" },
+        "rawSql": "SELECT created_at, component_id, CASE result_code WHEN 0 THEN 'OK' WHEN 1 THEN 'Kratzer' WHEN 2 THEN 'Kerbe' WHEN 3 THEN 'Kleberest' WHEN 99 THEN 'Systemfehler' ELSE 'Unknown' END AS result, COALESCE(recipe_name, '-') AS recipe, COALESCE(sequence_name, '-') AS sequence FROM inspection_result WHERE $__timeFilter(created_at) AND inspection_completed = 1 ORDER BY created_at DESC LIMIT 50",
+        "format": "table",
+        "refId": "A"
+      }]
+    }
+
+  ]
+}
