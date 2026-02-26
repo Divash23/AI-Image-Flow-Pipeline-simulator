@@ -20,7 +20,7 @@
         "VITE_VIEW_BUTTONS": "",
         "VITE_DEFAULT_LANGUAGE": "en",
         "VITE_FEATURE_MULTI_LANGUAGE": "true",
-        "VITE_LABEL_LINE_WIDTH": "28",
+        "VITE_LABEL_LINE_WIDTH": "5",
         "VITE_DISPLAY_DETECTION_SCORE": "true",
         "VITE_PAGE_SIZE": "25",
         "VITE_DISABLE_STATISTICS": "false",
