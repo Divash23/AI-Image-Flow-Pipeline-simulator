@@ -266,7 +266,7 @@ services:
       - "host.docker.internal:host-gateway"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.3.2
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.3.4
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
