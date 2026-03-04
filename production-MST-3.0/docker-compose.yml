@@ -21,6 +21,14 @@ services:
       default:
         aliases:
           - redis
+    depends_on:
+      - fluentd
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: redis
+        fluentd-async: "true"
 
   db:
     image: mysql:8.0.28-oracle
@@ -43,6 +51,14 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+    depends_on:
+      - fluentd
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: db
+        fluentd-async: "true"
 
   grafana:
     image: grafana/grafana:latest
@@ -62,8 +78,37 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning
       - grafana-data:/var/lib/grafana
     depends_on:
+      - fluentd
       db:
         condition: service_healthy
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: grafana
+        fluentd-async: "true"
+
+  # ============================================
+  # LOGGING SERVICE
+  # ============================================
+
+  fluentd:
+    image: craisee.azurecr.io/ai-see-logger-fluentd:v1.0.0
+    container_name: fluentd
+    user: "0:0"
+    environment:
+      - CLEANUP_SCHEDULE=0 2 * * *
+      - RETENTION_DAYS=30
+    ports:
+      - "24224:24224"
+    volumes:
+      - ./logs:/var/log/fluentd
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
 
   phpmyadmin:
     image: craisee.azurecr.io/phpmyadmin/phpmyadmin:latest
@@ -77,8 +122,15 @@ services:
       UPLOAD_LIMIT: 1024M
     restart: unless-stopped
     depends_on:
+      - fluentd
       db:
         condition: service_healthy
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: phpmyadmin
+        fluentd-async: "true"
 
   # ============================================
   # AISEE LUMINA (Camera Control + Orchestration)
@@ -115,7 +167,14 @@ services:
       - "8765:8765"   # WebSocket live preview (legacy port compatibility)
       - "5556:5556"   # ZMQ status publishing
     depends_on:
+      - fluentd
       - redis
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: aisee-lumina
+        fluentd-async: "true"
 
   # ============================================
   # AI.SEE PIPELINE SERVICES
@@ -139,8 +198,15 @@ services:
     ipc: "host"
     restart: unless-stopped
     depends_on:
+      - fluentd
       - redis
       - engine
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: engine-vision-connector
+        fluentd-async: "true"
 
   # ENGINE: Simulator (no GPU). When replacing with real engine, GPU allocation is REQUIRED.
   # Add deploy.resources.reservations.devices with nvidia driver + gpu capability.
@@ -164,6 +230,14 @@ services:
       - PORT=8183
     ipc: "host"
     restart: always
+    depends_on:
+      - fluentd
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: engine
+        fluentd-async: "true"
 
   post-processor:
     image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/post-processor:v4.2.0
@@ -175,7 +249,14 @@ services:
     ipc: "host"
     restart: unless-stopped
     depends_on:
+      - fluentd
       - redis
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: post-processor
+        fluentd-async: "true"
 
   result-router:
     image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/result-router:v3.5.0
@@ -187,7 +268,14 @@ services:
     ipc: "host"
     restart: unless-stopped
     depends_on:
+      - fluentd
       - post-processor
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: result-router
+        fluentd-async: "true"
 
   image-saver:
     image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.4.1
@@ -201,7 +289,14 @@ services:
     ipc: "host"
     restart: unless-stopped
     depends_on:
+      - fluentd
       - result-router
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: image-saver
+        fluentd-async: "true"
 
   uploader:
     image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.1.5
@@ -216,7 +311,14 @@ services:
     ports:
       - "9190:9090"
     depends_on:
+      - fluentd
       - image-saver
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: uploader
+        fluentd-async: "true"
 
   # ============================================
   # AI.SEE ASSIST (Frontend + Backend)
@@ -227,6 +329,7 @@ services:
     container_name: backend
     restart: unless-stopped
     depends_on:
+      - fluentd
       db:
         condition: service_healthy
       redis:
@@ -264,6 +367,12 @@ services:
       LUMINA_API_URL: http://host.docker.internal:8000
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: backend
+        fluentd-async: "true"
 
   frontend:
     image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.3.4
@@ -276,7 +385,14 @@ services:
     volumes:
       - ./config/frontend-config.json:/app/dist/frontend-config.json:ro
     depends_on:
+      - fluentd
       - backend
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: frontend
+        fluentd-async: "true"
 
   # ============================================
   # NGINX REVERSE PROXY (HTTPS)
@@ -294,8 +410,15 @@ services:
       - ./config/nginx/conf.d:/etc/nginx/conf.d:ro
       - ./config/certs:/etc/nginx/certs:ro
     depends_on:
+      - fluentd
       - frontend
       - backend
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: nginx
+        fluentd-async: "true"
 
   network-manager:
     image: craisee.azurecr.io/network-manager:cb99131a
@@ -305,6 +428,14 @@ services:
       - line-inspector:/signals
     env_file:
       - ./.env
+    depends_on:
+      - fluentd
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: network-manager
+        fluentd-async: "true"
 
   # ============================================
   # PLC HUB
@@ -339,8 +470,15 @@ services:
       - line-inspector:/signals
     ipc: "host"
     depends_on:
+      - fluentd
       - redis
       - post-processor
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: plc-hub
+        fluentd-async: "true"
 
 networks:
   default:
