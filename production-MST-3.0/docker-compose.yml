@@ -178,7 +178,7 @@ services:
       - redis
 
   result-router:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/result-router:v3.3.1
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/result-router:v3.5.0
     container_name: result-router
     env_file:
       - ./.env
