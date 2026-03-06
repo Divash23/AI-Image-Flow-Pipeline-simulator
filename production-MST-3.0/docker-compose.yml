@@ -240,7 +240,7 @@ services:
         fluentd-async: "true"
 
   post-processor:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/post-processor:v4.2.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/post-processor:v4.2.1
     container_name: post-processor
     env_file:
       - ./.env
@@ -325,7 +325,7 @@ services:
   # ============================================
 
   backend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.4.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.5.0
     container_name: backend
     restart: unless-stopped
     depends_on:
@@ -375,7 +375,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.3.4
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.4.0
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
