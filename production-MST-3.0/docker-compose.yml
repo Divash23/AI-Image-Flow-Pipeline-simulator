@@ -78,7 +78,8 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning
       - grafana-data:/var/lib/grafana
     depends_on:
-      - fluentd
+      fluentd:
+        condition: service_started
       db:
         condition: service_healthy
     logging:
@@ -122,7 +123,8 @@ services:
       UPLOAD_LIMIT: 1024M
     restart: unless-stopped
     depends_on:
-      - fluentd
+      fluentd:
+        condition: service_started
       db:
         condition: service_healthy
     logging:
@@ -329,7 +331,8 @@ services:
     container_name: backend
     restart: unless-stopped
     depends_on:
-      - fluentd
+      fluentd:
+        condition: service_started
       db:
         condition: service_healthy
       redis:
@@ -375,7 +378,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.4.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.4.1
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
