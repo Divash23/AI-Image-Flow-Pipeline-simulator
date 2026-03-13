@@ -378,7 +378,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.5.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.5.3
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
