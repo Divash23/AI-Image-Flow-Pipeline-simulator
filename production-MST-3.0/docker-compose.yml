@@ -242,7 +242,7 @@ services:
         fluentd-async: "true"
 
   post-processor:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/post-processor:v4.2.1
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/post-processor:v4.2.2
     container_name: post-processor
     env_file:
       - ./.env
