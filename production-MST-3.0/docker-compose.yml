@@ -140,7 +140,7 @@ services:
   # ============================================
 
   aisee-lumina:
-    image: craisee.azurecr.io/aisee-lumina:v2.0.1
+    image: craisee.azurecr.io/aisee-lumina:v2.2.1
     container_name: aisee-lumina
     hostname: aisee-lumina
     network_mode: host
@@ -346,7 +346,6 @@ services:
       - ./config/frontend-config.json:/app/frontend-config.json
       - ./config/customer_signals.json:/app/config/customer_signals.json:ro
       - ./results:/results
-      - ./results:/app/results
       - ./sequences:/camera-orchestrator-sequences:ro
       - line-inspector:/signals
       - /var/run/docker.sock:/var/run/docker.sock
