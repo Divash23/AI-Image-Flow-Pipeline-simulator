@@ -280,7 +280,7 @@ services:
         fluentd-async: "true"
 
   image-saver:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.4.1
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.5.0
     container_name: image-saver
     env_file:
       - ./.env
@@ -327,7 +327,7 @@ services:
   # ============================================
 
   backend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.5.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.6.0
     container_name: backend
     restart: unless-stopped
     depends_on:
@@ -377,7 +377,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.6.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.8.0
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
