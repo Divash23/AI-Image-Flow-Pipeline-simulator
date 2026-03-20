@@ -140,7 +140,7 @@ services:
   # ============================================
 
   aisee-lumina:
-    image: craisee.azurecr.io/aisee-lumina:v2.2.1
+    image: craisee.azurecr.io/aisee-lumina:v2.3.0
     container_name: aisee-lumina
     hostname: aisee-lumina
     network_mode: host
@@ -377,7 +377,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.8.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.8.3
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
