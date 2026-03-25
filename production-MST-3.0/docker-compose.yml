@@ -164,10 +164,10 @@ services:
       - line-inspector:/signals
       - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket  # nmcli → host NetworkManager
     ipc: "host"
-    ports:
-      - "8000:8000"   # REST API + WebSocket
-      - "8765:8765"   # WebSocket live preview (legacy port compatibility)
-      - "5556:5556"   # ZMQ status publishing
+    # ports:  # network_mode: host — port mappings have no effect, listed here for reference only
+    #   - "8000:8000"   # REST API + WebSocket
+    #   - "8765:8765"   # WebSocket live preview (legacy port compatibility)
+    #   - "5556:5556"   # ZMQ status publishing
     depends_on:
       - fluentd
       - redis
