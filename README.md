@@ -10,9 +10,10 @@ This project contains the development environment and scripts for the AI.SEE Def
 4. [Launching the Development Environment](#launching-the-development-environment)
 5. [Forking for project](#forking-for-project)
 6. [Available Scripts](#available-scripts)
-7. [Loading precomputed engine results from JSON files](#loading-precomputed-engine-results-from-json-files)
-8. [Stopping the Environment](#stopping-the-environment)
-9. [Troubleshooting](#troubleshooting)
+7. [Tenant Configuration (Config Hub)](#tenant-configuration-config-hub)
+8. [Loading precomputed engine results from JSON files](#loading-precomputed-engine-results-from-json-files)
+9. [Stopping the Environment](#stopping-the-environment)
+10. [Troubleshooting](#troubleshooting)
 
 ## Prerequisites
 
@@ -165,6 +166,31 @@ Place your logo as `customerLogos/logo.png` (PNG format with transparency recomm
 - `npm run lint`: Run linting on all services
 - `npm run shell:stop`: Stop the Docker environment
 - `npm run shell:join`: Join an already running Docker container
+
+## Tenant Configuration (Config Hub)
+
+Label mappings, bearer tokens, Azure credentials, and model selection are no longer configured via `.env` files. They are fetched automatically from the AI.SEE Core tenant and distributed to all services via Redis by the **config hub** service.
+
+### Setup via the Frontend UI
+
+1. Start the dev environment (`npm run dev`)
+2. Open the frontend url and navigate to **Settings** (gear icon, top right) → **Tenant Config**
+3. In the **Tenant Credentials** section, enter:
+   - **Tenant URL** — e.g. `https://development.eu3.aisee.software`
+   - **Username** and **Password**
+4. Click **Load Projects** → select your project from the dropdown
+5. Select the AI model from the **Model** dropdown (shows name and epoch)
+6. Click **Save & Fetch**
+
+The config hub logs in, fetches the bearer token, Azure credentials, compression quality, and label mappings, then pushes everything to Redis. All downstream services (backend, image-saver, uploader) pick up the config automatically — no restart needed.
+
+### Token Auto-Refresh
+
+The config hub re-authenticates every 30 minutes and updates the bearer token in Redis automatically. No manual intervention is required. The interval is configurable via `TOKEN_REFRESH_INTERVAL_MS` in `.env`.
+
+### Frontend Label Colors
+
+Label names come from the tenant model — no `BCK_LABELS_MAPPING` in `.env` is needed. Colors for each defect class in the UI are configured in `config/frontend-config.json` under `VITE_HUMAN_DEFECT_TYPES`. The key must match the label name from the tenant model exactly (case-sensitive).
 
 ## Loading precomputed engine results from JSON files
 

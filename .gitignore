@@ -4,7 +4,7 @@ images/
 data/*
 node_modules
 _logs/
-
+logs/
 # Predicted data
 /predicted_data/
 
@@ -17,7 +17,7 @@ profiles/custom/*
 .env.local
 
 # Cloned repositories (managed separately)
-_repos/
+#_repos/
 
 # SSL certificates (generated locally, keep directory structure)
 production-MST-3.0/config/certs/**/*.key

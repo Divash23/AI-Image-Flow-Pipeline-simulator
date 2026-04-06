@@ -55,6 +55,7 @@ services:
       BCK_REDIS_PASS: "redis-password"
       BCK_REDIS_PORT: 6379
 
+
   # ENGINE: Simulator (no GPU). When replacing with real engine, GPU allocation is REQUIRED.
   # Add deploy.resources.reservations.devices with nvidia driver + gpu capability.
   engine:

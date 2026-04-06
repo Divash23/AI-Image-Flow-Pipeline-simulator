@@ -5,7 +5,7 @@
     "project_name": "aisee-line-inspector-dev-default"
   },
   "scripts": {
-    "postinstall": "for dir in _repos/*; do if [ -d \"$dir\" ]; then (cd \"$dir\" && npm i); fi; done",
+    "postinstall": "for dir in _repos/*; do if [ -f \"$dir/package.json\" ]; then (cd \"$dir\" && npm i); fi; done",
     "dev:backend": "cd _repos/aisee-assist-backend && npm run dev 2>&1 | tee /_logs/backend.log",
     "dev:backend:watch:debug": "cd _repos/aisee-assist-backend && npm run dev:debug",
     "dev:post-processor": "cd _repos/post-processor && npm run dev 2>&1 | tee /_logs/post-processor.log",
@@ -22,9 +22,11 @@
     "dev:result-router:watch:debug": "cd _repos/result-router && npm run dev:debug",
     "dev:plc-hub": "cd _repos/plc-hub && npm run dev 2>&1 | tee /_logs/plc-hub.log",
     "dev:plc-hub:watch:debug": "cd _repos/plc-hub && npm run dev:debug",
+    "dev:config-hub": "cd _repos/ai.see-assist-config-hub && npm run dev 2>&1 | tee /_logs/config-hub.log",
+    "dev:config-hub:watch:debug": "cd _repos/ai.see-assist-config-hub && npm run dev:watch",
     "dev:frontend": "cd _repos/ai.see-assist-frontend-3.0 && npm run dev 2>&1 | tee /_logs/frontend.log",
-    "dev": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result-router,plc-hub,frontend,backend -c green,blue,yellow,magenta,cyan,white,red,gray,pink \"npm run dev:post-processor\" \"npm run dev:image-saver\" \"npm run dev:uploader\" \"npm run dev:file-watcher\" \"npm run dev:engine-vision\" \"npm run dev:result-router\" \"npm run dev:plc-hub\" \"npm run dev:frontend\" \"npm run dev:backend\"",
-    "dev:watch:debug": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result-router,plc-hub -c green,blue,yellow,magenta,cyan,white,red \"npm run dev:post-processor:watch:debug\" \"npm run dev:image-saver:watch:debug\" \"npm run dev:uploader:watch:debug\" \"npm run dev:file-watcher:watch:debug\" \"npm run dev:engine-vision:watch:debug\" \"npm run dev:result-router:watch:debug\" \"npm run dev:plc-hub:watch:debug\"",
+    "dev": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result-router,plc-hub,config-hub,frontend,backend -c green,blue,yellow,magenta,cyan,white,red,gray,pink,brightBlue \"npm run dev:post-processor\" \"npm run dev:image-saver\" \"npm run dev:uploader\" \"npm run dev:file-watcher\" \"npm run dev:engine-vision\" \"npm run dev:result-router\" \"npm run dev:plc-hub\" \"npm run dev:config-hub\" \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:watch:debug": "concurrently -n post-processor,image-saver,uploader,file-watcher,engine-vision-connector,result-router,plc-hub,config-hub -c green,blue,yellow,magenta,cyan,white,red,gray \"npm run dev:post-processor:watch:debug\" \"npm run dev:image-saver:watch:debug\" \"npm run dev:uploader:watch:debug\" \"npm run dev:file-watcher:watch:debug\" \"npm run dev:engine-vision:watch:debug\" \"npm run dev:result-router:watch:debug\" \"npm run dev:plc-hub:watch:debug\" \"npm run dev:config-hub:watch:debug\"",
     "release": "standard-version -n -r minor",
     "shell:build": "export DOCKER_GROUP_ID=$(getent group docker | cut -d ':' -f 3) && docker compose -p $npm_package_config_project_name -f docker-compose.dev.yml build",
     "pull": "chmod +x ./dev-tools/pull-repos.sh && chmod +x ./dev-tools/login-to-registry.sh && (./dev-tools/login-to-registry.sh || true) && ./dev-tools/pull-repos.sh",
