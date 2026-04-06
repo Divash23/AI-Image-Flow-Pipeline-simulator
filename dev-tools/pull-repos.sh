@@ -2,6 +2,7 @@
 
 # Array of repository URLs
 repos=(
+    "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/ai.see-assist-config-hub.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/aisee-assist-backend.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/post-processor.git"
     "git@git.elunic.software:ai.see/line-operator/modular-software-toolkit/image-saver.git"

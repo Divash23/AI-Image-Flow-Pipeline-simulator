@@ -17,6 +17,7 @@ production/
 ├── config/
 │   ├── cameras.json            # Lumina camera config (auto-generated on first save, persisted across restarts)
 │   ├── frontend-config.json    # Frontend UI configuration (labels, colors, backend URL)
+│   ├── config-hub-settings/    # Config hub persistent data (tenant credentials, cached config)
 │   ├── customer_signals.json   # PLC signal mapping configuration
 │   ├── dummy-inference-result.json  # Engine simulator response template
 │   ├── nginx/                  # Nginx reverse proxy configuration
@@ -85,8 +86,8 @@ engine:
    ```
 
 2. **Configure environment:**
-   - Edit `.env` to set your database credentials, device name, and uploader tenant
-   - Configure label mappings in `.env` (`BCK_LABELS_MAPPING`) and `config/frontend-config.json` (`VITE_HUMAN_DEFECT_TYPES`)
+   - Edit `.env` to set your database credentials and device name
+   - Label mappings and tenant credentials are configured via the frontend UI after startup (see Tenant Configuration below) — no manual `.env` entries needed for them
 
 3. **Start all services:**
    ```bash
@@ -170,21 +171,41 @@ Sequences are triggered automatically by the inspection pipeline via Redis. The 
 
 You can also trigger a sequence manually from the Lumina UI for testing.
 
-## Label Configuration — Line Inspector
+## Tenant Configuration (Config Hub)
 
-Configure labels in two places — both must use **exactly the same names**.
+Label mappings, bearer tokens, Azure credentials, and model selection are no longer configured via `.env` files. They are fetched automatically from the AI.SEE Core tenant and distributed to all services via Redis by the **config hub** service.
 
-### Backend — `.env`
+### One-time Setup via the Frontend UI
 
-```env
-BCK_LABELS_MAPPING={"1":"Scratch","2":"Dent","3":"Stain","4":"Crack","5":"Chip","6":"Discoloration"}
-```
+1. Open `http://{machine-ip}:8080` and log in with admin credentials
+2. Click the **Settings** icon (top right) → select **Tenant Config**
+3. In the **Tenant Credentials** section, enter:
+   - **Tenant URL** — e.g. `https://your-tenant.eu3.aisee.software`
+   - **Username** and **Password**
+4. Click **Load Projects** → select your project from the dropdown
+5. Select the AI model from the **Model** dropdown (shows name and epoch)
+6. Click **Save & Fetch**
 
-- The **keys** (1, 2, 3...) are the numeric class IDs produced by the AI engine
-- The **values** are the label names — these must exactly match what is configured on the AI.SEE Core tenant
-- The number of labels and their IDs depend on the AI model being used — confirm with the data science team if unsure
+The config hub logs in, fetches bearer token, Azure creds, compression quality, and label mappings, then pushes everything to Redis. The **Fetch Status** section updates to show `Last fetch successful` with a timestamp.
 
-### Frontend — `config/frontend-config.json`
+**All downstream services (backend, image-saver, uploader) pick up the config automatically** — no restart needed after the first fetch.
+
+### Verifying the Setup
+
+In the **Fetch Status** section:
+- **Uploader config** should show `present`
+- **Labels** should show `present`
+- Click **Inspect** to see the raw Redis payload (Azure account key is masked)
+
+Use **Refresh Now** to force a re-fetch at any time (e.g. after model changes on the tenant).
+
+### Token Auto-Refresh
+
+The config hub re-logs in every 30 minutes and updates the bearer token in Redis automatically. No manual intervention is required.
+
+### Frontend Label Colors
+
+Label names come from the tenant model — no `BCK_LABELS_MAPPING` in `.env` needed. Colors for each defect class in the UI are configured in `config/frontend-config.json`:
 
 ```json
 "VITE_HUMAN_DEFECT_TYPES": {
@@ -197,15 +218,11 @@ BCK_LABELS_MAPPING={"1":"Scratch","2":"Dent","3":"Stain","4":"Crack","5":"Chip",
 }
 ```
 
-- The **key** is the label name — must exactly match the values in `BCK_LABELS_MAPPING`
-- `color` — background color of the label chip in the UI (hex with alpha)
-- `textColor` — text color of the label chip
-
-> ⚠️ If the label names don't match between backend and frontend, manual annotations and AI predictions will show inconsistent labels in the UI.
+The key must match the label name from the tenant model exactly (case-sensitive). If a label arrives that has no color entry, the frontend will show it with a default color.
 
 ## Label Configuration — AI.SEE Core (Tenant Side)
 
-Label names must match the line inspector **exactly** — the uploader matches by name. Mismatches mean defect data will not be linked.
+Labels are defined on the tenant project and fetched automatically by the config hub. The config hub reads the label mapping from the selected model's class mappings (`hyperparameter.class_mappings`) — no manual `.env` configuration is needed on the line inspector side.
 
 > **Development tenant example:** `https://development.eu3.aisee.software` (Project ID: 202)
 
@@ -218,15 +235,13 @@ Label names must match the line inspector **exactly** — the uploader matches b
 
 ### Step 2 — Add Label Classes
 
-For each label defined in `BCK_LABELS_MAPPING` on the line inspector, add a matching entry here:
-
 1. Click the **+** button — a new row is created automatically
-2. Type the label name (e.g. `Scratch`) — must match **exactly** (case-sensitive) with the line inspector
+2. Type the label name (e.g. `Scratch`)
 3. Select a **label category**
 4. Pick a **label color**
 5. Repeat for each label
 
-> ⚠️ Label names are **case-sensitive**. `Scratch` and `scratch` are treated as different labels. Always use the exact same casing as in `BCK_LABELS_MAPPING`.
+> ⚠️ Label names are **case-sensitive**. After adding or renaming labels on the tenant, click **Refresh Now** in the frontend Tenant Config tab to push the updated mapping to all services.
 
 ### API Alternative (Automated Setup)
 
@@ -373,59 +388,24 @@ docker compose restart nginx
 
 ## Uploader Configuration
 
-The system is configured to upload to the development tenant:
-- Host: https://development.eu3.aisee.software/
-- Project ID: 202
+Tenant credentials, project ID, model info, and Azure credentials are **not** set in `.env`. They are fetched from the tenant by the config hub and delivered to the uploader via Redis (`config:hub:uploader`).
 
-Update `.env` for production deployment:
-```
-AI_SEE_CORE_HOST=https://your-tenant.eu3.aisee.software/
-AI_SEE_CORE_AUTH_USERNAME=your-username
-AI_SEE_CORE_AUTH_PASSWORD=your-password
-PROJECT_ID=your-project-id
-```
+The uploader blocks on startup until the Redis key is populated. Complete the Tenant Configuration setup (see above) before the uploader will start processing.
 
 ### AI Labels Upload Configuration
 
-By default, only **manual** (human) labels are uploaded — AI predictions are skipped (`SKIP_AUTOMATIC_LABELS=true`). When enabled, components with AI-detected defects will display a red frame. To enable, you need the `MODEL_UUID` and `MODEL_EPOCH` of the target model.
-
-#### Step 1 — Find the Model UUID and Epoch
-
-**Using Chrome DevTools (self-service):**
-
-1. Log into the AI.SEE Core platform and open your project
-2. Go to **Project Settings** → click **"Choose model"**
-3. Select a model by name — any model will work
-4. Open **Chrome DevTools** (F12) → go to the **Network** tab
-5. Navigate to the **Lab** page
-6. In the Network tab, find the request for the model you selected — click on it and open the **Preview** tab
-7. Look for the `uuid` and `selectedEpoch` fields in the response:
-   ```json
-   {
-     "uuid": "006cce51-0393-4e1f-a685-2ecd954e3190",
-     "selectedEpoch": 1,
-     ...
-   }
-   ```
-8. If `selectedEpoch` is `null` — select a different model and repeat
-
-**Alternative:** Contact someone from the data science team (Khadim, Waly, etc.) and ask them to provide the `MODEL_UUID` and `MODEL_EPOCH` for the target model.
-
-#### Step 2 — Configure `.env`
+By default, only **manual** (human) labels are uploaded — AI predictions are skipped (`SKIP_AUTOMATIC_LABELS=true`). To enable AI label uploads, set in `.env`:
 
 ```env
 SKIP_AUTOMATIC_LABELS=false
-MODEL_UUID=006cce51-0393-4e1f-a685-2ecd954e3190
-MODEL_EPOCH=1
 ```
 
-#### Step 3 — Restart the Uploader
+The model UUID and epoch are automatically provided by the config hub based on the model selected in **Settings → Tenant Config**. No `MODEL_UUID` or `MODEL_EPOCH` env vars are needed.
 
-```bash
-docker compose restart uploader
-```
-
-> ⚠️ If `MODEL_UUID` or `MODEL_EPOCH` are not set and `SKIP_AUTOMATIC_LABELS=false`, the uploader will throw an error and stop uploading entirely. Always set both values before enabling.
+> After changing `SKIP_AUTOMATIC_LABELS`, restart the uploader:
+> ```bash
+> docker compose restart uploader
+> ```
 
 ## Common Operations
 
@@ -473,10 +453,16 @@ docker compose up -d
    - Verify backend is accessible at `http://{machine-ip}:5100/health`
 
 4. **Labels not appearing after upload:**
-   - Verify label names in `BCK_LABELS_MAPPING` exactly match label names on the Core tenant (case-sensitive)
-   - Check uploader logs: `docker compose logs -f uploader`
+   - Open Settings → Tenant Config → check that Fetch Status shows `Last fetch successful` and Labels shows `present`
+   - If not, click **Refresh Now** and check the config hub logs: `docker compose logs -f config-hub`
+   - Verify label names on the tenant model match what you expect (case-sensitive)
 
 5. **AI labels not uploading:**
    - Ensure `SKIP_AUTOMATIC_LABELS=false` in `.env`
-   - Ensure `MODEL_UUID` and `MODEL_EPOCH` are set in `.env`
+   - Ensure a model is selected in Settings → Tenant Config and the fetch succeeded
    - Restart uploader: `docker compose restart uploader`
+
+6. **Uploader stuck waiting for config:**
+   - The uploader blocks until `config:hub:uploader` is populated in Redis
+   - Complete Tenant Configuration setup via the frontend first, then the uploader will proceed automatically
+   - Check config hub logs: `docker compose logs -f config-hub`

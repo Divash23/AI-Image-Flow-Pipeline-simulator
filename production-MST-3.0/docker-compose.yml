@@ -30,6 +30,29 @@ services:
         tag: redis
         fluentd-async: "true"
 
+  config-hub:
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-config-hub:v1.0.0
+    container_name: config-hub
+    hostname: config-hub
+    restart: unless-stopped
+    environment:
+      PORT: 4010
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      CONFIG_DATA_PATH: /data/config.json
+      TOKEN_REFRESH_INTERVAL_MS: ${TOKEN_REFRESH_INTERVAL_MS:-1800000}
+    volumes:
+      - ./config/config-hub-settings:/data
+    depends_on:
+      - fluentd
+      - redis
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: config-hub
+        fluentd-async: "true"
+
   db:
     image: mysql:8.0.28-oracle
     container_name: db
@@ -280,7 +303,7 @@ services:
         fluentd-async: "true"
 
   image-saver:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.5.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.6.0
     container_name: image-saver
     env_file:
       - ./.env
@@ -301,7 +324,7 @@ services:
         fluentd-async: "true"
 
   uploader:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.1.5
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.3.0
     container_name: uploader
     env_file:
       - ./.env
@@ -315,6 +338,7 @@ services:
     depends_on:
       - fluentd
       - image-saver
+      - config-hub
     logging:
       driver: fluentd
       options:
@@ -327,7 +351,7 @@ services:
   # ============================================
 
   backend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.6.4
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.7.0
     container_name: backend
     restart: unless-stopped
     depends_on:
@@ -338,6 +362,8 @@ services:
       redis:
         condition: service_started
       aisee-lumina:
+        condition: service_started
+      config-hub:
         condition: service_started
     ports:
       - "5100:5000"
@@ -365,6 +391,7 @@ services:
       BCK_REDIS_HOST: redis
       BCK_REDIS_URL: redis
       BCK_REDIS_PORT: 6379
+      CONFIG_HUB_URL: http://config-hub:4010
       # Lumina API URL for camera discovery and settings (host.docker.internal for host network access)
       LUMINA_API_URL: http://host.docker.internal:8000
     extra_hosts:
@@ -377,7 +404,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.8.16
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.9.0
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
