@@ -31,7 +31,7 @@ services:
         fluentd-async: "true"
 
   config-hub:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-config-hub:v1.0.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-config-hub:v1.1.0
     container_name: config-hub
     hostname: config-hub
     restart: unless-stopped
