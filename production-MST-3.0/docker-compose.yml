@@ -31,7 +31,7 @@ services:
         fluentd-async: "true"
 
   config-hub:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-config-hub:v1.1.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-config-hub:v1.2.0
     container_name: config-hub
     hostname: config-hub
     restart: unless-stopped
@@ -351,7 +351,7 @@ services:
   # ============================================
 
   backend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.7.1
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.7.2
     container_name: backend
     restart: unless-stopped
     depends_on:
@@ -404,7 +404,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.9.1
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.10.0
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination

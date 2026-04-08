@@ -14,6 +14,9 @@ recipes/custom/*
 profiles/custom/*
 !profiles/custom/.gitkeep
 
+# Config hub settings (runtime data, managed by config-hub service)
+production-MST-3.0/config/config-hub-settings
+
 .env.local
 
 # Cloned repositories (managed separately)
@@ -39,6 +42,7 @@ production-MST-3.0/redis/
 *.log
 
 .claude
+.codex
 # Lumina sequences (runtime data, keep example)
 production-MST-3.0/sequences/*
 !production-MST-3.0/sequences/example-sequence.json
