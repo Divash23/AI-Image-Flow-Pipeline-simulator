@@ -324,7 +324,7 @@ services:
         fluentd-async: "true"
 
   uploader:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.3.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.5.0
     container_name: uploader
     env_file:
       - ./.env
