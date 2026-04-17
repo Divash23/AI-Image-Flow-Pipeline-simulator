@@ -394,18 +394,32 @@ The uploader blocks on startup until the Redis key is populated. Complete the Te
 
 ### AI Labels Upload Configuration
 
-By default, only **manual** (human) labels are uploaded — AI predictions are skipped (`SKIP_AUTOMATIC_LABELS=true`). To enable AI label uploads, set in `.env`:
+Since uploader **v3.5.0**, both **manual** (human) and **AI** (automatic) labels are uploaded by default. No `SKIP_AUTOMATIC_LABELS` env var is needed.
+
+The model UUID and epoch are provided automatically by the config hub based on the model selected in **Settings → Tenant Config**. If no model is selected, AI labels are skipped with a warning in the uploader logs — manual labels are always uploaded regardless.
+
+To disable AI label uploads and upload only manual labels, set in `.env`:
 
 ```env
-SKIP_AUTOMATIC_LABELS=false
+SKIP_AUTOMATIC_LABELS=true
 ```
 
-The model UUID and epoch are automatically provided by the config hub based on the model selected in **Settings → Tenant Config**. No `MODEL_UUID` or `MODEL_EPOCH` env vars are needed.
-
-> After changing `SKIP_AUTOMATIC_LABELS`, restart the uploader:
+> After changing this, restart the uploader:
 > ```bash
 > docker compose restart uploader
 > ```
+
+### AI Label Class Mapping
+
+Label mappings are configured in the frontend under **Settings → Tenant Config**. The config hub fetches them from the selected model's class mappings and distributes them to image-saver via Redis automatically — no `.env` changes needed.
+
+If AI label events are being dropped with an error in the image-saver logs, the config hub hasn't fetched the labels yet. Check that tenant credentials are set and a model is selected in **Settings → Tenant Config**.
+
+To verify the mapping is present in Redis:
+```bash
+docker compose exec redis redis-cli GET config:hub:labels
+```
+Should return a JSON object like `{"1":"Kratzer","2":"Kleber","3":"Kerbe"}`. If it returns `(nil)`, the config hub hasn't fetched the labels yet.
 
 ## Common Operations
 
@@ -457,9 +471,10 @@ docker compose up -d
    - If not, click **Refresh Now** and check the config hub logs: `docker compose logs -f config-hub`
    - Verify label names on the tenant model match what you expect (case-sensitive)
 
-5. **AI labels not uploading:**
-   - Ensure `SKIP_AUTOMATIC_LABELS=false` in `.env`
-   - Ensure a model is selected in Settings → Tenant Config and the fetch succeeded
+5. **AI labels not uploading to Core:**
+   - Ensure the uploader is on **v3.5.0 or newer**: `docker compose images uploader`
+   - Ensure a model is selected in **Settings → Tenant Config** and the fetch succeeded — the model UUID and epoch must be present for AI labels to upload
+   - Check uploader logs for `Skipping automatic labels: modelUuid not configured` — if seen, re-select the model in Tenant Config and click **Save & Fetch**
    - Restart uploader: `docker compose restart uploader`
 
 6. **Uploader stuck waiting for config:**
