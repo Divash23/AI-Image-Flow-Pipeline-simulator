@@ -303,7 +303,7 @@ services:
         fluentd-async: "true"
 
   image-saver:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.8.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/image-saver:v4.9.0
     container_name: image-saver
     env_file:
       - ./.env
@@ -324,7 +324,7 @@ services:
         fluentd-async: "true"
 
   uploader:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.5.0
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/uploader:v3.6.0
     container_name: uploader
     env_file:
       - ./.env
