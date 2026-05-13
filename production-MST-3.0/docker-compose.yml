@@ -195,7 +195,7 @@ services:
       - fluentd
       - redis
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/integration/is-ready"]
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/integration/is-ready')"]
       interval: 10s
       timeout: 5s
       retries: 30
