@@ -247,7 +247,7 @@ services:
   # ENGINE: Simulator (no GPU). When replacing with real engine, GPU allocation is REQUIRED.
   # Add deploy.resources.reservations.devices with nvidia driver + gpu capability.
   engine:
-    image: craisee.azurecr.io/engine-simulator:latest
+    image: craisee.azurecr.io/engine-simulator:v1.1.2
     container_name: engine
     hostname: engine
     volumes:
@@ -362,7 +362,7 @@ services:
   # ============================================
 
   backend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.8.3
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/aisee-assist-backend:v5.8.8
     container_name: backend
     restart: unless-stopped
     depends_on:
@@ -415,7 +415,7 @@ services:
         fluentd-async: "true"
 
   frontend:
-    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.11.8
+    image: craisee.azurecr.io/ai.see/line-operator/modular-software-toolkit/ai.see-assist-frontend-3.0:v1.11.9
     container_name: frontend
     restart: unless-stopped
     # Port 8080 moved to nginx for HTTPS termination
