@@ -1,251 +1,210 @@
-# AI.SEE Default Line Inspector Project
+# AI.SEE Line Inspector — Practical Assignment
 
-This project contains the development environment and scripts for the AI.SEE Default Line Inspector application.
+## Assignment Brief
+
+### Objective
+
+Set up and run the full AI.SEE Line Inspector development pipeline locally. Upload an image through the web UI and verify that it is processed end-to-end, with inspection results displayed in the interface.
+
+### Prerequisites
+
+- Docker and Docker Compose
+- Node.js
+- Git
+
+### Success Criteria
+
+- [ ] Development environment starts without errors
+- [ ] Frontend is accessible at http://localhost:5173
+- [ ] An image is uploaded via drag-and-drop in the UI
+- [ ] The image passes through the full pipeline (engine simulator)
+- [ ] Inspection results are visible in the UI
+
+### Deliverables
+
+1. Screenshot of the UI showing the processed image and inspection result
+2. Brief note (5–10 sentences): which steps you followed, any issues encountered, and how you resolved them
+
+### Pipeline Overview
+
+```
+UI (drag & drop) → Backend → File Watcher → Engine Simulator → Result Router → Post-Processor → UI (results)
+```
+
+The default setup uses the **engine simulator** — no GPU or tenant credentials are required.
+
+---
 
 ## Table of Contents
 
-1. [Prerequisites](#prerequisites)
-2. [GPU Requirements for Real Engine](#gpu-requirements-for-real-engine)
-3. [Getting Started](#getting-started)
-4. [Launching the Development Environment](#launching-the-development-environment)
-5. [Forking for project](#forking-for-project)
-6. [Available Scripts](#available-scripts)
-7. [Tenant Configuration (Config Hub)](#tenant-configuration-config-hub)
-8. [Loading precomputed engine results from JSON files](#loading-precomputed-engine-results-from-json-files)
-9. [Stopping the Environment](#stopping-the-environment)
-10. [Troubleshooting](#troubleshooting)
+1. [Setup Options](#setup-options)
+2. [Getting Started](#getting-started)
+3. [Development Without Private Registry Access](#development-without-private-registry-access)
+4. [Completing the Assignment](#completing-the-assignment)
+5. [Launching With Azure Registry Access](#launching-with-azure-registry-access)
+6. [Stopping the Environment](#stopping-the-environment)
+7. [Troubleshooting](#troubleshooting)
 
-## Prerequisites
+---
 
-- Docker
-- Docker Compose
-- Node.js (for local development)
-- Git
-- Azure Container Registry access
+## Setup Options
 
-## GPU Requirements for Real Engine
+This repository supports two setup paths. **Read both before you start.**
 
-The default docker-compose uses the **engine simulator**, which does not require a GPU. When replacing the simulator with the **real AI engine** for production deployment, **GPU resources must be allocated** to the engine container.
+| Option | When to use |
+|--------|-------------|
+| [Without private registry](#development-without-private-registry-access) | **Trainees and anyone without Azure access** |
+| [With Azure registry](#launching-with-azure-registry-access) | Internal team members with registry credentials |
 
-Add the following to the engine service in docker-compose:
+**If you do not have Azure Container Registry access, you must follow [Development Without Private Registry Access](#development-without-private-registry-access).** That is the only viable path for this assignment.
 
-```yaml
-engine:
-  image: craisee.azurecr.io/engine:latest  # Real engine image
-  deploy:
-    resources:
-      reservations:
-        devices:
-          - driver: nvidia
-            count: 1
-            capabilities: [gpu]
-```
-
-**Prerequisites:** NVIDIA GPU with CUDA support, NVIDIA Container Toolkit installed, Docker configured with nvidia runtime.
+---
 
 ## Getting Started
 
-1. Clone this repository:
-   ```
-   git clone https://gitlab.elunic.software/ai.see/line-operator/modular-software-toolkit/line-inspector-default-dev-npm.git
-   cd line-inspector-default-dev-npm
-   ```
+### 1. Clone the repository
 
-2. Set up your environment variables:
-   Create a `.env` file in the root directory and add any necessary environment variables. (Consult with your team for the required variables.)
+```bash
+git clone https://github.com/Divash23/AI-Image-Flow-Pipeline-simulator.git
+cd AI-Image-Flow-Pipeline-simulator
+```
 
-## Launching the Development Environment
+### 2. Environment configuration
 
-To start the development environment:
+```bash
+cp .env.local.example .env.local
+```
 
-1. Log in to the Azure Container Registry and pull the necessary Docker images:
-
-   **Note:** You will need the Azure service principal password to authenticate. Contact DevOps to obtain the password, then replace `{password}` in `dev-tools/login-to-registry.sh` with the actual password before running this command.
-
-   ```
-   npm run pull
-
-2. Create a .env.local file in the root directory and add any necessary environment variables. 
-   ```
-   cp .env.example .env.local
-   ```
-   
-
-3. Launch the development environment:
-   ```
-   npm run shell
-   ```
-
-   This command will:
-   - Build the Docker images
-   - Start the Docker containers
-   - Drop you into a shell inside the main container
-
-4. Once inside the container, install the dependencies:
-   ```
-   npm install
-   ```
-
-   This will install dependencies for all services (backend, frontend, and post-processor).
-
-5. After the installation is complete, start the services:
-   ```
-   npm run dev
-   ```
-
-   This will concurrently start the backend, frontend, and post-processor services.
-
-6. Access the frontend via http://localhost:5173
-
-7. Simulate a test image
-   ```
-   npm run example
-   ```
-
-   This will copy a predefined image into the file-watcher
+---
 
 ## Development Without Private Registry Access
 
-If you don't have access to the private Azure Container Registry (craisee.azurecr.io), you can build the engine simulator locally:
+*Primary path for this assignment.*
 
-1. Clone the engine-simulator repository:
-   ```
-   git clone https://gitlab.elunic.software/ai.see/line-operator/modular-software-toolkit/engine-simulator.git engine-simulator
-   ```
+### 1. Clone and build the engine simulator
 
-2. Build the engine-simulator Docker image:
-   ```
-   cd engine-simulator
-   docker build -t engine-simulator:local .
-   cd ..
-   ```
-
-3. Update the `docker-compose.dev.yml` file to use the local image:
-   - Change line 53 from:
-     ```yaml
-     image: craisee.azurecr.io/engine-simulator:latest
-     ```
-     to:
-     ```yaml
-     image: engine-simulator:local
-     ```
-
-4. Comment out non-critical services in `docker-compose.dev.yml`:
-   - Comment out the `phpmyadmin` service (lines 95-105)
-   - Comment out the `network-manager` service (lines 113-121)
-   - Remove `phpmyadmin` and `network-manager` from the `depends_on` list in the `app` service (lines 25-26)
-
-5. Follow the normal launch steps starting from `npm run shell`
-
-## Forking for project
-
-### Project Naming
-
-If you're forking this repository for a specific project, update the project name in the `package.json` file:
-```json
-{
-  "name": "aisee-line-inspector-acme",
-  "config": {
-    "project_name": "aisee-line-inspector-acme"
-  }
-}
+```bash
+git clone https://github.com/Divash23/Engine-Simulator.git engine-simulator
+cd engine-simulator
+docker build -t engine-simulator:local .
+cd ..
 ```
 
-### Customer Logo
+### 2. Update `docker-compose.dev.yml`
 
-Place your logo as `customerLogos/logo.png` (PNG format with transparency recommended).
+**Engine image** — change the `engine` service image (line 64):
 
-## Available Scripts
+```yaml
+image: engine-simulator:local
+```
 
-- `npm run pull`: Log in to the Azure Container Registry and pull necessary Docker images
-- `npm install`: Install dependencies for all services
-- `npm run dev`: Start all services in development mode
-- `npm run dev:backend`: Start only the backend service
-- `npm run dev:frontend`: Start only the frontend service
-- `npm run dev:post-processor`: Start only the post-processor service
-- `npm run lint`: Run linting on all services
-- `npm run shell:stop`: Stop the Docker environment
-- `npm run shell:join`: Join an already running Docker container
+**Optional services** — comment out services that require the private registry:
+- `phpmyadmin` service (lines 129–139)
+- `network-manager` service (lines 147–155)
 
-## Tenant Configuration (Config Hub)
+Remove `phpmyadmin` and `network-manager` from the `depends_on` list in the `app` service (lines 29–30).
 
-Label mappings, bearer tokens, Azure credentials, and model selection are no longer configured via `.env` files. They are fetched automatically from the AI.SEE Core tenant and distributed to all services via Redis by the **config hub** service.
+### 3. Launch the development environment
 
-### Setup via the Frontend UI
+```bash
+npm run shell
+```
 
-1. Start the dev environment (`npm run dev`)
-2. Open the frontend url and navigate to **Settings** (gear icon, top right) → **Tenant Config**
-3. In the **Tenant Credentials** section, enter:
-   - **Tenant URL** — e.g. `https://development.eu3.aisee.software`
-   - **Username** and **Password**
-4. Click **Load Projects** → select your project from the dropdown
-5. Select the AI model from the **Model** dropdown (shows name and epoch)
-6. Click **Save & Fetch**
+This builds Docker images, starts containers, and opens a shell inside the main container.
 
-The config hub logs in, fetches the bearer token, Azure credentials, compression quality, and label mappings, then pushes everything to Redis. All downstream services (backend, image-saver, uploader) pick up the config automatically — no restart needed.
+Inside the container:
 
-### Token Auto-Refresh
+```bash
+npm install
+npm run dev
+```
 
-The config hub re-authenticates every 30 minutes and updates the bearer token in Redis automatically. No manual intervention is required. The interval is configurable via `TOKEN_REFRESH_INTERVAL_MS` in `.env`.
+### 4. Open the frontend
 
-### Frontend Label Colors
+Navigate to http://localhost:5173
 
-Label names come from the tenant model — no `BCK_LABELS_MAPPING` in `.env` is needed. Colors for each defect class in the UI are configured in `config/frontend-config.json` under `VITE_HUMAN_DEFECT_TYPES`. The key must match the label name from the tenant model exactly (case-sensitive).
+---
 
-## Loading precomputed engine results from JSON files
+## Completing the Assignment
 
-1. Enable loading precomputed engine results from JSON files:
-   Add `EVC_ENABLE_MOCK_ENGINE_JSON=true` to your .env file.
+1. Ensure all services are running (`npm run dev` inside the container)
+2. Open the frontend at http://localhost:5173
+3. Drag and drop an image file (PNG or JPEG) onto the main view
+4. Wait for processing to complete
+5. Confirm inspection results appear in the UI
+6. Submit your deliverables per the [assignment brief](#deliverables)
 
-2. Add JSON file to `/predicted_data` folder.
+---
 
-3. Simulate a test image
+## Launching With Azure Registry Access
+
+*Internal use only — trainees should use the [no-registry path](#development-without-private-registry-access) instead.*
+
+1. Configure registry login in `dev-tools/login-to-registry.sh` (contact DevOps for credentials)
+2. Pull Docker images:
+
+   ```bash
+   npm run pull
    ```
-   npm run example
+
+3. Copy environment file:
+
+   ```bash
+   cp .env.local.example .env.local
    ```
 
-4. Check logs if the JSON files are loaded correctly:
+4. Launch:
+
+   ```bash
+   npm run shell
    ```
-   docker-compose logs -f engine-vision-connector
+
+   Inside the container:
+
+   ```bash
+   npm install
+   npm run dev
    ```
-   There should be something like this:
-   ```
-   engine-vision-connector | [info] Read engineInspectionJson from /app/predicted_data/connector-crosstaping_capture1_station0_1726231876.json
-   ```
-   
+
+5. Open http://localhost:5173
+
+---
+
 ## Stopping the Environment
 
-To stop the Docker environment:
-
-1. Exit the shell in the container (type `exit` or use Ctrl+D)
+1. Exit the container shell (`exit` or Ctrl+D)
 2. Run:
-   ```
+
+   ```bash
    npm run shell:stop
    ```
 
+To rejoin a running container: `npm run shell:join`
+
+---
+
 ## Troubleshooting
 
-If you encounter any issues with native dependencies (like `zeromq`), try the following steps:
+If you encounter issues (e.g. native dependencies like `zeromq`):
 
-1. Rebuild the Docker images:
-   ```
+1. Rebuild Docker images:
+
+   ```bash
    npm run shell:build
    ```
 
 2. Restart the environment:
-   ```
+
+   ```bash
    npm run shell
    ```
 
-3. Once inside the container, remove the `node_modules` directories and reinstall:
-   ```
+3. Clean reinstall inside the container:
+
+   ```bash
    rm -rf _repos/*/node_modules
    npm install
-   ```
-
-4. Start the services again:
-   ```
    npm run dev
    ```
 
-If issues persist, consult with your team or check the project's issue tracker.
+If issues persist, document what you tried in your assignment deliverable.
