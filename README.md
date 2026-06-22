@@ -37,26 +37,12 @@ The default setup uses the **engine simulator** — no GPU or tenant credentials
 
 ## Table of Contents
 
-1. [Setup Options](#setup-options)
-2. [Getting Started](#getting-started)
+1. [Getting Started](#getting-started)
+2. [Launching With Azure Registry Access](#launching-with-azure-registry-access)
 3. [Development Without Private Registry Access](#development-without-private-registry-access)
 4. [Completing the Assignment](#completing-the-assignment)
-5. [Launching With Azure Registry Access](#launching-with-azure-registry-access)
-6. [Stopping the Environment](#stopping-the-environment)
-7. [Troubleshooting](#troubleshooting)
-
----
-
-## Setup Options
-
-This repository supports two setup paths. **Read both before you start.**
-
-| Option | When to use |
-|--------|-------------|
-| [Without private registry](#development-without-private-registry-access) | **Trainees and anyone without Azure access** |
-| [With Azure registry](#launching-with-azure-registry-access) | Internal team members with registry credentials |
-
-**If you do not have Azure Container Registry access, you must follow [Development Without Private Registry Access](#development-without-private-registry-access).** That is the only viable path for this assignment.
+5. [Stopping the Environment](#stopping-the-environment)
+6. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -77,9 +63,39 @@ cp .env.local.example .env.local
 
 ---
 
-## Development Without Private Registry Access
+## Launching With Azure Registry Access
 
-*Primary path for this assignment.*
+1. Configure registry login in `dev-tools/login-to-registry.sh` (contact DevOps for credentials)
+2. Pull Docker images:
+
+   ```bash
+   npm run pull
+   ```
+
+3. Copy environment file:
+
+   ```bash
+   cp .env.local.example .env.local
+   ```
+
+4. Launch:
+
+   ```bash
+   npm run shell
+   ```
+
+   Inside the container:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+5. Open http://localhost:5173
+
+---
+
+## Development Without Private Registry Access
 
 ### 1. Clone and build the engine simulator
 
@@ -136,40 +152,6 @@ Navigate to http://localhost:5173
 
 ---
 
-## Launching With Azure Registry Access
-
-*Internal use only — trainees should use the [no-registry path](#development-without-private-registry-access) instead.*
-
-1. Configure registry login in `dev-tools/login-to-registry.sh` (contact DevOps for credentials)
-2. Pull Docker images:
-
-   ```bash
-   npm run pull
-   ```
-
-3. Copy environment file:
-
-   ```bash
-   cp .env.local.example .env.local
-   ```
-
-4. Launch:
-
-   ```bash
-   npm run shell
-   ```
-
-   Inside the container:
-
-   ```bash
-   npm install
-   npm run dev
-   ```
-
-5. Open http://localhost:5173
-
----
-
 ## Stopping the Environment
 
 1. Exit the container shell (`exit` or Ctrl+D)
@@ -207,4 +189,4 @@ If you encounter issues (e.g. native dependencies like `zeromq`):
    npm run dev
    ```
 
-If issues persist, document what you tried in your assignment deliverable.
+If issues persist, check service logs in the `/_logs/` directory inside the container.
