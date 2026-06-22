@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "description": "Modbus TCP register mapping configuration",
+  "holdingRegisters": {
+    "description": "Registers written by Hub, read by PLC",
+    "registers": {
+      "0": {
+        "name": "heartbeat",
+        "description": "Rolling counter 0-255",
+        "dataType": "uint16",
+        "signal": "system.heartbeat"
+      },
+      "1": {
+        "name": "systemState",
+        "description": "System state (0=INIT, 1=READY, 2=BUSY, 99=ERROR)",
+        "dataType": "uint16",
+        "signal": "system.state"
+      },
+      "2": {
+        "name": "resultState",
+        "description": "Result state (0=IDLE, 2=OK, 3=NOK, 4=ERROR)",
+        "dataType": "uint16",
+        "signal": "result.overallState"
+      },
+      "3": {
+        "name": "processingTimeLow",
+        "description": "Processing time low word (ms)",
+        "dataType": "uint16",
+        "signal": "result.totalProcessingTime.low"
+      },
+      "4": {
+        "name": "processingTimeHigh",
+        "description": "Processing time high word (ms)",
+        "dataType": "uint16",
+        "signal": "result.totalProcessingTime.high"
+      },
+      "5": {
+        "name": "imageCount",
+        "description": "Number of images processed",
+        "dataType": "uint16",
+        "signal": "result.imageCount"
+      },
+      "6": {
+        "name": "defectCount",
+        "description": "Number of defects found",
+        "dataType": "uint16",
+        "signal": "result.defectCount"
+      },
+      "7": {
+        "name": "captureComplete",
+        "description": "All captures received (0=false, 1=true)",
+        "dataType": "uint16",
+        "signal": "inspection.captureComplete"
+      }
+    }
+  },
+  "inputRegisters": {
+    "description": "Registers written by PLC, read by Hub",
+    "registers": {
+      "0": {
+        "name": "trigger",
+        "description": "Start inspection signal",
+        "dataType": "uint16",
+        "signal": "control.trigger"
+      },
+      "1": {
+        "name": "reset",
+        "description": "Reset/acknowledge signal",
+        "dataType": "uint16",
+        "signal": "control.reset"
+      }
+    }
+  }
+}

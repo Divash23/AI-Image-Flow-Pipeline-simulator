@@ -1,0 +1,38 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "../src",
+  "testEnvironment": "node",
+  "testRegex": ".*\\.spec\\.ts$",
+  "testPathIgnorePatterns": [
+    "/manual-inspection/",
+    "/network/",
+    "/redis/",
+    "/statistics/",
+    "/websocket/",
+    "/zeromq/"
+  ],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "collectCoverageFrom": ["**/*.(t|j)s", "!**/*.spec.ts"],
+  "coverageDirectory": "../coverage",
+  "coverageReporters": [
+    "text",
+    "text-summary",
+    "json-summary",
+    "lcov",
+    "cobertura"
+  ],
+  "reporters": [
+    "default",
+    ["jest-junit", {
+      "outputDirectory": "test-results/jest",
+      "outputName": "results.xml"
+    }],
+    ["jest-html-reporters", {
+      "publicPath": "./test-results/html",
+      "filename": "report.html",
+      "expand": true
+    }]
+  ]
+}

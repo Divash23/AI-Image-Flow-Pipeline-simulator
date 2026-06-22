@@ -1,0 +1,457 @@
+/* Evaluation Profile Settings Styles */
+.profile-settings {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+/* Toolbar */
+.profile-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.profile-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.profile-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+  color: var(--text-primary);
+}
+
+.profile-search input::placeholder {
+  color: var(--text-secondary);
+}
+
+.profile-search svg {
+  color: var(--text-secondary);
+}
+
+.profile-create-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-create-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Profile List */
+.profile-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.profile-item:hover {
+  border-color: var(--accent-primary);
+}
+
+.profile-item-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg-control);
+}
+
+.profile-item-icon .factory-badge {
+  color: var(--accent-primary);
+}
+
+.profile-item-icon .custom-badge {
+  color: #ffc107;
+}
+
+.profile-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.profile-item-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.profile-item-id {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.profile-item-description {
+  display: block;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-item-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.profile-item-meta .source-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.profile-item-meta .source-badge.factory {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--accent-primary);
+}
+
+.profile-item-meta .source-badge.custom {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+}
+
+.profile-item-meta .threshold-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.profile-item-meta .labels-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg-control);
+  color: var(--text-secondary);
+}
+
+.profile-item-arrow {
+  color: var(--text-secondary);
+}
+
+/* Detail View */
+.profile-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.profile-detail-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-detail-content {
+  padding: 20px 0;
+}
+
+.profile-detail-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.profile-detail-title h3 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+.profile-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-description {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+
+.profile-detail-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-default);
+}
+
+.profile-detail-section h4 {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+/* Form Styles */
+.profile-form {
+  padding: 20px 0;
+}
+
+.profile-form .form-group {
+  margin-bottom: 20px;
+}
+
+.profile-form .form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.profile-form .form-group input,
+.profile-form .form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--bg-control);
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+
+.profile-form .form-group input::placeholder,
+.profile-form .form-group textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.profile-form .form-group input:focus,
+.profile-form .form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.profile-form .form-group textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.profile-form .form-group input[type='number'] {
+  width: 120px;
+}
+
+/* NOK Labels Section Styles */
+.nok-labels-section {
+  margin-top: 8px;
+}
+
+.nok-labels-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.nok-labels-header label {
+  margin-bottom: 0 !important;
+}
+
+.add-label-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-label-btn:hover {
+  background: var(--accent-hover);
+}
+
+.nok-labels-empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.nok-labels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nok-label-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.nok-label-item:hover {
+  border-color: var(--border-strong);
+}
+
+.nok-label-name-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.nok-label-name-input input {
+  width: 100% !important;
+  padding: 8px 12px !important;
+  font-size: 14px;
+  font-family: monospace;
+  background: var(--bg-control);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+
+.nok-label-name-input input::placeholder {
+  color: var(--text-secondary);
+  font-family: inherit;
+}
+
+.nok-label-name-input input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.nok-label-threshold-input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.nok-label-threshold-input input {
+  width: 70px !important;
+  padding: 8px 10px !important;
+  text-align: right;
+  font-size: 14px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+
+.nok-label-threshold-input input::placeholder {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.nok-label-threshold-input input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.nok-label-threshold-input input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nok-label-threshold-input .threshold-unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+  min-width: 16px;
+}
+
+.remove-label-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.remove-label-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}

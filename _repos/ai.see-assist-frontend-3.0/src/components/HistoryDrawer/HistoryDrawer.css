@@ -1,0 +1,915 @@
+/* History Drawer - Table-based layout for industrial UI */
+
+.history-drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+/* ============================================
+   HEADER (expanded view only)
+   ============================================ */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-default);
+  flex-shrink: 0;
+  min-height: 32px;
+}
+
+.drawer-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.drawer-title {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.drawer-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-base);
+  touch-action: manipulation;
+  min-height: 28px;
+}
+
+.drawer-filter-btn:hover {
+  background-color: var(--bg-active);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.drawer-filter-btn.active {
+  background-color: var(--bg-elevated);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.drawer-filter-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--focus-glow);
+}
+
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--text-muted);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+}
+
+.drawer-expand-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-base);
+  touch-action: manipulation;
+  min-height: 28px;
+}
+
+.drawer-expand-btn:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.drawer-expand-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--focus-glow);
+}
+
+/* ============================================
+   HISTORY TICKER BAR (always visible)
+   ============================================ */
+.history-ticker-bar {
+  display: flex;
+  align-items: center;
+  height: 76px;
+  padding: 0 var(--space-lg);
+  gap: var(--space-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-default);
+}
+
+/* Expand button on the left */
+.ticker-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  padding-right: var(--space-sm);
+}
+
+.ticker-expand-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.ticker-expand-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.ticker-expand-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Rotate arrow when expanded */
+.ticker-expand-btn.expanded {
+  transform: rotate(180deg);
+}
+
+/* Scrollable ticker container */
+.ticker-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: center;
+  flex: 1;
+  padding: 6px 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ticker-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.ticker-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ticker-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 2px;
+}
+
+.ticker-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+.ticker-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Parts count on the right */
+.ticker-count {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 0 var(--space-sm);
+  white-space: nowrap;
+}
+
+/* ============================================
+   PART TILE
+   ============================================ */
+.part-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 120px;
+  height: 56px;
+  padding: 0 14px 0 18px;
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  font-family: 'Consolas', 'Monaco', 'SF Mono', monospace;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  user-select: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.part-tile:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+/* Fixed tooltip — escapes all overflow containers */
+.tile-tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Consolas', 'Monaco', 'SF Mono', monospace;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.part-tile:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* Status indicator — left stripe via ::before */
+.part-tile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  border-radius: 4px 0 0 4px;
+}
+
+.part-tile.status-ok::before {
+  background: var(--status-ok);
+}
+
+.part-tile.status-nok::before {
+  background: var(--status-nok);
+}
+
+.part-tile::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  border-radius: 4px 0 0 4px;
+}
+
+.part-tile.manual-status-ok::after {
+  background: var(--status-ok);
+}
+
+.part-tile.manual-status-nok::after {
+  background: var(--status-nok);
+}
+
+
+/* Active selection — cyan inset border */
+.part-tile.is-selected {
+  box-shadow: inset 0 0 0 2px var(--accent-primary);
+  background: var(--bg-active);
+  border-color: transparent;
+}
+
+
+.part-tile.orange-border{
+  background: rgba(255, 152, 0, 0.22);
+  border-color: var(--status-warning-border);
+}
+
+.latest-star {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 8px;
+  font-weight: 900;
+  color: #000;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Tile text */
+.part-id {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.part-status-text {
+  font-size: 10px;
+  opacity: 0.65;
+  margin-top: 1px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.status-nok .part-status-text {
+  color: #ff6b6b;
+  opacity: 0.9;
+}
+
+.status-ok .part-status-text {
+  color: #85e085;
+  opacity: 0.9;
+}
+
+.part-tile.overall-false-negative .part-status-text {
+  color: #a855f7;
+  opacity: 0.9;
+}
+
+.part-tile.overall-false-positive .part-status-text {
+  color: #ff6b6b;
+  opacity: 0.9;
+}
+
+.part-time {
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ============================================
+   SEQUENCE COLUMN
+   ============================================ */
+.col-sequence {
+  width: 130px;
+  color: var(--text-secondary);
+}
+
+.sequence-cell {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ============================================
+   CONTENT AREA (expanded table)
+   ============================================ */
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  min-height: 0;
+}
+
+/* Loading and empty states */
+.drawer-loading,
+.drawer-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Loading more (pagination) */
+.drawer-loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* End of list indicator */
+.drawer-end-of-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  border-top: 1px solid var(--border-default);
+}
+
+/* ============================================
+   TABLE STYLING
+   ============================================ */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--font-size-xs);
+}
+
+.history-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg-elevated);
+}
+
+.history-table thead tr {
+  border-bottom: 3px solid var(--border-strong);
+}
+
+.history-table th {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  background-color: var(--bg-elevated);
+  position: relative;
+  user-select: none;
+}
+
+/* Column resize handle */
+.col-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 8px;
+  cursor: col-resize;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.col-resize-handle::after {
+  content: '';
+  width: 2px;
+  height: 100%;
+  background: var(--border-strong);
+  border-radius: 1px;
+  transition: background 0.15s, width 0.15s;
+}
+
+.col-resize-handle:hover::after,
+.col-resize-handle:active::after {
+  background: var(--accent-primary);
+  width: 3px;
+}
+
+/* Sortable column headers */
+.sortable-col {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable-col:hover {
+  color: var(--accent-primary);
+  background-color: var(--bg-active);
+}
+
+.sortable-col.sorted {
+  color: var(--accent-primary);
+}
+
+/* Column widths */
+.col-time {
+  width: 130px;
+}
+
+.col-id {
+  width: 170px;
+}
+
+.col-camera {
+  width: 80px;
+}
+
+.col-status {
+  width: 100px;
+}
+
+.col-ai-defects {
+  width: 160px;
+}
+
+.col-manual-defects {
+  width: auto;
+}
+
+/* Table body */
+.history-table tbody tr {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.history-row {
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  touch-action: manipulation;
+}
+
+.history-row:hover {
+  background-color: var(--bg-elevated);
+}
+
+.history-row.selected {
+  background: var(--accent-subtle-bg);
+  border-left: 3px solid var(--accent-primary);
+}
+
+.history-row.in-progress {
+  animation: rowPulse 2s infinite;
+}
+
+@keyframes rowPulse {
+  0%,
+  100% {
+    background-color: var(--status-warning-bg);
+  }
+  50% {
+    background-color: rgba(240, 173, 78, 0.2);
+  }
+}
+
+/* Status-based border colors */
+.history-row.status-nok {
+  border-left: 3px solid var(--defect-color);
+}
+
+.history-row.status-ok {
+  border-left: 3px solid var(--non-defect-color);
+}
+
+.history-row.status-false-positive {
+  border-left: 3px solid var(--status-warning);
+}
+
+.history-row.status-false-negative {
+  border-left: 3px solid #a855f7;
+}
+
+/* Keyboard focus for table rows */
+.history-row:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--focus-ring-color);
+  background-color: var(--bg-elevated);
+}
+
+/* Table cells */
+.history-table td {
+  padding: var(--space-sm) var(--space-lg);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.col-ai-defects,
+.col-manual-defects {
+  white-space: normal;
+  overflow: visible;
+}
+
+/* Time column */
+.col-time {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* Component ID column */
+.col-id {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+/* Camera column */
+.col-camera {
+  color: var(--text-secondary);
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-sm);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-align: center;
+  min-width: 36px;
+}
+
+.status-badge.status-ok {
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid var(--status-ok-border);
+}
+
+.status-badge.status-nok {
+  background-color: var(--status-nok-bg);
+  color: var(--status-nok);
+  border: 1px solid var(--status-nok-border);
+}
+
+.status-badge.status-false-positive {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+  border: 1px solid var(--status-warning-border);
+  min-width: fit-content;
+}
+
+.status-badge.status-false-negative {
+  background-color: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  min-width: fit-content;
+}
+
+.status-badge.status- {
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+}
+
+.status-badge.status-in-progress {
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: fit-content;
+}
+
+.status-badge.status-in-progress .spinner {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--text-muted);
+  border-top-color: var(--text-secondary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Defects column */
+.defect-chips-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.defect-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding: 2px 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Expand button — hidden on large screens */
+.defect-expand-btn {
+  display: none;
+}
+
+/* Small screens — collapse chips to one line, show expand button */
+@media (max-width: 900px) {
+  .defect-chips {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    max-height: 24px;
+  }
+
+  .defect-chips.expanded {
+    flex-wrap: wrap;
+    overflow: visible;
+    max-height: none;
+  }
+
+  .defect-expand-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-secondary);
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .defect-expand-btn:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+}
+
+.defect-chip {
+  padding: 3px 8px;
+  border-radius: var(--border-radius-sm);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.defect-more {
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.no-defects {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-style: italic;
+}
+
+.no-annotation {
+  color: var(--text-disabled);
+  font-size: var(--font-size-xs);
+}
+
+.manual-ok-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-sm);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid var(--status-ok-border);
+}
+
+/* Manual defect chips — same styling as AI chips, slight left border accent */
+.manual-chip {
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+.drawer-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drawer-content::-webkit-scrollbar-track {
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+
+.drawer-content::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.drawer-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 1400px) {
+  .col-time {
+    width: 120px;
+  }
+
+  .col-camera {
+    width: 70px;
+  }
+
+  .col-status {
+    width: 60px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .history-table {
+    font-size: 11px;
+  }
+
+  .col-time {
+    width: 110px;
+  }
+
+  .defect-chip {
+    max-width: 70px;
+  }
+}
+
+/* ============================================
+   OVERLAY PANEL (expanded state — overlays content)
+   ============================================ */
+.history-drawer-overlay {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   DRAG HANDLE
+   ============================================ */
+.drawer-drag-handle {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  cursor: ns-resize;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.drawer-drag-handle::before {
+  content: '';
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  transition:
+    background 0.2s,
+    width 0.2s;
+}
+
+.drawer-drag-handle:hover::before {
+  background: var(--accent-primary);
+  width: 60px;
+}

@@ -1,0 +1,62 @@
+.notifications-settings {
+  padding: 20px;
+}
+
+.notifications-settings .settings-section {
+  margin-bottom: 24px;
+}
+
+.notifications-settings .settings-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.notifications-settings .setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.notifications-settings .setting-item:last-child {
+  border-bottom: none;
+}
+
+.notifications-settings .setting-item-content {
+  flex: 1;
+  margin-right: 16px;
+}
+
+.notifications-settings .setting-item-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.notifications-settings .setting-item-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.notifications-settings .number-control {
+  width: 60px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background: var(--bg-control);
+  color: var(--text-primary);
+}
+
+.notifications-settings .number-control:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.notifications-settings .number-control.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

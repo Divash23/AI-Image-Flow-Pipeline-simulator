@@ -1,0 +1,268 @@
+/**
+ * AI.SEE Assist Frontend - Design Tokens
+ * Semantic Theme System: :root = light, [data-theme='dark'] = dark
+ */
+
+:root {
+  /* SPACING SCALE - 4px based system */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+
+  /* TOUCH TARGETS - Factory/operator friendly */
+  --touch-target-min: 44px;
+  --touch-target-comfortable: 48px;
+
+  /* BUTTON HEIGHTS - Standardized sizes */
+  --button-height-small: 32px;
+  --button-height-medium: 40px;
+  --button-height-large: 48px;
+
+  /* STATUS INDICATORS - Visible at a glance */
+  --indicator-outer: 24px;
+  --indicator-inner: 12px;
+
+  /* BORDERS */
+  --border-thin: 1px;
+  --border-medium: 2px;
+  --border-thick: 3px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-2xl: 20px;
+
+  /* TYPOGRAPHY SCALE */
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* BACKGROUNDS - Light Theme (default) */
+  --bg-page: #f7f7f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: rgba(0, 0, 0, 0.03);
+  --bg-active: rgba(0, 0, 0, 0.06);
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-control: #f0f0f0;
+
+  /* TEXT COLORS - Light Theme */
+  --text-primary: #333333;
+  --text-secondary: #707070;
+  --text-muted: #999999;
+  --text-disabled: #bdbdbd;
+  --text-on-accent: #ffffff;
+
+  /* BORDERS - Light Theme */
+  --border-default: #eaeaea;
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-strong: #d0d0d0;
+  --border-input: #e0e0e0;
+  --border-active: #0090d4;
+
+  /* ACTION COLORS */
+  --accent-primary: #0090d4;
+  --accent-hover: #007bb3;
+  --accent-active: #005a87;
+  --accent-disabled: #bdbdbd;
+  --accent-subtle-bg: rgba(0, 144, 212, 0.08);
+  --blue-mark-color: #0090d4;
+
+  /* STATUS COLORS */
+  --status-ok: #4caf50;
+  --status-ok-bg: rgba(76, 175, 80, 0.08);
+  --status-ok-border: rgba(76, 175, 80, 0.25);
+
+  --status-nok: #f44336;
+  --status-nok-bg: rgba(244, 67, 54, 0.08);
+  --status-nok-border: rgba(244, 67, 54, 0.25);
+
+  --status-warning: #ff9800;
+  --status-warning-bg: rgba(255, 152, 0, 0.08);
+  --status-warning-border: rgba(255, 152, 0, 0.25);
+
+  --status-info: #2196f3;
+  --status-info-bg: rgba(33, 150, 243, 0.08);
+  --status-info-border: rgba(33, 150, 243, 0.25);
+
+  /* SHADOWS - Light Theme */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* FOCUS STYLES */
+  --focus-ring-color: #0090d4;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-style: solid;
+  --focus-ring: var(--focus-ring-width) var(--focus-ring-style)
+    var(--focus-ring-color);
+  --focus-glow: 0 0 0 3px rgba(0, 144, 212, 0.1);
+
+  /* DEFECT COLORS */
+  --defect-color: #d4152e;
+  --non-defect-color: #03b564;
+
+  /* SWITCH TOGGLE */
+  --switch-width: 50px;
+  --switch-height: 28px;
+  --switch-off-bg: #d0d0d0;
+  --switch-on-bg: var(--accent-primary);
+  --switch-knob: #ffffff;
+
+  /* PREMIUM ELEMENT TOKENS */
+  --gold-gradient-start: #d59d25;
+  --gold-gradient-end: #c08d2d;
+  --gold-shadow: rgba(192, 141, 45, 0.25);
+  --accent-shadow: rgba(0, 144, 212, 0.3);
+
+  /* GLASS / FROSTED SURFACE */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-hover: rgba(0, 0, 0, 0.05);
+  --glass-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+  /* TRANSITIONS */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-INDEX SCALE */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal-backdrop: 1200;
+  --z-modal: 1300;
+  --z-popover: 1400;
+  --z-tooltip: 1500;
+
+  /* LAYOUT DIMENSIONS */
+  --sidebar-width: 64px;
+  --header-height: 52px;
+  --bottom-bar-height: 64px;
+  --history-drawer-collapsed: 44px;
+  --history-drawer-expanded: 220px;
+}
+
+/* ============================================
+   DARK THEME OVERRIDES
+   ============================================ */
+
+[data-theme='dark'] {
+  --bg-page: #0a0a0a;
+  --bg-surface: #141414;
+  --bg-elevated: #1f1f1f;
+  --bg-input: #111111;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(255, 255, 255, 0.08);
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+  --bg-control: #27272a;
+
+  --text-primary: #e8e8e8;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-disabled: #52525b;
+  --text-on-accent: #ffffff;
+
+  --border-default: #2a2a2e;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: #3f3f46;
+  --border-input: #3a3a3e;
+  --border-active: #0090d4;
+
+  --accent-disabled: #52525b;
+  --accent-subtle-bg: rgba(0, 144, 212, 0.12);
+
+  --status-ok: #10b981;
+  --status-ok-bg: rgba(16, 185, 129, 0.12);
+  --status-ok-border: rgba(16, 185, 129, 0.3);
+
+  --status-nok: #ef4444;
+  --status-nok-bg: rgba(239, 68, 68, 0.12);
+  --status-nok-border: rgba(239, 68, 68, 0.3);
+
+  --status-warning: #f59e0b;
+  --status-warning-bg: rgba(245, 158, 11, 0.12);
+  --status-warning-border: rgba(245, 158, 11, 0.3);
+
+  --status-info: #3b82f6;
+  --status-info-bg: rgba(59, 130, 246, 0.12);
+  --status-info-border: rgba(59, 130, 246, 0.3);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  --focus-glow: 0 0 0 3px rgba(0, 144, 212, 0.2);
+
+  --defect-color: #ef4444;
+  --non-defect-color: #10b981;
+
+  --switch-off-bg: #3f3f46;
+  --switch-knob: #e8e8e8;
+
+  /* PREMIUM ELEMENT TOKENS - Dark */
+  --gold-gradient-start: #b8860b;
+  --gold-gradient-end: #8b6914;
+  --gold-shadow: rgba(184, 134, 11, 0.3);
+  --accent-shadow: rgba(0, 144, 212, 0.4);
+
+  /* GLASS / FROSTED SURFACE - Dark */
+  --glass-bg: rgba(20, 20, 24, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-hover: rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================
+   GLOBAL FOCUS STYLES - Keyboard Navigation
+   ============================================ */
+
+/* Remove default focus outline for mouse users */
+*:focus {
+  outline: none;
+}
+
+/* Show focus ring only for keyboard navigation */
+*:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--border-radius-md);
+}
+
+/* Enhanced focus for interactive elements */
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--focus-glow);
+}
+
+/* Table row focus for keyboard navigation */
+tr:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--focus-ring-color);
+}

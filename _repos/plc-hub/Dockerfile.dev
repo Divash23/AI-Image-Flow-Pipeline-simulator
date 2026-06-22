@@ -1,0 +1,30 @@
+FROM node:20-alpine
+
+RUN apk add g++ make python3 bash zeromq-dev
+
+RUN mkdir /app
+WORKDIR /app
+
+# Copy package files
+COPY ./package.json /app/package.json
+COPY ./package-lock.json /app/package-lock.json
+
+# Install all dependencies including devDependencies
+RUN npm ci --unsafe --legacy-peer-deps
+
+# Copy source files
+COPY . /app
+
+# Install client dependencies and build
+RUN cd client && npm ci && npm run build
+
+# Set environment
+ENV NODE_ENV=development
+ENV LOG_LEVEL=debug
+
+# Expose ports
+EXPOSE 5010
+EXPOSE 502
+
+# Start in development mode
+CMD ["npm", "run", "dev"]

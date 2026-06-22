@@ -1,0 +1,42 @@
+version: '3'
+
+volumes:
+    mysqldata: {}
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: _fixtures/dockershell/Dockerfile
+            args:
+                NODE_VERSION: 20
+                NPM_VERSION: 10
+        image: result-router
+        hostname: result-router
+        container_name: result-router
+        working_dir: /app
+        volumes:
+            - ./.docker.env:/app/.docker.env
+            - ./:/app
+            - /app/node_modules
+            - ~/.npmrc:/root/.npmrc
+            - ~/.npmrc:/home/node/.npmrc
+            - ~/.npm/:/home/node/.npm/
+        ports:
+            - '5644:5644'
+        environment:
+            NODE_ENV: development
+            RR_ZMQ_INPUT: ${RR_ZMQ_INPUT:-tcp://*:5644}
+            RR_ZMQ_IMS: ${RR_ZMQ_IMS:-tcp://image-saver:5645}
+            RR_ZMQ_BCK: ${RR_ZMQ_BCK:-tcp://aisee-assist-backend:5646}
+            RR_ZMQ_TRP: ${RR_ZMQ_TRP:-tcp://result-pusher:5647}
+            RR_SHARP_THREADS: ${RR_SHARP_THREADS:-0} # 0 means use all available cores
+            RR_RESCALE_FACTOR: ${RR_RESCALE_FACTOR:-0.3}
+        env_file:
+            - .docker.env
+        networks:
+            - line_inspector
+
+networks:
+    line_inspector:
+        external: true

@@ -1,0 +1,125 @@
+{
+  "signals": [
+    {
+      "name": "TriggerState",
+      "direction": "inbound",
+      "type": "boolean",
+      "description": "Indicates if the PLC trigger is active",
+      "address": "DB1.DBX0.0"
+    },
+    {
+      "name": "ResetSignal",
+      "direction": "inbound",
+      "type": "boolean",
+      "description": "Reset signal from PLC",
+      "address": "DB1.DBX0.1"
+    },
+    {
+      "name": "WatchdogIn",
+      "direction": "inbound",
+      "type": "boolean",
+      "description": "Watchdog signal from PLC",
+      "address": "DB1.DBX0.2"
+    },
+    {
+      "name": "Heartbeat",
+      "direction": "outbound",
+      "type": "number",
+      "description": "Rolling counter 0-255 (watchdog), increments every 500ms",
+      "address": "HR0"
+    },
+    {
+      "name": "SystemState",
+      "direction": "outbound",
+      "type": "number",
+      "description": "0=INIT, 1=READY, 2=BUSY, 99=ERROR",
+      "address": "HR1"
+    },
+    {
+      "name": "ResultState",
+      "direction": "outbound",
+      "type": "number",
+      "description": "0=IDLE, 2=OK, 3=NOK, 4=ERROR",
+      "address": "HR2"
+    },
+    {
+      "name": "ProcessingTimeLow",
+      "direction": "outbound",
+      "type": "number",
+      "description": "Total pipeline latency in ms (low word)",
+      "address": "HR3"
+    },
+    {
+      "name": "ProcessingTimeHigh",
+      "direction": "outbound",
+      "type": "number",
+      "description": "Total pipeline latency in ms (high word)",
+      "address": "HR4"
+    },
+    {
+      "name": "ImageCount",
+      "direction": "outbound",
+      "type": "number",
+      "description": "Number of images processed",
+      "address": "HR5"
+    },
+    {
+      "name": "DefectCount",
+      "direction": "outbound",
+      "type": "number",
+      "description": "Number of defects detected",
+      "address": "HR6"
+    },
+    {
+      "name": "CaptureComplete",
+      "direction": "outbound",
+      "type": "number",
+      "description": "0=In Progress, 1=Complete",
+      "address": "HR7"
+    },
+    {
+      "name": "ComponentId",
+      "direction": "outbound",
+      "type": "string",
+      "description": "Component identifier (reserved in Modbus table; available as string for UI/diagnostics)",
+      "address": "HR8"
+    },
+    {
+      "name": "SystemReady",
+      "direction": "outbound",
+      "type": "boolean",
+      "description": "System ready signal to PLC",
+      "address": "DB1.DBX1.0"
+    },
+    {
+      "name": "ResultOK",
+      "direction": "outbound",
+      "type": "boolean",
+      "description": "Inspection result OK to PLC",
+      "address": "DB1.DBX1.1"
+    },
+    {
+      "name": "ResultNOK",
+      "direction": "outbound",
+      "type": "boolean",
+      "description": "Inspection result NOK to PLC",
+      "address": "DB1.DBX1.2"
+    },
+    {
+      "name": "Warnings",
+      "direction": "outbound",
+      "type": "string",
+      "description": "Comma-separated warning codes (if any)",
+      "address": "N/A"
+    },
+    {
+      "name": "ErrorCode",
+      "direction": "outbound",
+      "type": "number",
+      "description": "Error code to PLC",
+      "address": "DB1.DBW2.0"
+    }
+  ],
+  "connected": false,
+  "protocol": "S7"
+}

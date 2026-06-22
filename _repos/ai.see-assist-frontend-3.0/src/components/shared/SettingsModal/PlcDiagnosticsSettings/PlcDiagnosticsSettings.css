@@ -1,0 +1,123 @@
+/* PLC Diagnostics Settings - Dark Terminal Theme */
+.plc-diagnostics-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-primary);
+}
+
+/* Force Mode Warning Banner */
+.force-mode-warning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.15));
+  border: 2px solid var(--status-nok, #ef4444);
+  border-radius: 8px;
+  color: var(--status-nok, #ef4444);
+  font-weight: 700;
+  font-size: 14px;
+  animation: pulse-warning 2s ease-in-out infinite;
+}
+
+@keyframes pulse-warning {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.warning-icon {
+  font-size: 20px;
+}
+
+.warning-text {
+  flex: 1;
+}
+
+/* Force Mode Toggle */
+.force-mode-control {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.force-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.force-mode-toggle input[type="checkbox"] {
+  width: 48px;
+  height: 24px;
+  cursor: pointer;
+  appearance: none;
+  background-color: var(--bg-control);
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.force-mode-toggle input[type="checkbox"]:checked {
+  background-color: var(--status-nok, #ef4444);
+  border-color: var(--status-nok, #ef4444);
+}
+
+.force-mode-toggle input[type="checkbox"]::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: white;
+  top: 1px;
+  left: 1px;
+  transition: transform 0.3s;
+}
+
+.force-mode-toggle input[type="checkbox"]:checked::before {
+  transform: translateX(24px);
+}
+
+.toggle-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Split View Layout */
+.plc-diagnostics-split-view {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.plc-panel-left {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.plc-panel-right {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.plc-diagnostics-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,231 @@
+/* Right Sidebar - Camera Selection Controls */
+
+.right-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-sm) 6px;
+}
+
+/* Camera buttons — 2-column grid, no container border */
+.right-sidebar .camera-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  width: 100%;
+  padding: 2px;
+}
+
+.camera-button {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: manipulation;
+  position: relative;
+  padding: 0;
+  gap: 2px;
+}
+
+.camera-button:hover:not(.disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.camera-button:active:not(.disabled) {
+  transform: scale(0.95);
+}
+
+.camera-button.disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.camera-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Status tinted backgrounds */
+.camera-button.no-defect {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: var(--status-ok);
+}
+
+.camera-button.has-defect {
+  background: var(--status-nok-bg);
+  border-color: var(--status-nok-border);
+  color: var(--status-nok);
+}
+
+/* Selected state — must come after defect classes to take priority */
+.camera-button.selected {
+  background: rgba(0, 144, 212, 0.08);
+  border-color: rgba(0, 144, 212, 0.3);
+  color: var(--accent-primary);
+}
+
+.camera-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+.camera-count {
+  font-size: 8px;
+  font-weight: 600;
+  opacity: 0.55;
+  line-height: 1;
+}
+
+/* Hide the dropdown arrow */
+.dropdown-arrow {
+  display: none;
+}
+
+/* Spacer pushes bottom actions to bottom */
+.right-sidebar .sidebar-spacer {
+  flex: 1;
+}
+
+/* Thin separator line between camera grid and bottom actions */
+.right-sidebar .sidebar-bottom-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Capture button — matches chip aesthetic */
+.right-sidebar .capture-button {
+  width: 100%;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(76, 175, 80, 0.15);
+  background: rgba(76, 175, 80, 0.06);
+  color: var(--status-ok);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: manipulation;
+  padding: 0 var(--space-sm);
+}
+
+.right-sidebar .capture-button:hover:not(:disabled) {
+  background: rgba(76, 175, 80, 0.12);
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.right-sidebar .capture-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.right-sidebar .capture-button.capturing {
+  background: var(--status-ok);
+  border-color: var(--status-ok);
+  color: var(--text-on-accent);
+}
+
+.right-sidebar .capture-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.right-sidebar .capture-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.right-sidebar .capture-label {
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Spinner */
+.right-sidebar .capture-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  animation: sidebar-capture-spin 0.6s linear infinite;
+}
+
+@keyframes sidebar-capture-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sequence control in sidebar */
+.right-sidebar .sequence-control-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.right-sidebar .sequence-button {
+  width: 100%;
+  min-width: unset;
+  height: 34px;
+  padding: 0 var(--space-sm);
+  font-size: 9px;
+  letter-spacing: 0.3px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--text-muted);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.right-sidebar .sequence-button:hover:not(:disabled) {
+  background: rgba(0, 144, 212, 0.06);
+  border-color: rgba(0, 144, 212, 0.2);
+  color: var(--accent-primary);
+}
+
+/* Sequence dropdown opens as a centered modal from sidebar */
+.right-sidebar .sequence-selector-dropdown {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+  min-width: 420px;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 1100;
+}
+
+.right-sidebar .sequence-selector-dropdown.custom-tab-active {
+  width: min(1200px, 95vw);
+  max-width: min(1200px, 95vw);
+  height: 80vh;
+}

@@ -1,0 +1,53 @@
+{
+    "moduleFileExtensions": ["js", "json", "ts"],
+    "rootDir": "..",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+        "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+        "src/**/*.ts",
+        "!src/main.ts",
+        "!src/**/*.module.ts",
+        "!src/**/*.controller.ts",
+        "!src/**/*.interface.ts",
+        "!src/**/*.type.ts",
+        "!src/**/constants/*.ts",
+        "!src/config/**",
+        "!src/core/**",
+        "!src/debug/**",
+        "!src/frontend/**",
+        "!src/health/**",
+        "!src/hub-control/**",
+        "!src/logger/**",
+        "!src/traffic-monitor/**",
+        "!src/zeromq/force-command-handler.service.ts",
+        "!src/zeromq/signal-state-publisher.service.ts",
+        "!src/zeromq/zeromq.service.ts",
+        "!src/zeromq/zeromq-transport.ts",
+        "!src/adapters/modbus/modbus-server.service.ts",
+        "!src/adapters/opcua/opcua-server.service.ts"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "text-summary", "lcov", "cobertura"],
+    "reporters": [
+        "default",
+        [
+            "jest-junit",
+            {
+                "outputDirectory": "test-results/jest",
+                "outputName": "results.xml"
+            }
+        ],
+        [
+            "jest-html-reporters",
+            {
+                "publicPath": "test-results/html",
+                "filename": "report.html",
+                "expand": true
+            }
+        ]
+    ],
+    "passWithNoTests": true,
+    "testEnvironment": "node"
+}

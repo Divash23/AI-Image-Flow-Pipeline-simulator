@@ -1,0 +1,24 @@
+{
+  "extends": ["@elunic/eslint-config-ecs/fix", "@elunic/eslint-config-ecs"],
+  "plugins": ["prettier"],
+  "env": {
+      "browser": true,
+      "amd": true,
+      "node": true
+  },
+  "rules": {
+      "unused-imports/no-unused-vars-ts": [
+          "error",
+          { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+      ],
+      "indent": ["error", 4, { "SwitchCase": 1 }],
+      "@typescript-eslint/no-non-null-assertion": ["off"],
+      "no-console": ["off"],
+      "@typescript-eslint/no-empty-function": [
+          "error",
+          {
+              "allow": ["constructors"]
+          }
+      ]
+  }
+}

@@ -1,0 +1,57 @@
+version: '3'
+
+volumes:
+    mysqldata: {}
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: _fixtures/dockershell/Dockerfile
+            args:
+                NODE_VERSION: 20
+                NPM_VERSION: 10
+                USE_SSL: ${BCK_USE_SSL:-false}
+        image: aisee-assist-backend
+        hostname: aisee-assist-backend
+        container_name: aisee-assist-backend
+        working_dir: /app
+        volumes:
+            - ./.docker.env:/app/.docker.env
+            - ./:/app
+            - ../file-watcher:/app/file-watcher
+            - /app/node_modules
+            - ~/.npmrc:/root/.npmrc
+            - ~/.npmrc:/home/node/.npmrc
+            - ~/.npm/:/home/node/.npm/
+            -  ./src/certs:/app/build/src/certs:ro
+            - ./results:/results
+        ports:
+            - '5001:5001'
+            - 5646:5646
+        environment:
+            NODE_ENV: development
+            BCK_ZMQ_INPUT: ${BCK_ZMQ_INPUT:-tcp://*:5646}
+            # BCK_ZMQ_INPUT_CAM=${BCK_ZMQ_INPUT_CAM:-tcp://*:5679}
+            BCK_ZMQ_IMS: ${BCK_ZMQ_IMS-tcp://image-saver:5648}
+            BCK_REDIS_HOST: ${BCK_REDIS_HOST:-redis}
+            BCK_REDIS_PORT: ${BCK_REDIS_PORT:-6379}
+            BCK_REDIS_PASS: ${BCK_REDIS_PASS:-}
+            BCK_NET_SERVER_PORT: ${BCK_NET_SERVER_PORT:-5001}
+            BCK_SEND_IMAGE: ${BCK_SEND_IMAGE:-true}
+            BCK_SEND_INSPECTION_JSON: ${BCK_SEND_INSPECTION_JSON:-true}
+            BCK_FLW_IMAGE_DIR: ${BCK_FLW_IMAGE_DIR:-/app/file-watcher/images}
+            BCK_USE_SSL: ${BCK_USE_SSL:-false}
+            # BCK_MYSQL_DATABASE: ${BCK_MYSQL_DATABASE:-components}
+            # BCK_MYSQL_USER: ${BCK_MYSQL_USER:-randy}
+            # BCK_MYSQL_PASSWORD: ${BCK_MYSQL_PASSWORD:-pw123}
+            # BCK_MYSQL_HOST: ${BCK_MYSQL_HOST:-mysql}
+            # BCK_MYSQL_PORT: ${BCK_MYSQL_PORT:-3306}
+        env_file:
+            - .docker.env
+        networks:
+            - line_inspector
+
+networks:
+    line_inspector:
+        external: true

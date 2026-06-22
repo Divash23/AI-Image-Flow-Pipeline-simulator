@@ -1,0 +1,32 @@
+version: '3'
+services:
+    redis:
+        image: redis:latest
+        container_name: redis
+        ports:
+            - '6998:6379'
+        networks:
+            - line_inspector
+
+    mysql:
+        image: mysql:8.0.28-oracle
+        hostname: mysql
+        container_name: mysql
+        ports:
+            - '8378:3306'
+        command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --authentication_policy=mysql_native_password
+        environment:
+            MYSQL_DATABASE: components
+            MYSQL_USER: randy
+            MYSQL_PASSWORD: pw123
+            MYSQL_ROOT_PASSWORD: pw123
+        volumes:
+            - ./mysql-init:/docker-entrypoint-initdb.d
+        networks:
+            - line_inspector
+
+networks:
+    line_inspector:
+        name: line_inspector
+        driver: bridge
+        attachable: true

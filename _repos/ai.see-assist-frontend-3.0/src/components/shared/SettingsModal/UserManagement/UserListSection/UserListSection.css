@@ -1,0 +1,121 @@
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-elevated);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: all 0.2s;
+  border: 1px solid var(--border-default);
+}
+
+.user-item:hover {
+  border-color: var(--border-strong);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-icon {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--bg-control);
+  border-radius: 10px;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-name {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.user-role {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-button,
+.delete-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-button:hover {
+  color: var(--accent-primary);
+  background-color: var(--accent-subtle-bg);
+}
+
+.delete-button:hover {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.delete-confirm {
+  display: flex;
+  gap: 8px;
+}
+
+.confirm-delete,
+.cancel-delete {
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.confirm-delete {
+  background-color: #ef4444;
+  border: none;
+  color: var(--text-on-accent);
+}
+
+.confirm-delete:hover {
+  background-color: #dc2626;
+}
+
+.cancel-delete {
+  background-color: transparent;
+  border: 2px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.cancel-delete:hover {
+  background-color: var(--bg-control);
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}

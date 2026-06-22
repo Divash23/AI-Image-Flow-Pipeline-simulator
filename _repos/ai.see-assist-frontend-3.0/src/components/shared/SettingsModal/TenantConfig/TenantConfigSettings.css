@@ -1,0 +1,290 @@
+.tenant-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tenant-status-success {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: var(--color-success, #22c55e);
+}
+
+.tenant-status-failed {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--color-error, #ef4444);
+}
+
+.tenant-status-never {
+  background-color: rgba(156, 163, 175, 0.15);
+  color: var(--text-secondary, #9ca3af);
+}
+
+.tenant-fetch-error {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--color-error, #ef4444);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.redis-payload-panel {
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.redis-payload-section {
+  padding: 10px 14px;
+}
+
+.redis-payload-section + .redis-payload-section {
+  border-top: 1px solid var(--border-default);
+}
+
+.redis-payload-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary, #9ca3af);
+  margin-bottom: 6px;
+}
+
+.redis-payload-pre {
+  margin: 0;
+  font-size: 12px;
+  font-family: monospace;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.select-control {
+  height: 36px;
+  min-width: 180px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-input, var(--bg-elevated));
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.select-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select-control option:disabled {
+  color: var(--text-secondary, #9ca3af);
+  font-style: italic;
+}
+
+.tenant-section-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Project selection modal */
+.tenant-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.tenant-modal {
+  background: var(--bg-elevated, #1e1e2e);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90vw;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.tenant-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.tenant-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tenant-modal-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.tenant-modal-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tenant-modal-body {
+  padding: 20px;
+}
+
+.tenant-modal-field {
+  margin-bottom: 16px;
+}
+
+.tenant-modal-field:last-child {
+  margin-bottom: 0;
+}
+
+.tenant-modal-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.tenant-modal-field .select-control {
+  width: 100%;
+}
+
+.tenant-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-default);
+}
+
+.tenant-modal-confirm {
+  background: var(--status-ok-bg) !important;
+  border-color: var(--status-ok-border) !important;
+  color: var(--status-ok) !important;
+}
+
+.tenant-modal-confirm:hover:not(:disabled) {
+  background: var(--status-ok) !important;
+  color: var(--text-on-accent) !important;
+}
+
+.tenant-modal-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Editable labels */
+.labels-readonly-hint {
+  font-weight: 400;
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.7;
+}
+
+.editable-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editable-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editable-label-input {
+  height: 30px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.editable-label-input:first-child {
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.editable-label-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.editable-label-arrow {
+  font-size: 12px;
+  color: var(--text-secondary, #9ca3af);
+  flex-shrink: 0;
+}
+
+.editable-label-remove {
+  background: none;
+  border: none;
+  color: var(--text-secondary, #9ca3af);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.editable-label-remove:hover {
+  color: var(--color-error, #ef4444);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.editable-labels-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.editable-label-id {
+  min-width: 30px;
+  font-family: monospace;
+  color: var(--text-secondary, #9ca3af);
+}
+
+.editable-label-name-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.editable-label-visibility {
+  background: none;
+  border: none;
+  color: var(--text-secondary, #9ca3af);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.editable-label-visibility:hover {
+  color: var(--color-primary, #3b82f6);
+  background: rgba(59, 130, 246, 0.1);
+}

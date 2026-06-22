@@ -1,0 +1,15 @@
+node_modules
+.docker.env
+/build
+/.idea
+/coverage
+/reports
+/.nyc_output
+/.history
+/logs
+/test/tmp
+/results
+/test-results
+events.log.*
+.DS_Store
+

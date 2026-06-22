@@ -1,0 +1,181 @@
+/* Live Protocol Log - Terminal Style */
+.live-protocol-log {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Courier New', 'Consolas', monospace;
+}
+
+.log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  padding-bottom: 17.5px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.log-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.log-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.log-filter-input {
+  padding: 6px 10px;
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: 'Courier New', monospace;
+  width: 150px;
+}
+
+.log-filter-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.log-control-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background-color: var(--bg-control);
+  color: var(--status-ok);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.log-control-btn:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-active);
+}
+
+.log-control-btn.paused {
+  background-color: var(--status-warning);
+  border-color: var(--status-warning);
+  color: white;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: var(--bg-control);
+}
+
+.connection-status.connected {
+  color: var(--status-ok);
+}
+
+.connection-status.disconnected {
+  color: var(--status-nok);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.log-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  background-color: var(--bg-elevated);
+  color: var(--status-ok);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.log-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.log-content::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+.log-content::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+.log-content::-webkit-scrollbar-thumb:hover {
+  background: var(--border-active);
+}
+
+.log-entry {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: 'Courier New', monospace;
+}
+
+.log-entry:hover {
+  background-color: var(--bg-hover);
+}
+
+.log-timestamp {
+  color: var(--text-muted);
+  min-width: 80px;
+  font-size: 11px;
+}
+
+.log-direction {
+  font-weight: 700;
+  min-width: 50px;
+  font-size: 11px;
+}
+
+.log-signal {
+  color: var(--text-primary);
+  flex: 1;
+  font-weight: 500;
+}
+
+.log-value {
+  color: var(--status-ok);
+  font-weight: 600;
+  min-width: 80px;
+  text-align: right;
+}
+
+.log-error {
+  color: var(--status-nok);
+  font-style: italic;
+}
+
+.log-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  height: 100%;
+}
+
+/* CSS Variables for log colors */
+:root {
+  --plc-log-rx: #3b82f6; /* Blue for RX */
+  --plc-log-tx: #f59e0b; /* Orange for TX */
+  --plc-log-sys: #ef4444; /* Red for SYS */
+  --plc-log-text: var(--text-primary);
+}

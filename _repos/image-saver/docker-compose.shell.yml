@@ -1,0 +1,46 @@
+version: '3'
+
+volumes:
+    mysqldata: {}
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: _fixtures/dockershell/Dockerfile
+            args:
+                NODE_VERSION: 20
+                NPM_VERSION: 10
+        image: image-saver
+        hostname: image-saver
+        container_name: image-saver
+        working_dir: /app
+        volumes:
+            - ./.docker.env:/app/.docker.env
+            - ./:/app
+            - /app/node_modules
+            - ~/.npmrc:/root/.npmrc
+            - ~/.npmrc:/home/node/.npmrc
+            - ~/.npm/:/home/node/.npm/
+            - ./uploader:/app/uploader
+            - ./results:/app/results
+        ports:
+            - '5645:5645'
+            - '5648:5648'
+        environment:
+            NODE_ENV: development
+            IMS_ZMQ_RR: ${IMS_ZMQ_RR:-tcp://*:5645}
+            IMS_ZMQ_BCK: ${IMS_ZMQ_BCK:-tcp://*:5648}
+            IMS_ZMQ_UPL: ${IMS_ZMQ_UPL:-tcp://uploader:5649}
+            IMS_UPL_ENABLED: ${IMS_UPL_ENABLED:-true}
+            IMS_PATH_STORE_UPL: ${IMS_PATH_STORE_UPL:-./uploader}
+            IMS_PATH_STORE_LOCAL: ${IMS_PATH_STORE_LOCAL:-./results}
+            IMS_STORE_ORIGINAL_FILENAME: ${IMS_STORE_ORIGINAL_FILENAME:-false}
+        env_file:
+            - .docker.env
+        networks:
+            - line_inspector
+
+networks:
+    line_inspector:
+        external: true

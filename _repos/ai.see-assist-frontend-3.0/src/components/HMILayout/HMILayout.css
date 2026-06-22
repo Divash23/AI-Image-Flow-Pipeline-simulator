@@ -1,0 +1,515 @@
+.hmi-layout {
+  display: grid;
+  grid-template-columns: 64px 1fr 130px;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    'header header header'
+    'left   main   right'
+    'bottom bottom bottom'
+    'drawer drawer drawer';
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-page);
+  overflow: hidden;
+  gap: 0;
+  transition: grid-template-columns 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapsible sidebars */
+.hmi-layout.right-collapsed {
+  grid-template-columns: 64px 1fr 0px;
+}
+
+.hmi-layout.left-collapsed {
+  grid-template-columns: 0px 1fr 130px;
+}
+
+.hmi-layout.left-collapsed.right-collapsed {
+  grid-template-columns: 0px 1fr 0px;
+}
+
+/* Header */
+.hmi-header {
+  grid-area: header;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* Simplified header - flat dark bar with indicators + settings only */
+.hmi-header .thumbnail-header-wrapper {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  height: auto !important;
+  width: auto !important;
+  padding: 0 var(--space-lg) !important;
+  min-width: 0 !important;
+  gap: var(--space-lg) !important;
+}
+
+.hmi-header .icons-button {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  border: none !important;
+  padding: var(--space-sm) !important;
+  height: 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  border-radius: 8px !important;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.hmi-header .icons-button:hover {
+  color: var(--text-primary) !important;
+  background: var(--bg-hover) !important;
+}
+
+.hmi-header .icons-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--focus-glow);
+}
+
+/* Left controls: Settings + Live toggle */
+.hmi-header .header-left-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hmi-header .live-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  touch-action: manipulation;
+}
+
+.hmi-header .live-label {
+  color: var(--text-muted) !important;
+  font-size: var(--font-size-sm) !important;
+}
+
+/* Switch/Toggle styling */
+.hmi-header .switch .slider,
+.hmi-header .switch .header-switch {
+  background-color: var(--switch-off-bg) !important;
+  border: 1px solid var(--border-strong) !important;
+}
+
+.hmi-header .switch .slider::before {
+  background-color: var(--switch-knob) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.hmi-header .switch input:checked + .slider,
+.hmi-header .switch input:checked + .header-switch {
+  background-color: var(--switch-on-bg) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.hmi-header .switch input:checked + .slider::before {
+  background-color: var(--text-on-accent) !important;
+}
+
+/* === Status Chips — elegant pill grouping === */
+.hmi-header .status-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hmi-header .status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px 0 4px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  cursor: default;
+  user-select: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.hmi-header .status-chip .outer-indicator {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.hmi-header .status-chip .inner-indicator {
+  width: 10px;
+  height: 10px;
+}
+
+.hmi-header .status-chip-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+/* Status-tinted fills — whisper of color */
+.hmi-header .status-chip.status-ok {
+  background: rgba(76, 175, 80, 0.06);
+  border-color: rgba(76, 175, 80, 0.15);
+  box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+}
+
+.hmi-header .status-chip.status-disconnect {
+  background: rgba(244, 67, 54, 0.06);
+  border-color: rgba(244, 67, 54, 0.15);
+}
+
+.hmi-header .status-chip.status-degraded {
+  background: rgba(255, 165, 0, 0.06);
+  border-color: rgba(255, 165, 0, 0.15);
+}
+
+.hmi-header .status-chip.status-unknown {
+  background: rgba(160, 160, 160, 0.06);
+  border-color: rgba(160, 160, 160, 0.15);
+}
+
+/* Clickable chip (network) — interactive */
+.hmi-header .status-chip.clickable {
+  cursor: pointer;
+}
+
+.hmi-header .status-chip.clickable:hover {
+  background: rgba(0, 144, 212, 0.08);
+  border-color: rgba(0, 144, 212, 0.3);
+}
+
+.hmi-header .status-chip.clickable:hover .status-chip-label {
+  color: var(--accent-primary);
+}
+
+.hmi-header .status-chip.clickable:active {
+  transform: scale(0.97);
+}
+
+.hmi-header .status-chip.clickable:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Right actions: Engine + Network status chips */
+.hmi-header .header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hmi-header .header-right-status-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Sequence control - clean, refined button */
+.hmi-header .sequence-button {
+  height: var(--touch-target-min) !important;
+  min-width: 120px !important;
+  padding: 0 var(--space-lg) !important;
+  font-size: var(--font-size-sm) !important;
+  border-radius: var(--border-radius-md) !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-default) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+  text-shadow: none;
+  box-shadow: none !important;
+  touch-action: manipulation;
+  transition: all var(--transition-base);
+}
+
+.hmi-header .sequence-button:hover:not(:disabled) {
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+  background: var(--accent-subtle-bg) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.hmi-header .sequence-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Production Insights button — compact, elegant */
+.hmi-header .hmi-view-toggle-button {
+  height: 32px;
+  padding: 0 14px;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 16px;
+  color: var(--text-on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: manipulation;
+}
+
+.hmi-header .hmi-view-toggle-button:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 2px 8px rgba(0, 144, 212, 0.3);
+  transform: translateY(-1px);
+}
+
+.hmi-header .hmi-view-toggle-button:active {
+  transform: translateY(0);
+}
+
+.hmi-header .hmi-view-toggle-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.hmi-header .hmi-view-toggle-button svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+}
+
+/* Capture button - clean accent button */
+.hmi-header .hmi-capture-button {
+  height: var(--touch-target-min);
+  min-width: 100px;
+  padding: 0 var(--space-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--border-radius-md);
+  color: var(--status-ok);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+  transition: all var(--transition-base);
+  touch-action: manipulation;
+}
+
+.hmi-header .hmi-capture-button:hover:not(:disabled) {
+  border-color: var(--status-ok);
+  background: var(--status-ok-bg);
+}
+
+.hmi-header .hmi-capture-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.hmi-header .hmi-capture-button.capturing {
+  background: var(--status-ok);
+  border-color: var(--status-ok);
+  color: var(--text-on-accent);
+}
+
+.hmi-header .hmi-capture-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hmi-header .hmi-capture-button .capture-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  animation: capture-spin 0.6s linear infinite;
+}
+
+@keyframes capture-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Main Content Area */
+.hmi-main-content {
+  grid-area: main;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar collapse toggle buttons */
+.sidebar-collapse-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 44px;
+  border: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  padding: 0;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.hmi-main-content:hover .sidebar-collapse-toggle {
+  opacity: 0.6;
+}
+
+.sidebar-collapse-toggle:hover {
+  opacity: 1 !important;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.sidebar-collapse-toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -1px;
+  opacity: 1 !important;
+}
+
+/* Always show when sidebar is collapsed */
+.sidebar-collapse-toggle.collapsed {
+  opacity: 0.5;
+}
+
+.sidebar-collapse-toggle.right {
+  right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.sidebar-collapse-toggle.left {
+  left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.sidebar-collapse-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Right Sidebar */
+.hmi-right-sidebar {
+  grid-area: right;
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-left: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: var(--space-sm);
+  transition:
+    opacity 0.25s ease,
+    padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hmi-layout.right-collapsed .hmi-right-sidebar {
+  opacity: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Left Sidebar */
+.hmi-left-sidebar {
+  grid-area: left;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  transition:
+    opacity 0.25s ease,
+    padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hmi-layout.left-collapsed .hmi-left-sidebar {
+  opacity: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Bottom Control Bar */
+.hmi-bottom-bar {
+  grid-area: bottom;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  height: var(--bottom-bar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-xl);
+}
+
+/* History Drawer — bottommost row, always 76px in grid (expanded state uses overlay) */
+.hmi-history-drawer {
+  grid-area: drawer;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-strong);
+  height: 76px;
+}
+
+.hmi-history-drawer .history-drawer {
+  height: 100%;
+  width: 100%;
+}
+
+/* Settings gear micro-interaction */
+.hmi-header .icons-button.settings-button svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hmi-header .icons-button.settings-button:hover svg {
+  transform: rotate(90deg);
+}
+
+/* Scrollbar — nearly invisible until needed */
+.hmi-right-sidebar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.hmi-right-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hmi-right-sidebar::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 2px;
+}
+
+.hmi-right-sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}

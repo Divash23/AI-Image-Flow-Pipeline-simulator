@@ -1,0 +1,18 @@
+{
+  "extends": ["@elunic/eslint-config-ecs/fix", ".eslintrc.json", "@elunic/eslint-config-ecs"],
+  "rules": {
+    "indent": ["error", 4, { "SwitchCase": 1 }],
+    "unused-imports/no-unused-vars-ts": [
+      "error",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+    ],
+    "@typescript-eslint/no-non-null-assertion": ["off"],
+    "no-console": ["off"],
+    "@typescript-eslint/no-empty-function": [
+      "error",
+      {
+        "allow": ["constructors"]
+      }
+    ]
+  }
+}

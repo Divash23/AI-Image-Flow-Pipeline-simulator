@@ -1,0 +1,391 @@
+.image-detail-modal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-xl);
+}
+
+.modal-content {
+  background: var(--bg-surface);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-default);
+  max-height: 90vh;
+  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  padding: var(--space-lg) var(--space-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  z-index: 1000;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.canvas-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 0;
+  margin-top: 0;
+  background: #000;
+}
+
+.image-canvas {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+.click-marker {
+  z-index: 1000;
+  box-shadow: 0 0 0 2px var(--text-on-accent);
+}
+
+.modal-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+}
+
+.header-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.chip {
+  height: 32px;
+  border-radius: 16px;
+  font-size: var(--font-size-base);
+}
+
+.camera-chip {
+  background-color: var(--status-info-bg) !important;
+  color: var(--status-info) !important;
+  border: 1px solid var(--status-info-border) !important;
+}
+
+.position-chip {
+  background-color: var(--status-info-bg) !important;
+  color: var(--status-info) !important;
+  border: 1px solid var(--status-info-border) !important;
+}
+
+.close-button {
+  color: var(--text-muted);
+}
+
+.close-button:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+}
+
+.detail-modal-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+}
+
+.detail-image-wrapper {
+  width: 100%;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: var(--space-lg) 0;
+  background: #000;
+}
+
+.detail-image-wrapper img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.defect-info {
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.defect-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+}
+
+.defect-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.detail-label-modal {
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+}
+
+.detail-value {
+  background: var(--bg-elevated);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  border: 1px solid var(--border-default);
+}
+
+.defect-value-chip {
+  background-color: var(--status-nok-bg) !important;
+  color: var(--status-nok) !important;
+  border: 1px solid var(--status-nok-border) !important;
+}
+
+.defect-value-chip.no-defect {
+  background-color: var(--status-ok-bg) !important;
+  color: var(--status-ok) !important;
+  border: 1px solid var(--status-ok-border) !important;
+}
+
+.not-set {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  position: relative;
+}
+
+.edit-button {
+  padding: var(--space-xs);
+}
+
+.edit-button svg {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .detail-modal-content {
+    flex-direction: column;
+  }
+
+  .detail-image-wrapper,
+  .defect-info {
+    max-width: 100%;
+  }
+
+  .defect-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.image-detail-modal .dropdown-defect-classes {
+  position: absolute;
+  top: -204px;
+  right: -224px;
+  min-width: 200px;
+  z-index: 1500;
+}
+
+.toggle-button {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--border-default);
+  transition: all var(--transition-base);
+}
+
+.toggle-active {
+  background: var(--status-ok);
+  border-color: var(--status-ok);
+  color: var(--text-on-accent);
+}
+
+.toggle-inactive {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.toggle-inactive:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.annotation-box {
+  background: var(--bg-elevated);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-md);
+  min-width: 200px;
+  z-index: 1500;
+}
+
+.detail-label-modal {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: var(--font-size-base);
+}
+
+.defect-label:hover {
+  background: var(--bg-hover);
+}
+
+.defect-label.active {
+  background: var(--status-info-bg);
+  color: var(--status-info);
+  border: 1px solid var(--status-info-border);
+}
+
+.annotation-input {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.annotation-input input {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-base);
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.annotation-input input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: var(--focus-glow);
+}
+
+.annotation-input input::placeholder {
+  color: var(--text-muted);
+}
+
+.annotation-input button {
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: background var(--transition-base);
+}
+
+.annotation-input button:hover {
+  background: var(--accent-hover);
+}
+
+.annotation-input button:disabled {
+  background: var(--bg-control);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* Scrollbar Styling */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: var(--bg-elevated);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* MUI Component Overrides */
+.image-detail-modal .MuiPaper-root {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+}
+
+.image-detail-modal .MuiTypography-root {
+  color: var(--text-primary) !important;
+}
+
+.image-detail-modal .MuiTypography-subtitle2 {
+  color: var(--text-secondary) !important;
+}
+
+.image-detail-modal .MuiChip-root {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+}
+
+.image-detail-modal .MuiIconButton-root {
+  color: var(--text-muted) !important;
+}
+
+.image-detail-modal .MuiIconButton-root:hover {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-hover) !important;
+}
+
+.image-detail-modal .MuiSvgIcon-root {
+  color: var(--text-secondary) !important;
+}
+
+.image-detail-modal .MuiCircularProgress-root {
+  color: var(--accent-primary) !important;
+}
+
+/* Grid paper sections (Human/AI classification boxes) */
+.image-detail-modal .MuiGrid-item .MuiPaper-root {
+  background: var(--bg-elevated) !important;
+}

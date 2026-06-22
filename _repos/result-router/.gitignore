@@ -1,0 +1,17 @@
+node_modules
+.env
+.docker.env
+/build
+/.idea
+/coverage
+/reports
+/.nyc_output
+/reports
+/.history
+/logs
+/test/tmp
+/results
+/test-results
+produce.js
+.DS_Store
+

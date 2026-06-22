@@ -1,0 +1,40 @@
+.storage-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 16px;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.storage-banner-icon {
+  flex-shrink: 0;
+}
+
+.storage-banner-message {
+  flex: 1;
+}
+
+.storage-banner-dismiss {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  border-radius: 2px;
+}
+
+.storage-banner-dismiss:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+}

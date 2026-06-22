@@ -1,0 +1,437 @@
+/* Storage Settings */
+.storage-settings {
+  padding: 20px;
+}
+
+.storage-settings .settings-section {
+  margin-bottom: 24px;
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid var(--border-default);
+  position: relative;
+}
+
+.storage-settings .settings-section h3 {
+  font-size: 20px;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+}
+
+.storage-settings .settings-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: var(--accent-primary);
+  border-radius: 2px;
+}
+
+.storage-settings .setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.storage-settings .setting-item:last-child {
+  border-bottom: none;
+}
+
+.storage-settings .setting-item-content {
+  flex: 1;
+  margin-right: 24px;
+}
+
+.storage-settings .setting-item-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.storage-settings .setting-item-description {
+  display: block;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.storage-settings .number-control {
+  width: 80px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-control);
+  transition: all 0.2s;
+}
+
+.storage-settings .number-control:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: var(--focus-glow);
+}
+
+.storage-settings .number-control.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--bg-surface);
+}
+
+.storage-settings .storage-status {
+  width: 100%;
+  padding: 16px 0 4px;
+}
+
+.storage-settings .storage-bar {
+  width: 100%;
+  height: 16px;
+  background: var(--bg-control);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0 12px;
+  position: relative;
+}
+
+.storage-settings .storage-used {
+  height: 100%;
+  background: var(--accent-primary);
+  border-radius: 8px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.storage-settings .storage-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+.storage-settings .storage-info span {
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.storage-settings .storage-info span.used {
+  color: var(--accent-primary);
+}
+
+.storage-settings .storage-info span.free {
+  color: var(--text-primary);
+}
+
+.storage-utilization {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--bg-control);
+  border-radius: 12px;
+}
+
+.storage-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.storage-used {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.storage-total {
+  color: var(--text-secondary);
+}
+
+.storage-bar-container {
+  height: 8px;
+  background: var(--bg-surface);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.storage-bar {
+  height: 100%;
+  border-radius: 6px;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.setting-control .action-button {
+  width: 220px;
+  justify-content: center;
+}
+
+/* Export Tabs */
+.export-tabs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.export-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-elevated, #1a1a1a);
+  border-radius: 8px;
+  padding: 3px;
+  width: fit-content;
+}
+
+.export-tab {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary, #a0a0a0);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.export-tab:hover:not(:disabled) {
+  color: var(--text-primary, #e8e8e8);
+  background: rgba(0, 144, 212, 0.1);
+}
+
+.export-tab.active {
+  background: var(--accent-primary, #0090d4);
+  color: var(--text-on-accent, #fff);
+}
+
+.export-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.download-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.download-button:hover {
+  background: var(--accent-hover);
+}
+
+.download-button:active {
+  background: var(--accent-active);
+}
+
+.download-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.download-button svg {
+  transition: all 0.2s;
+  width: 22px;
+  height: 22px;
+}
+
+.clear-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: #ef4444;
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.clear-button:hover {
+  background: #dc2626;
+}
+
+.clear-button:active {
+  background: #b91c1c;
+}
+
+.clear-button svg {
+  transition: all 0.2s;
+  width: 22px;
+  height: 22px;
+}
+
+.confirmation-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.confirmation-dialog {
+  background: var(--bg-elevated);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-default);
+  max-width: 400px;
+  width: 90%;
+}
+
+.confirmation-dialog h4 {
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.confirmation-dialog p {
+  margin: 0 0 24px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.confirmation-dialog-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.confirmation-dialog-buttons button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.confirmation-dialog-buttons .cancel {
+  background: var(--bg-control);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.confirmation-dialog-buttons .cancel:hover {
+  background: var(--border-strong);
+}
+
+.confirmation-dialog-buttons .confirm {
+  background: #ef4444;
+  border: 1px solid #ef4444;
+  color: var(--text-on-accent);
+}
+
+.confirmation-dialog-buttons .confirm:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.error-close {
+  background: none;
+  border: none;
+  color: #f87171;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 12px;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.error-close:hover {
+  opacity: 1;
+}
+
+.update-button {
+  margin-left: 8px;
+  padding: 8px 16px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.update-button:hover {
+  background: var(--accent-hover);
+}
+
+.update-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading state */
+.settings-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 16px;
+  color: var(--text-secondary);
+}
+
+.azure-credential-warning {
+  padding: 10px 14px;
+  background: rgba(234, 179, 8, 0.1);
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  border-radius: 6px;
+  color: var(--color-warning, #ca8a04);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}

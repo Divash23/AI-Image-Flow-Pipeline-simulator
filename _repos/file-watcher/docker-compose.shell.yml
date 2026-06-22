@@ -1,0 +1,50 @@
+version: '3'
+
+volumes:
+    mysqldata: {}
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: _fixtures/dockershell/Dockerfile
+            args:
+                NODE_VERSION: 20
+                NPM_VERSION: 10
+        image: file-watcher
+        hostname: file-watcher
+        container_name: file-watcher
+        working_dir: /app
+        volumes:
+            - ./.docker.env:/app/.docker.env
+            - ./:/app
+            - /app/node_modules
+            - ~/.npmrc:/root/.npmrc
+            - ~/.npmrc:/home/node/.npmrc
+            - ~/.npm/:/home/node/.npm/
+            - ./images:/app/images
+        environment:
+            NODE_ENV: development
+            # FLW_ZMQ_OUTPUT: ${FLW_ZMQ_OUTPUT:-tcp://batch-image-splitter:6023} # for Trimet
+            # FLW_ZMQ_OUTPUT: ${FLW_ZMQ_OUTPUT:-tcp://ocr-service-python:6021} # for testing OCR
+            # FLW_ZMQ_OUTPUT: ${FLW_ZMQ_OUTPUT:-tcp://engine-vision-connector:5641} # default (with engine-vision-connector)
+            FLW_ZMQ_OUTPUT: ${FLW_ZMQ_OUTPUT:-tcp://image-splitter:6023} # default (with image-splitter)
+            FLW_WATCH_STRATEGY: ${FLW_WATCH_STRATEGY:-file}
+            FLW_WATCH_DIRS: ${FLW_WATCH_DIRS:-./images}
+            FLW_FILES_NAME_SCHEME_ENABLED: ${FLW_FILES_NAME_SCHEME_ENABLED:-true}
+            FLW_FILES_NAME_SCHEME: ${FLW_FILES_NAME_SCHEME:-filename;counter;timestamp;captureId;componentId}
+            # FLW_FILES_NAME_SCHEME: ${FLW_FILES_NAME_SCHEME:-timestamp;componentId;captureId;filename} # for Wilo
+            FLW_FILES_STATIC_CAPTURE_ID_ENABLED: ${FLW_FILES_STATIC_CAPTURE_ID_ENABLED:-false}
+            FLW_FILES_COLOR_MODE: ${FLW_FILES_COLOR_MODE:-IMAGE_COLOR}
+            FLW_FILES_DELETE_PROCESSED_ENABLED: ${FLW_FILES_DELETE_PROCESSED_ENABLED:-true}
+            FLW_REDIS_HOST: ${FLW_REDIS_HOST:-redis}
+            FLW_REDIS_PORT: ${FLW_REDIS_PORT:-6379}
+            FLW_DATE_FORMAT: ${FLW_DATE_FORMAT:-yyyymmdd}
+        env_file:
+            - .docker.env
+        networks:
+            - line_inspector
+
+networks:
+    line_inspector:
+        external: true

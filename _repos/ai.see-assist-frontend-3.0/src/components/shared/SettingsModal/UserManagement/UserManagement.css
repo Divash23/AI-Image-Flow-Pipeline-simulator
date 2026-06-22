@@ -1,0 +1,108 @@
+.user-management {
+  padding: 0;
+}
+
+.current-user-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--accent-primary);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 32px;
+}
+
+.current-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  color: var(--text-on-accent);
+  flex-shrink: 0;
+}
+
+.current-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.current-user-name {
+  color: var(--text-on-accent);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.current-user-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  color: var(--text-on-accent);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.current-user-role-badge svg {
+  flex-shrink: 0;
+}
+
+.user-management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.user-management-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.add-user-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-user-button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.add-user-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.user-management-loading,
+.user-management-error {
+  padding: 60px 40px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.user-management-error {
+  color: #ef4444;
+}

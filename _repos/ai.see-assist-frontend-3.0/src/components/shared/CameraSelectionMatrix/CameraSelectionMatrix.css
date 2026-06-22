@@ -1,0 +1,129 @@
+.camera-selection-matrix {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.camera-dropdown {
+  min-width: 110px;
+}
+
+.camera-dropdown .MuiOutlinedInput-root {
+  border-radius: 6px;
+  height: 36px;
+}
+
+.camera-dropdown .MuiInputLabel-root {
+  font-size: 11px;
+  transform: translate(14px, 9px) scale(1);
+  pointer-events: none;
+}
+
+.camera-dropdown .MuiInputLabel-root.MuiInputLabel-shrink {
+  transform: translate(14px, -9px) scale(0.75);
+  background-color: transparent;
+}
+
+.camera-dropdown .MuiSelect-select {
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.2;
+  min-width: 40px !important;
+}
+
+/* Color coding for image items in dropdown */
+.image-item--ok {
+  background-color: var(--status-ok-bg) !important;
+  color: var(--status-ok) !important;
+}
+
+.image-item--ok:hover {
+  background-color: var(--status-ok-border) !important;
+}
+
+.image-item--defect {
+  background-color: var(--status-nok-bg) !important;
+  color: var(--status-nok) !important;
+}
+
+.image-item--defect:hover {
+  background-color: var(--status-nok-border) !important;
+}
+
+/* Ensure colors are visible in dropdown menu */
+.MuiMenu-paper .image-item--ok,
+.MuiMenu-paper .image-item--defect {
+  margin: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Color coding for selected dropdown background */
+.camera-dropdown.select--ok .MuiOutlinedInput-notchedOutline {
+  border-color: var(--status-ok-border) !important;
+}
+
+.camera-dropdown.select--ok .MuiOutlinedInput-root {
+  background-color: var(--status-ok-bg) !important;
+}
+
+.camera-dropdown.select--ok .MuiSelect-select {
+  background-color: var(--status-ok-bg) !important;
+  color: var(--status-ok) !important;
+}
+
+.camera-dropdown.select--ok:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--status-ok) !important;
+}
+
+.camera-dropdown.select--ok .MuiInputLabel-root {
+  color: var(--status-ok) !important;
+}
+
+.camera-dropdown.select--ok .MuiInputLabel-root.Mui-focused {
+  color: var(--status-ok) !important;
+}
+
+.camera-dropdown.select--ok .MuiInputLabel-root.MuiInputLabel-shrink {
+  color: var(--status-ok) !important;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.camera-dropdown.select--defect .MuiOutlinedInput-notchedOutline {
+  border-color: var(--status-nok-border) !important;
+}
+
+.camera-dropdown.select--defect .MuiOutlinedInput-root {
+  background-color: var(--status-nok-bg) !important;
+}
+
+.camera-dropdown.select--defect .MuiSelect-select {
+  background-color: var(--status-nok-bg) !important;
+  color: var(--status-nok) !important;
+}
+
+.camera-dropdown.select--defect:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--status-nok) !important;
+}
+
+.camera-dropdown.select--defect .MuiInputLabel-root {
+  color: var(--status-nok) !important;
+}
+
+.camera-dropdown.select--defect .MuiInputLabel-root.Mui-focused {
+  color: var(--status-nok) !important;
+}
+
+.camera-dropdown.select--defect .MuiInputLabel-root.MuiInputLabel-shrink {
+  color: var(--status-nok) !important;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+/* Ensure selected value text is visible */
+.camera-dropdown.select--ok .MuiSelect-select,
+.camera-dropdown.select--defect .MuiSelect-select {
+  font-weight: 500;
+}

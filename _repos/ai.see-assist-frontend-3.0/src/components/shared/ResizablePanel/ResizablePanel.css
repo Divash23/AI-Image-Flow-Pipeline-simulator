@@ -1,0 +1,15 @@
+.app-container {
+  display: flex;
+  gap: 20px;
+  margin: 0px 0 14px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.resize-stick {
+  width: 7px;
+  height: 188px;
+  border-radius: 10px;
+  background: var(--border-strong);
+  cursor: col-resize;
+}

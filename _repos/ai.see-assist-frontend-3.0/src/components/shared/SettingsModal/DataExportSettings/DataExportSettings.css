@@ -1,0 +1,363 @@
+.data-export-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl, 24px);
+  padding: var(--space-lg, 20px);
+  min-height: 500px;
+}
+
+.data-export-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg, 16px);
+  padding-bottom: var(--space-lg, 16px);
+  border-bottom: var(--border-thin, 1px) solid var(--border-default, #2a2a2a);
+}
+
+.data-export-header svg {
+  flex-shrink: 0;
+  color: var(--accent-primary, #0090d4);
+}
+
+.data-export-header-text {
+  flex: 1;
+}
+
+.data-export-header h3 {
+  margin: 0;
+  font-size: var(--font-size-xl, 20px);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #ffffff);
+}
+
+.data-export-description {
+  margin: 4px 0 0;
+  font-size: var(--font-size-base, 14px);
+  color: var(--text-secondary, #a0a0a0);
+  line-height: var(--line-height-normal, 1.5);
+}
+
+.data-export-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl, 32px);
+}
+
+.data-export-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg, 16px);
+}
+
+.section-title {
+  margin: 0;
+  font-size: var(--font-size-lg, 16px);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #ffffff);
+  padding-bottom: var(--space-sm, 8px);
+  border-bottom: var(--border-thin, 1px) solid var(--border-default, #2a2a2a);
+}
+
+/* Filters Grid */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg, 16px);
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 8px);
+}
+
+.filter-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.filter-item label {
+  font-size: var(--font-size-base, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--text-primary, #ffffff);
+}
+
+.label-hint {
+  margin-left: 4px;
+  font-size: var(--font-size-sm, 12px);
+  font-weight: var(--font-weight-normal, 400);
+  color: var(--text-secondary, #a0a0a0);
+}
+
+/* Inputs */
+.date-input,
+.text-input {
+  padding: 10px 12px;
+  background: var(--bg-input, #1a1a1a);
+  border: var(--border-thin, 1px) solid var(--border-input, #2a2a2a);
+  border-radius: var(--border-radius-sm, 6px);
+  color: var(--text-primary, #ffffff);
+  font-size: var(--font-size-base, 14px);
+  transition: all var(--transition-base, 0.2s ease);
+}
+
+.date-input:hover,
+.text-input:hover {
+  border-color: var(--border-strong, #3a3a3a);
+}
+
+.date-input:focus,
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent-primary, #0090d4);
+  box-shadow: var(--focus-glow, 0 0 0 3px rgba(0, 144, 212, 0.1));
+}
+
+.text-input::placeholder {
+  color: var(--text-muted, #666666);
+}
+
+/* Calendar Icon Styling for Dark Mode */
+.date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.8);
+  opacity: 0.7;
+}
+
+.date-input:hover::-webkit-calendar-picker-indicator {
+  opacity: 1;
+}
+
+/* Light theme - make icon darker */
+:root .date-input::-webkit-calendar-picker-indicator,
+[data-theme='light'] .date-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.3);
+  opacity: 0.6;
+}
+
+:root .date-input:hover::-webkit-calendar-picker-indicator,
+[data-theme='light'] .date-input:hover::-webkit-calendar-picker-indicator {
+  opacity: 0.8;
+}
+
+/* Checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: var(--font-size-base, 14px);
+  color: var(--text-primary, #ffffff);
+}
+
+.checkbox-input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--accent-primary, #0090d4);
+}
+
+.filter-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0 28px;
+  padding: var(--space-sm, 8px) var(--space-md, 12px);
+  background: var(--accent-subtle-bg, rgba(0, 144, 212, 0.08));
+  border-radius: var(--border-radius-sm, 4px);
+  font-size: var(--font-size-sm, 12px);
+  color: var(--accent-primary, #0090d4);
+  line-height: 1.4;
+}
+
+.filter-hint svg {
+  flex-shrink: 0;
+}
+
+/* Filter Actions */
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-sm, 8px);
+}
+
+/* Buttons */
+.btn-secondary {
+  padding: var(--space-sm, 8px) var(--space-lg, 16px);
+  background: transparent;
+  border: var(--border-thin, 1px) solid var(--border-default, #2a2a2a);
+  border-radius: var(--border-radius-sm, 6px);
+  color: var(--text-primary, #ffffff);
+  font-size: var(--font-size-base, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  cursor: pointer;
+  transition: all var(--transition-base, 0.2s ease);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover, #2a2a2a);
+  border-color: var(--border-strong, #3a3a3a);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-export-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--accent-primary, #0090d4);
+  border: none;
+  border-radius: var(--border-radius-md, 8px);
+  color: var(--text-on-accent, #ffffff);
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold, 600);
+  cursor: pointer;
+  transition: all var(--transition-base, 0.2s ease);
+}
+
+.btn-export-primary:hover:not(:disabled) {
+  background: var(--accent-hover, #007bb3);
+  transform: translateY(-1px);
+  box-shadow: var(--accent-shadow, 0 4px 12px rgba(0, 144, 212, 0.3));
+}
+
+.btn-export-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-export-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-export-primary svg {
+  flex-shrink: 0;
+}
+
+/* Export Actions */
+.export-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 12px);
+}
+
+/* Status Messages */
+.export-status {
+  padding: var(--space-md, 12px) var(--space-lg, 16px);
+  border-radius: var(--border-radius-sm, 6px);
+  font-size: var(--font-size-base, 14px);
+  line-height: var(--line-height-normal, 1.5);
+  animation: slideIn var(--transition-smooth, 0.3s ease);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-success {
+  background: var(--status-ok-bg, rgba(76, 175, 80, 0.15));
+  border: var(--border-thin, 1px) solid var(--status-ok-border, rgba(76, 175, 80, 0.3));
+  color: var(--status-ok, #4caf50);
+}
+
+.status-error {
+  background: var(--status-nok-bg, rgba(244, 67, 54, 0.15));
+  border: var(--border-thin, 1px) solid var(--status-nok-border, rgba(244, 67, 54, 0.3));
+  color: var(--status-nok, #f44336);
+}
+
+/* Info Box */
+.info-box {
+  padding: var(--space-lg, 16px);
+  background: var(--bg-elevated, #1a1a1a);
+  border: var(--border-thin, 1px) solid var(--border-default, #2a2a2a);
+  border-radius: var(--border-radius-md, 8px);
+  margin-top: var(--space-sm, 8px);
+}
+
+.info-box h5 {
+  margin: 0 0 var(--space-md, 12px);
+  font-size: var(--font-size-base, 14px);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #ffffff);
+}
+
+.info-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 8px);
+}
+
+.info-box li {
+  font-size: 13px;
+  color: var(--text-secondary, #a0a0a0);
+  line-height: 1.6;
+  padding-left: var(--space-lg, 16px);
+  position: relative;
+}
+
+.info-box li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: var(--accent-primary, #0090d4);
+}
+
+.info-box strong {
+  color: var(--text-primary, #ffffff);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+/* File Format Radio Buttons */
+.format-radio-group {
+  display: flex;
+  gap: var(--space-xl, 24px);
+}
+
+.format-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--font-size-base, 14px);
+  color: var(--text-primary, #ffffff);
+}
+
+.format-radio-input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--accent-primary, #0090d4);
+}
+
+.format-radio-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-item.full-width {
+    grid-column: 1;
+  }
+}

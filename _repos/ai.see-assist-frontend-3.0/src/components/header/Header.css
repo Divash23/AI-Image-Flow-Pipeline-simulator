@@ -1,0 +1,69 @@
+/* Header - Brand and Controls */
+
+.header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 var(--space-xl);
+  margin: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.logos {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.customer-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  transform: scale(0.9);
+  transform-origin: center left;
+}
+
+.customer-logo img {
+  max-width: 120px;
+  max-height: 26px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+[data-theme='dark'] .customer-logo {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme='dark'] .customer-logo img {
+  filter: none;
+  opacity: 1;
+}
+
+.aisee-logo {
+  display: flex;
+  align-items: center;
+  user-select: none;
+  color: #00385e;
+  transition: opacity 0.3s ease;
+}
+
+[data-theme='dark'] .aisee-logo {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.aisee-logo:hover {
+  opacity: 0.8;
+}

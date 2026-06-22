@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "description": "PLC Hub signal configuration - enables/disables individual signals",
+  "signals": {
+    "inbound": {
+      "control": {
+        "trigger": {
+          "enabled": true,
+          "description": "Start inspection signal",
+          "dataType": "bool"
+        },
+        "reset": {
+          "enabled": true,
+          "description": "Reset/acknowledge signal",
+          "dataType": "bool"
+        }
+      },
+      "job": {
+        "recipeId": {
+          "enabled": true,
+          "description": "Recipe selection ID (required for trigger)",
+          "dataType": "uint16"
+        },
+        "traceabilityId": {
+          "enabled": false,
+          "description": "Traceability ID (barcode, serial)",
+          "dataType": "string"
+        }
+      }
+    },
+    "outbound": {
+      "system": {
+        "state": {
+          "enabled": true,
+          "description": "System state (INITIALIZING, READY, BUSY, ERROR)",
+          "dataType": "enum"
+        },
+        "heartbeat": {
+          "enabled": true,
+          "description": "Rolling counter 0-255 for watchdog",
+          "dataType": "uint8"
+        },
+        "warnings": {
+          "enabled": false,
+          "description": "Active warning codes array",
+          "dataType": "array"
+        },
+        "errorCode": {
+          "enabled": true,
+          "description": "Trigger/Recipe error code (0=NONE, 1=RECIPE_NOT_FOUND, 2=PP_TIMEOUT, 3=PP_ERROR, 4=MISSING_RECIPE_ID, 5=REDIS_FAILED)",
+          "dataType": "uint8"
+        }
+      },
+      "inspection": {
+        "captureComplete": {
+          "enabled": true,
+          "description": "All captures received flag",
+          "dataType": "bool"
+        }
+      },
+      "result": {
+        "overallState": {
+          "enabled": true,
+          "description": "Final inspection verdict (IDLE, OK, NOK, ERROR)",
+          "dataType": "enum"
+        },
+        "totalProcessingTime": {
+          "enabled": true,
+          "description": "Processing time in milliseconds",
+          "dataType": "uint32"
+        },
+        "imageCount": {
+          "enabled": true,
+          "description": "Number of images processed",
+          "dataType": "uint8"
+        },
+        "defectCount": {
+          "enabled": true,
+          "description": "Number of defects found",
+          "dataType": "uint8"
+        },
+        "features": {
+          "enabled": true,
+          "description": "Detected defects/features array",
+          "dataType": "array"
+        }
+      }
+    }
+  }
+}

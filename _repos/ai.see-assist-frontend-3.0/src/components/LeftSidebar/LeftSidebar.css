@@ -1,0 +1,14 @@
+/* Left Sidebar - AI/Manual buttons removed; functionality in bottom bar only */
+
+.left-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding-top: var(--space-sm);
+}
+
+.sidebar-spacer {
+  flex: 1;
+}

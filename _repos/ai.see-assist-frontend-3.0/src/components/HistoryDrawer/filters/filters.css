@@ -1,0 +1,194 @@
+/* Filter panel container — slides below drawer header */
+.filter-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 8px 16px;
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-default);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Shared filter group wrapper */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.filter-group-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Defect Status — 3-button toggle */
+.status-toggle-group {
+  display: flex;
+  gap: 4px;
+}
+
+.status-toggle-btn {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.status-toggle-btn:hover {
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+/* Default active state - neutral (for "All" button) */
+.status-toggle-btn.active {
+  background: var(--bg-active);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+/* OK button active - semantic green */
+.status-toggle-btn.active[data-status='ok'] {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok);
+  color: var(--status-ok);
+}
+
+/* NOK button active - semantic red */
+.status-toggle-btn.active[data-status='nok'] {
+  background: var(--status-nok-bg);
+  border-color: var(--status-nok);
+  color: var(--status-nok);
+}
+
+/* Warning button active - semantic orange */
+.status-toggle-btn.active[data-status='warning'] {
+  background: var(--status-warning-bg);
+  border-color: var(--status-warning);
+  color: var(--status-warning);
+}
+
+/* Date Range — two inputs side by side */
+.date-range-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-range-input {
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 155px;
+}
+
+.date-range-input:focus {
+  border-color: var(--text-muted);
+}
+
+/* Style the calendar icon for webkit browsers */
+.date-range-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+.date-range-separator {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* Defect Type — chip multi-select */
+.defect-type-chips {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: none; /* Allow full width for all defect types */
+}
+
+.defect-type-chip {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.defect-type-chip:hover {
+  border-color: var(--text-muted);
+}
+
+/* Selected defect chip - neutral (not decorative color) */
+.defect-type-chip.selected {
+  background: var(--bg-active);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.defect-type-empty {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-style: italic;
+}
+
+/* Active filter badge on Filter button - neutral */
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--text-muted);
+  color: var(--bg-page);
+  font-size: 9px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+/* Component ID — text input */
+.component-id-input {
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 180px;
+}
+
+.component-id-input:focus {
+  border-color: var(--text-muted);
+}
+
+.component-id-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}

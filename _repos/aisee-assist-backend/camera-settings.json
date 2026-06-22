@@ -1,0 +1,45 @@
+{
+    "exposureTime": 10000,
+    "pixelFormat": "RGB8",
+    "userSet": "UserSet1",
+    "exposureTimeTrigger": false,
+    "exposureAuto": false,
+    "gain": 0,
+    "mtu": 1000,
+    "gainAuto": false,
+    "triggerSource": "Software",
+    "triggerMode": true,
+    "binningHorizontal": 2,
+    "binningVertical": 2,
+    "acquisitionFrameRate": 1,
+    "reverseX": false,
+    "reverseY": false,
+    "sequencer": true,
+    "sequences": [
+        {
+            "setNr": 0,
+            "sequencerSetNext": 1,
+            "exposureTime_us": 10000,
+            "frameCount": 10,
+            "horizontalBinningOrDecimation": 1,
+            "verticalBinningOrDecimation": 1
+        },
+        {
+            "setNr": 0,
+            "sequencerSetNext": 2,
+            "exposureTime_us": 10000,
+            "frameCount": 10,
+            "horizontalBinningOrDecimation": 1,
+            "verticalBinningOrDecimation": 1
+        },
+        {
+            "setNr": 2,
+            "sequencerSetNext": 0,
+            "exposureTime_us": 10000,
+            "frameCount": 10,
+            "horizontalBinningOrDecimation": 1,
+            "verticalBinningOrDecimation": 1
+        }
+    ],
+    "liveView": false
+}

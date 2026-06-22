@@ -1,0 +1,202 @@
+/* Component Parameters Bar - compact inline in header */
+.component-parameters-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 600px;
+  padding: 0 4px;
+}
+
+/* ── Scrollable fields container ── */
+.param-fields-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: hidden;
+  flex-shrink: 1;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+/* ── Scroll buttons ── */
+.param-scroll-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--bg-control);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  line-height: 1;
+  padding: 0;
+}
+
+.param-scroll-btn:hover {
+  background: var(--accent-subtle-bg);
+  color: var(--accent-primary);
+}
+
+/* ── Floating Label Field ── */
+.floating-field {
+  position: relative;
+  min-width: 100px;
+  max-width: 150px;
+  flex-shrink: 0;
+}
+
+.floating-field select,
+.floating-field input[type="text"],
+.floating-field input[type="number"] {
+  width: 100%;
+  height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  box-sizing: border-box;
+  line-height: 1;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Custom dropdown arrow for select */
+.floating-field select {
+  padding-right: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23707070' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+}
+
+.floating-field select:focus,
+.floating-field input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: var(--focus-glow);
+}
+
+.floating-field select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 4px 8px;
+}
+
+/* ── Floating label ── */
+.floating-field label {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 20px);
+  line-height: 1;
+  transform-origin: left top;
+  padding: 0 4px;
+  background: transparent;
+}
+
+/* Float up onto the border when focused or has value */
+.floating-field select:focus + label,
+.floating-field input:focus + label,
+.floating-field.has-value label {
+  top: 0;
+  transform: translateY(-50%) scale(0.8);
+  color: var(--accent-primary);
+  background: var(--bg-input);
+}
+
+/* When has value but NOT focused, use muted color */
+.floating-field.has-value label {
+  color: var(--text-secondary);
+}
+
+/* Re-apply accent on focus even when has value */
+.floating-field.has-value select:focus + label,
+.floating-field.has-value input:focus + label {
+  color: var(--accent-primary);
+}
+
+/* ── Checkbox inline ── */
+.checkbox-field-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.checkbox-field-inline input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: var(--border-radius-sm);
+}
+
+.checkbox-field-inline label {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ── Apply button ── */
+.param-apply-btn {
+  padding: 0 14px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  white-space: nowrap;
+  height: 32px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.param-apply-btn:hover {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.param-apply-btn:active {
+  background: var(--accent-active);
+}
+
+.param-apply-btn:disabled {
+  background: var(--accent-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Dark theme adjustments ── */
+[data-theme='dark'] .floating-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999999' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-theme='dark'] .param-scroll-btn {
+  background: var(--bg-hover);
+}

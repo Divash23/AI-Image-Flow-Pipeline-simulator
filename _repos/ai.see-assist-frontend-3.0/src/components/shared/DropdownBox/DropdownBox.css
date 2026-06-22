@@ -1,0 +1,95 @@
+.dd-wrapper {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  padding: 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 200px;
+  top: 48px;
+  overflow: auto;
+  z-index: 999;
+  max-height: 8vh;
+}
+
+.input-type {
+  cursor: pointer;
+}
+
+.input-type {
+  width: 210px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-type:first-child p {
+  font-family: Oxygen, serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+}
+
+.drop-arrow {
+  font-size: 22px !important;
+  padding: 0 6px 6px;
+  color: var(--text-primary);
+}
+
+.input-type p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  line-height: 17px;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.button-wrapper {
+  display: flex;
+  gap: 20px;
+}
+
+.dropdown label {
+  display: block;
+  margin-bottom: 5px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.dropdown label:hover {
+  background-color: var(--bg-hover);
+}
+
+.dropdown input[type='checkbox'] {
+  margin-right: 10px;
+}
+
+.dd-button {
+  border: none;
+  width: 84px;
+  height: 34px;
+  border-radius: 5px;
+  background: var(--text-disabled);
+  color: var(--text-on-accent);
+  cursor: pointer;
+}
+
+.dd-button:hover {
+  background: var(--text-secondary);
+}
+
+.dd-button-save {
+  background: var(--accent-primary);
+}

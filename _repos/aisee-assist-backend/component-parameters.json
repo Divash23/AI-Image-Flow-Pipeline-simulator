@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "parameters": [
+    {
+      "id": "product_type",
+      "label": "Product Type",
+      "type": "dropdown",
+      "required": true,
+      "options": ["Product A", "Product B", "Product C"]
+    },
+    {
+      "id": "subtype",
+      "label": "Subtype",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "batch_number",
+      "label": "Batch Number",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

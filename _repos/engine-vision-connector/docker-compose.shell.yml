@@ -1,0 +1,43 @@
+version: '3'
+
+volumes:
+    mysqldata: {}
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: _fixtures/dockershell/Dockerfile
+            args:
+                NODE_VERSION: 20
+                NPM_VERSION: 10
+        image: engine-vision-connector
+        hostname: engine-vision-connector
+        container_name: engine-vision-connector
+        working_dir: /app
+        volumes:
+            - ./.docker.env:/app/.docker.env
+            - ./:/app
+            - /app/node_modules
+            - ~/.npmrc:/root/.npmrc
+            - ~/.npmrc:/home/node/.npmrc
+            - ~/.npm/:/home/node/.npm/
+        ports:
+            - '5641:5641'
+        environment:
+            NODE_ENV: development
+            EVC_ZMQ_INPUT: ${EVC_ZMQ_INPUT:-tcp://*:5641}
+            EVC_ZMQ_ENGINE: ${EVC_ZMQ_ENGINE:-tcp://engine-simulator:5642}
+            EVC_ZMQ_OUTPUT: ${EVC_ZMQ_OUTPUT:-tcp://post-processor:5643}
+            # EVC_ZMQ_NET_ENGINE_URL: ${EVC_ZMQ_NET_ENGINE_URL:-engine}
+            # EVC_ZMQ_NET_ENGINE_PORT: ${EVC_ZMQ_NET_ENGINE_PORT:-80}
+            EVC_REDIS_HOST: ${EVC_REDIS_HOST:-redis}
+            EVC_REDIS_PORT: ${EVC_REDIS_PORT:-6379}
+        env_file:
+            - .docker.env
+        networks:
+            - line_inspector
+
+networks:
+    line_inspector:
+        external: true

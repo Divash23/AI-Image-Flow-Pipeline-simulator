@@ -1,0 +1,685 @@
+/* Bottom Control Bar — Zone A (Compact Operator Controls) */
+
+.bottom-control-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--space-lg);
+  box-sizing: border-box;
+  gap: var(--space-md);
+}
+
+/* ============================================
+   THREE-SECTION LAYOUT
+   ============================================ */
+.control-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: calc(50% - 180px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+/* Prevent buttons from shrinking in scrollable container */
+.control-bar-left > *,
+.control-bar-left button,
+.control-bar-left .sequence-group,
+.control-bar-left .filter-chips-group {
+  flex-shrink: 0;
+}
+
+.control-bar-left button {
+  white-space: nowrap;
+}
+
+.control-bar-left::-webkit-scrollbar {
+  height: 4px;
+}
+
+.control-bar-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.control-bar-left::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 2px;
+}
+
+.control-bar-left::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+.control-bar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.control-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: calc(50% - 180px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+/* Prevent buttons from shrinking in scrollable container */
+.control-bar-right > *,
+.control-bar-right button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.control-bar-right::-webkit-scrollbar {
+  height: 4px;
+}
+
+.control-bar-right::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.control-bar-right::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 2px;
+}
+
+.control-bar-right::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* ============================================
+   BAR DIVIDER
+   ============================================ */
+.bar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-default);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   SEQUENCE GROUP — Set Sequence + active label + Start (Play)
+   ============================================ */
+.sequence-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Reset wrapper inside group */
+.sequence-group .sequence-control-wrapper {
+  display: flex;
+}
+
+/* Set Sequence button — standalone, full rounding */
+.sequence-group .sequence-button {
+  border-radius: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: auto;
+  overflow: visible;
+}
+
+.sequence-group .sequence-button:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Active sequence label — standalone badge */
+.sequence-active-label {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-primary);
+  background: var(--accent-subtle-bg);
+  color: var(--accent-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.seq-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+/* Rolling status while sequence is running (e.g. cam1 image 1, image 2…) */
+.sequence-rolling-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 0 8px;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================
+   START SEQUENCE — subtle green-tinted
+   ============================================ */
+.start-sequence-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid var(--status-ok-border);
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.start-sequence-btn:hover:not(:disabled) {
+  background: var(--status-ok);
+  color: var(--text-on-accent);
+  border-color: var(--status-ok);
+}
+
+.start-sequence-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.start-sequence-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Stop state — when sequence is running, button becomes Stop (red) */
+.start-sequence-btn.stop-state {
+  border-color: var(--status-nok-border);
+  background: var(--status-nok-bg);
+  color: var(--status-nok);
+}
+
+.start-sequence-btn.stop-state:hover {
+  background: var(--status-nok);
+  color: var(--text-on-accent);
+  border-color: var(--status-nok);
+}
+
+.start-sequence-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.start-sequence-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.start-sequence-btn .capture-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  animation: capture-spin 0.6s linear infinite;
+}
+
+@keyframes capture-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   FILTER CHIPS
+   ============================================ */
+.filter-chips-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.filter-chip {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  background: transparent;
+  border: 1px solid var(--border-default);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.filter-chip:not(.active):hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.filter-chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.filter-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.filter-chip.active {
+  background: var(--accent-subtle-bg);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.filter-chip:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.filter-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ============================================
+   OVERLAY TOGGLE BUTTONS (with labels: Show AI, Show Manual)
+   ============================================ */
+.overlay-btn {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.overlay-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.overlay-btn.active {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  background: var(--accent-subtle-bg);
+}
+
+.overlay-btn:active {
+  transform: scale(0.93);
+}
+
+.overlay-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.overlay-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.overlay-btn-labeled {
+  padding: 0 10px;
+}
+
+.overlay-btn-label {
+  line-height: 1;
+}
+
+/* ============================================
+   FULLSCREEN BUTTON
+   ============================================ */
+.fullscreen-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+
+.fullscreen-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.fullscreen-btn:active {
+  transform: scale(0.93);
+}
+
+.fullscreen-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.fullscreen-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ============================================
+   NAVIGATION PILL
+   ============================================ */
+.nav-pill {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border-radius: 20px;
+  border: 1px solid var(--border-default);
+  padding: 3px;
+  height: 36px;
+}
+
+.nav-button {
+  width: 36px;
+  height: 30px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: 14px;
+  transition: all 0.15s ease;
+  touch-action: manipulation;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: var(--accent-subtle-bg);
+  color: var(--accent-primary);
+}
+
+.nav-button:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.nav-button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  color: var(--text-disabled);
+}
+
+.nav-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.nav-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-info {
+  padding: 0 var(--space-lg);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.image-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+/* ============================================
+   OK/NOK DECISION BUTTONS
+   ============================================ */
+.decision-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.control-button {
+  height: 36px;
+  min-width: 72px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: manipulation;
+}
+
+.control-button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.control-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.control-button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.control-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* OK active */
+.control-button.ok-button.active {
+  background: var(--status-ok);
+  border-color: var(--status-ok);
+  color: var(--text-on-accent);
+}
+
+.control-button.ok-button.active:hover {
+  border-color: var(--status-ok);
+}
+
+.control-button.ok-button.active:focus-visible {
+  box-shadow: 0 0 0 3px var(--status-ok-border);
+}
+
+/* NOK active */
+.control-button.nok-button.active {
+  background: var(--status-nok);
+  border-color: var(--status-nok);
+  color: var(--text-on-accent);
+}
+
+.control-button.nok-button.active:hover {
+  border-color: var(--status-nok);
+}
+
+.control-button.nok-button.active:focus-visible {
+  box-shadow: 0 0 0 3px var(--status-nok-border);
+}
+
+/* ============================================
+   IMAGE STATUS BOX — AI vs Manual split indicator
+   ============================================ */
+.image-status-box {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Orange box when AI and manual evaluations differ */
+.image-status-box.discrepancy {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.07);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+}
+
+.status-half {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  gap: 2px;
+  min-width: 54px;
+}
+
+/* Thin separator between the two halves */
+.status-sep {
+  width: 1px;
+  background: var(--border-subtle);
+  align-self: stretch;
+  margin: 5px 0;
+  flex-shrink: 0;
+}
+
+.status-source {
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+
+/* OK state — green */
+.status-half.ok .status-badge {
+  color: var(--status-ok);
+}
+
+.status-half.ok .status-source {
+  color: var(--status-ok);
+  opacity: 0.7;
+}
+
+/* NOK state — red */
+.status-half.nok .status-badge {
+  color: var(--status-nok);
+}
+
+.status-half.nok .status-source {
+  color: var(--status-nok);
+  opacity: 0.7;
+}
+
+/* No annotation yet — neutral */
+.status-half.neutral .status-badge {
+  color: var(--text-disabled);
+}
+
+/* Discrepancy: highlight each half with the warning tint */
+.image-status-box.discrepancy .status-source {
+  color: #f59e0b;
+  opacity: 0.8;
+}
+
+/* Component Parameters operator inputs */
+.param-input-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.param-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.param-input,
+.param-select {
+  height: 28px;
+  padding: 0 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--border-radius-sm);
+  color: var(--text-primary);
+  font-size: 12px;
+  width: 100px;
+}

@@ -1,0 +1,180 @@
+.language-settings {
+  padding: 20px;
+}
+
+.language-settings .settings-section {
+  margin-bottom: 24px;
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid var(--border-default);
+  box-shadow: none;
+  position: relative;
+}
+
+.language-settings .settings-section h3 {
+  font-size: 20px;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+}
+
+.language-settings .settings-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: var(--accent-primary);
+  border-radius: 2px;
+}
+
+.language-settings .settings-section p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.language-settings .language-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.language-settings .language-card {
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+  background: var(--bg-control);
+  border-radius: 12px;
+  padding: 20px;
+  border: 2px solid var(--border-default);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.language-settings .language-card:hover {
+  border-color: var(--border-strong);
+}
+
+.language-settings .language-card.active {
+  border-color: var(--accent-primary);
+  background: var(--accent-subtle-bg);
+}
+
+.language-settings .language-card.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 40px 40px 0;
+  border-color: transparent var(--accent-primary) transparent transparent;
+}
+
+.language-settings .language-card.active::after {
+  content: '\2713';
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  color: var(--text-on-accent);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.language-settings .language-flag {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: var(--bg-elevated);
+}
+
+.language-settings .language-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.language-settings .language-native {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.language-settings .language-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.language-settings .language-info {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--bg-control);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-primary);
+}
+
+.language-settings .language-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.language-settings .language-info strong {
+  color: var(--text-primary);
+}
+
+.language-settings .language-card.active .language-flag {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.language-settings .current-language {
+  margin-top: 12px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: var(--accent-subtle-bg);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-primary);
+}
+
+.language-settings .current-language p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.language-settings .current-language strong {
+  color: var(--accent-primary);
+}
+
+.language-settings .active-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

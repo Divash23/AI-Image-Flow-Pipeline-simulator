@@ -1,0 +1,3 @@
+# Python client dependencies
+pymodbus==3.11.4
+requests>=2.31.0
